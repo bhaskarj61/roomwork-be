@@ -31,3 +31,45 @@ Before an interview, select **Save my report and progress** to retain the debrie
 - Feedback stores rating, category, optional message, status and an account ID for ownership/deletion; it does not attach resumes or the full transcript.
 
 Run `node --test test/*.test.js` with Node 24. Tests use disposable stores and mocked model/browser events. The JSON adapter remains single-process and development-only; production database, backup/restore, monitoring and global spending controls remain Phase 3 work. No payments or production deployment are enabled.
+
+## Local PostgreSQL foundation
+
+Requires Node 24. From this API folder, run:
+
+```sh
+nvm use 24
+npm install
+npm run db:local
+```
+
+Keep this terminal open. In a second terminal in this API folder:
+
+```sh
+nvm use 24
+npm run db:check
+```
+
+The project-local development launcher runs real PostgreSQL 17 on `127.0.0.1:5433`, creates `roomwork_local` and a non-superuser `roomwork_app`, and adds DATABASE_URL to the ignored .env without changing other settings. Credentials and database files stay in ignored data/. Ctrl+C stops it without removing saved data; rerun db:local to restart. It refuses to overwrite a different DATABASE_URL. Do not run this launcher on Render; use managed PostgreSQL there.
+
+A connection pool is available in src/infrastructure/database/pool.js. db:check verifies reads and temporary-table writes without changing app data or printing credentials. Existing repositories still use JSON: authentication, credits, readiness and active-session migration are separate next steps. Do not deploy the JSON backend as production merely because DATABASE_URL exists.
+
+If initdb reports `could not create shared memory segment: Operation not permitted` in an agent sandbox, run db:local from your normal Mac terminal. Two sandbox startup attempts failed with this restriction; no connection or PostgreSQL migration has yet been verified.
+
+## Authentication migration to PostgreSQL
+
+Only accounts, login sessions and Google sign-in challenges move in this step. Plans, readiness and interview state remain on their original adapters. User IDs are preserved, so those adapters still reference the same accounts. Production startup remains disabled.
+
+For a new installation/migration, stop the API (leave PostgreSQL running), then:
+
+```sh
+npm run db:migrate
+npm run db:import-auth
+```
+
+Set `AUTH_STORAGE=postgres` in the ignored `.env`, then `npm run dev`. DATABASE_URL must point to the migrated database. Startup fails instead of silently falling back to JSON if the database is unavailable. Google client configuration and cookies are unchanged.
+
+The importer preserves user IDs, Google identity bindings, legacy password hashes and unexpired hashed login sessions. It saves a private `.pre-postgres-backup` alongside the JSON source, imports within one transaction, and records completion in data_imports. Conflicts roll back the import. Repeating it does not restore deleted/login-expired sessions. Do not continue writing to JSON after switching; it is now a historical backup, not a synchronised second database.
+
+`npm run test:postgres` tests against a temporary isolated schema in the configured database and removes that schema afterward. Run locally, not against production. Existing tests remain `node --test test/*.test.js`. Applied SQL migration files are immutable; add a new numbered file for future schema changes.
+
+This machine's import completed on 2026-11-30 and AUTH_STORAGE is set to postgres locally. Restart the usual API process once, while keeping db:local running.

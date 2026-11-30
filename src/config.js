@@ -7,6 +7,7 @@ export const config = Object.freeze({
   realtimeModel: process.env.OPENAI_REALTIME_MODEL ?? 'gpt-realtime-2.1',
   realtimeVoice: process.env.OPENAI_REALTIME_VOICE ?? 'marin',
   reportModel: process.env.OPENAI_REPORT_MODEL ?? 'gpt-4.1-mini',
+  authStorage: process.env.AUTH_STORAGE ?? 'json',
   authStorePath: process.env.AUTH_STORE_PATH ?? './data/auth-store.json',
   planStorePath: process.env.PLAN_STORE_PATH ?? './data/plan-store.json',
   isProduction: process.env.NODE_ENV === 'production',

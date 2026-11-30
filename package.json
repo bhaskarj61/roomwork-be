@@ -2,7 +2,23 @@
   "name": "roomwork-local-api",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24 <25" },
-  "scripts": { "dev": "node --env-file-if-exists=.env --watch src/server.js", "start": "node --env-file-if-exists=.env src/server.js" },
-  "dependencies": { "fastify": "^5.0.0" }
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "db:local": "node scripts/local-postgres.js",
+    "db:check": "node --env-file-if-exists=.env scripts/db-check.js",
+    "db:migrate": "node --env-file-if-exists=.env scripts/db-migrate.js",
+    "db:import-auth": "node --env-file-if-exists=.env scripts/db-import-auth.js",
+    "test:postgres": "node --env-file-if-exists=.env --test test/postgres-auth.integration.js"
+  },
+  "dependencies": {
+    "fastify": "^5.0.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "embedded-postgres": "17.12.0-beta.19"
+  }
 }

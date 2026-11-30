@@ -3,6 +3,8 @@ import { readinessRoutes } from './routes/readiness.js';
 import Fastify from 'fastify';
 import { config } from './config.js';
 import { MemorySessionRepository } from './infrastructure/memory-session-repository.js';
+import {createDatabasePool} from './infrastructure/database/pool.js';
+import {PostgresAuthRepository} from './infrastructure/postgres-auth-repository.js';
 import { LocalAuthRepository } from './infrastructure/local-auth-repository.js';
 import { GoogleIdTokenVerifier } from './infrastructure/google-id-token-verifier.js';
 import { AuthService } from './application/auth-service.js';
@@ -14,12 +16,19 @@ import { authRoutes } from './routes/auth.js';
 import { planRoutes } from './routes/plans.js';
 import { LocalPlanRepository } from './infrastructure/local-plan-repository.js';
 
-if (config.isProduction) throw new Error('The local JSON account store is development-only. Configure a production database and auth repository before starting with NODE_ENV=production.');
+if (config.isProduction) throw new Error('Production startup is disabled until plans, readiness and interview storage are migrated and verified.');
 
 const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? 'info', redact: ['req.headers.authorization', 'req.headers.cookie'] }, bodyLimit: 64 * 1024 });
 const repository = new MemorySessionRepository();
 const readinessRepository = new LocalReadinessRepository(process.env.READINESS_STORE_PATH ?? './data/readiness-store.json');
-const authRepository = new LocalAuthRepository(config.authStorePath);
+if (!['json','postgres'].includes(config.authStorage)) throw new Error('AUTH_STORAGE must be json or postgres.');
+const authPool = config.authStorage === 'postgres' ? createDatabasePool() : null;
+if (authPool) {
+  try { await authPool.query('SELECT id FROM users LIMIT 0'); await authPool.query('SELECT token_hash FROM auth_sessions LIMIT 0'); await authPool.query('SELECT nonce_hash FROM google_auth_challenges LIMIT 0'); }
+  catch { await authPool.end(); throw new Error('Authentication database unavailable or not migrated. Run npm run db:migrate before starting the API.'); }
+  app.addHook('onClose', async () => { await authPool.end(); });
+}
+const authRepository = authPool ? new PostgresAuthRepository(authPool) : new LocalAuthRepository(config.authStorePath);
 const googleVerifier = config.googleClientId ? new GoogleIdTokenVerifier(config.googleClientId) : null;
 const authService = new AuthService(authRepository, googleVerifier);
 const interviewService = new InterviewService(repository);
