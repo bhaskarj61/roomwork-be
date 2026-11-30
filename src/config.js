@@ -1,0 +1,16 @@
+export const config = Object.freeze({
+  host: process.env.HOST ?? '127.0.0.1',
+  port: Number(process.env.PORT ?? 8083),
+  webOrigin: process.env.WEB_ORIGIN ?? 'http://localhost:8082',
+  openAiApiKey: process.env.OPENAI_API_KEY ?? '',
+  googleClientId: process.env.GOOGLE_CLIENT_ID ?? '',
+  realtimeModel: process.env.OPENAI_REALTIME_MODEL ?? 'gpt-realtime-2.1',
+  realtimeVoice: process.env.OPENAI_REALTIME_VOICE ?? 'marin',
+  reportModel: process.env.OPENAI_REPORT_MODEL ?? 'gpt-4.1-mini',
+  authStorePath: process.env.AUTH_STORE_PATH ?? './data/auth-store.json',
+  planStorePath: process.env.PLAN_STORE_PATH ?? './data/plan-store.json',
+  isProduction: process.env.NODE_ENV === 'production',
+  maxProjectContextChars: 10000,
+  maxAnswerChars: 12000,
+  maxSessionMinutes: 25,
+});
