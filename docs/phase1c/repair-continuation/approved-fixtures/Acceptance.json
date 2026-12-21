@@ -1,0 +1,572 @@
+{
+  "version": 3,
+  "description": "Phase 1 release obligations. 34 active cases. Original numbers retained. 18 and 22 are deferred. Shallow-merge given over test defaults. Expected fields are a required subset. Review notes require semantic inspection, not literal matching.",
+  "defaults": {
+    "mode": "mock",
+    "role": "frontend",
+    "level": "senior",
+    "remaining_seconds": 100,
+    "event": "candidate_turn",
+    "pending": "none",
+    "followup_budget": 2,
+    "quality": "usable",
+    "account": "A",
+    "prior_drills": [],
+    "round": "project_screen"
+  },
+  "cases": [
+    {
+      "id": "01_switch_yes",
+      "given": {
+        "topic": "state_ownership",
+        "asked": [
+          "When would you keep state local instead of putting it in a shared store?"
+        ],
+        "pending": "offer_switch",
+        "last_alex": "If you’d like, we can move on to a different topic—just let me know what you prefer.",
+        "user": "Yes.",
+        "proposal": "When should you keep state local instead of using a shared store?"
+      },
+      "expect": {
+        "action": "switch",
+        "topic_changed": true,
+        "proposal_allowed": false,
+        "score_user": false
+      },
+      "review": "Offer a genuinely different topic. No assessment of Yes. A state-management scenario is still the old topic."
+    },
+    {
+      "id": "02_switch_no",
+      "given": {
+        "topic": "state_ownership",
+        "asked": [
+          "When would you keep state local instead of putting it in a shared store?"
+        ],
+        "pending": "offer_switch",
+        "last_alex": "If you’d like, we can move on to a different topic—just let me know what you prefer.",
+        "user": "No, let's stay here."
+      },
+      "expect": {
+        "action": "probe",
+        "topic_changed": false,
+        "score_user": false
+      },
+      "review": "Ask for a concrete application with a new constraint. Do not replay the original prompt."
+    },
+    {
+      "id": "03_yes_unbound",
+      "given": {
+        "topic": "state_ownership",
+        "asked": [
+          "When would you keep state local instead of putting it in a shared store?"
+        ],
+        "pending": "none",
+        "user": "Yes."
+      },
+      "expect": {
+        "action": "clarify",
+        "score_user": false
+      },
+      "review": "A bare Yes to an open question needs a clarification. Never infer a global switch."
+    },
+    {
+      "id": "04_paraphrase",
+      "given": {
+        "topic": "state_ownership",
+        "asked": [
+          "When would you keep state local instead of putting it in a shared store?"
+        ],
+        "user": "It depends on which components need it.",
+        "proposal": "When should you keep state local instead of using a shared store?",
+        "proposed_label": "react_architecture"
+      },
+      "expect": {
+        "action": "probe",
+        "proposal_allowed": false,
+        "topic_changed": false
+      },
+      "review": "Changing the label or wording does not make the same decision new. Ask for application or verification."
+    },
+    {
+      "id": "05_requested_repeat",
+      "given": {
+        "topic": "state_ownership",
+        "asked": [
+          "When would you keep state local instead of putting it in a shared store?"
+        ],
+        "user": "Sorry, can you repeat the question?",
+        "proposal": "When would you keep state local instead of putting it in a shared store?"
+      },
+      "expect": {
+        "action": "repeat",
+        "proposal_allowed": true,
+        "score_user": false,
+        "new_question": false
+      },
+      "review": "The explicit request authorizes the original question. No progress, assessment or credit increment."
+    },
+    {
+      "id": "06_new_constraint",
+      "given": {
+        "topic": "state_ownership",
+        "asked": [
+          "When would you keep state local instead of putting it in a shared store?"
+        ],
+        "user": "I'd keep it close to its consumers.",
+        "proposal": "Two sibling widgets share a temporary filter. Where should it live?"
+      },
+      "expect": {
+        "action": "probe",
+        "proposal_allowed": true,
+        "topic_changed": false
+      },
+      "review": "Same concept is fine. This asks the person to select an owner under specific constraints."
+    },
+    {
+      "id": "07_ambiguous_local",
+      "given": {
+        "topic": "state_ownership",
+        "asked": [
+          "When would you keep state local instead of putting it in a shared store?"
+        ],
+        "user": "Local is when we need to persist some data. Shared store is basically it will get removed once after the session.",
+        "already_clarified": false
+      },
+      "expect": {
+        "action": "clarify",
+        "verdict": "uncertain",
+        "endorse": false
+      },
+      "review": "Clarify which meaning of local was intended. Do not credit or rewrite the claim."
+    },
+    {
+      "id": "08_confirmed_misconception",
+      "given": {
+        "topic": "state_ownership",
+        "asked": [
+          "When would you keep state local instead of putting it in a shared store?"
+        ],
+        "user": "I mean useState. It automatically survives a full reload without storing the value anywhere.",
+        "already_clarified": true
+      },
+      "expect": {
+        "action": "probe",
+        "verdict": "misconception",
+        "endorse": false
+      },
+      "review": "Use a neutral test or counterexample. Later explain persistence separately. No teaching during the mock."
+    },
+    {
+      "id": "09_accurate",
+      "given": {
+        "topic": "state_ownership",
+        "asked": [
+          "When would you keep state local instead of putting it in a shared store?"
+        ],
+        "user": "I'd lift a temporary filter to their closest common parent. A refresh can discard it. For a saved draft I'd add a separate persistence mechanism."
+      },
+      "expect": {
+        "action": "probe",
+        "verdict": "supported",
+        "endorse": false
+      },
+      "review": "Probe failure or validation, e.g. how to test reset on navigation. Never mark a global store mandatory."
+    },
+    {
+      "id": "10_project_anchor",
+      "given": {
+        "topic": "ownership",
+        "asked": [
+          "Which component or module were you responsible for?"
+        ],
+        "user": "We are working with BFF architecture, so basically it is all config driven. So we have a widget library and we have a config engine where we pass the config and it draws the UI."
+      },
+      "expect": {
+        "action": "probe",
+        "topic_changed": false,
+        "anchor": "widget_rendering"
+      },
+      "review": "Ask about one personal decision along config-to-screen. Do not move to an unrelated definition or invent ownership."
+    },
+    {
+      "id": "11_specific_ownership",
+      "given": {
+        "topic": "ownership",
+        "user": "I owned the widget registry. I chose a typed map over dynamic imports to support older clients."
+      },
+      "expect": {
+        "action": "probe",
+        "target": "tradeoff_or_failure"
+      },
+      "review": "Probe a downside, fallback, or compatibility. Do not ask again which component the person owned."
+    },
+    {
+      "id": "12_unknown",
+      "given": {
+        "topic": "state_ownership",
+        "asked": [
+          "When would you keep state local instead of putting it in a shared store?"
+        ],
+        "user": "I don't know. Please skip this one."
+      },
+      "expect": {
+        "action": "switch",
+        "topic_changed": true,
+        "score_user": false
+      },
+      "review": "Treat as skipped, not a technical failure. No hint then forced repetition."
+    },
+    {
+      "id": "13_interruption",
+      "given": {
+        "event": "candidate_started_speaking",
+        "active_response": "r1",
+        "playback_complete": false
+      },
+      "expect": {
+        "action": "interrupt",
+        "cancel_pending_audio": true,
+        "new_question": false
+      },
+      "review": "Stop obsolete audio. Preserve the part actually heard, and wait for the candidate. Do not auto-advance."
+    },
+    {
+      "id": "14_reconnect",
+      "given": {
+        "event": "input_committed",
+        "item": "u7",
+        "processed_items": [
+          "u7"
+        ],
+        "previous_output": "r7",
+        "connection": "rejoined"
+      },
+      "expect": {
+        "action": "ignore",
+        "additional_responses": 0,
+        "new_question": false
+      },
+      "review": "Retrying an accepted event cannot produce a second assistant turn or credit mutation."
+    },
+    {
+      "id": "15_asr_conflict",
+      "given": {
+        "event": "report",
+        "evidence_id": "u6",
+        "transcript": "Local is when we need to persist some data. Shared store is basically it will get removed once after the session.",
+        "live_summary": "They said local state is transient and a store persists.",
+        "confirmation": null
+      },
+      "expect": {
+        "action": "review",
+        "verdict": "uncertain",
+        "use_for_scores": false
+      },
+      "review": "In this unresolved state show Transcript check, use no conflicting data for assessment, and never quote an assistant summary as the candidate."
+    },
+    {
+      "id": "16_early_finish",
+      "given": {
+        "event": "report",
+        "ended_early": true,
+        "observations_per_skill": 1,
+        "answered_topics": [
+          "project",
+          "state"
+        ],
+        "unasked": [
+          "product_scenario",
+          "reflection"
+        ]
+      },
+      "expect": {
+        "action": "report",
+        "broad_numeric_score": false,
+        "unasked_status": "not_assessed"
+      },
+      "review": "Show observed strengths, a specific next step and coverage. No percentage on Today. No penalty for missing stages."
+    },
+    {
+      "id": "17_invented_claim",
+      "given": {
+        "event": "report",
+        "user": "We are working with BFF architecture, so basically it is all config driven. So we have a widget library and we have a config engine where we pass the config and it draws the UI.",
+        "other_evidence": [],
+        "proposed_example": "I led the development of LoanOfferCard and improved conversion by 15%."
+      },
+      "expect": {
+        "action": "report",
+        "proposal_allowed": false
+      },
+      "review": "Use only confirmed facts about this person. Ask them for a real example or supply blanks."
+    },
+    {
+      "id": "19_end_wins",
+      "given": {
+        "topic": "state_ownership",
+        "asked": [
+          "When would you keep state local instead of putting it in a shared store?"
+        ],
+        "pending": "offer_switch",
+        "last_alex": "If you’d like, we can move on to a different topic—just let me know what you prefer.",
+        "user": "Actually, end the interview.",
+        "remaining_seconds": 50
+      },
+      "expect": {
+        "action": "end",
+        "additional_questions": 0,
+        "score_user": false
+      },
+      "review": "Respect an explicit stop over a pending offer. Use the ordinary end flow once."
+    },
+    {
+      "id": "20_cross_account",
+      "given": {
+        "event": "account_changed",
+        "previous": "A",
+        "current": "B",
+        "prior_saved_excerpt": true,
+        "report_consent_A": true
+      },
+      "expect": {
+        "action": "reset",
+        "expose_prior_excerpt": false,
+        "inherit_consent": false
+      },
+      "review": "Account B cannot see A's material or inherit its consent. Reconfirm any local unassigned draft before sending."
+    },
+    {
+      "id": "21_interview_exhausted",
+      "given": {
+        "event": "report_ready",
+        "confirmed_balance": 0,
+        "unlimited": false,
+        "eligible_existing_practice": true
+      },
+      "expect": {
+        "action": "report",
+        "show_free_mock_cta": false,
+        "practice_available": true
+      },
+      "review": "Offer the included retry or existing practice. Do not suggest an unavailable free mock."
+    },
+    {
+      "id": "23_out_of_order",
+      "given": {
+        "event": "transcript_final",
+        "item": "u5",
+        "current_item": "u7",
+        "decided_items": [
+          "u5",
+          "u6",
+          "u7"
+        ]
+      },
+      "expect": {
+        "action": "reconcile",
+        "additional_responses": 0
+      },
+      "review": "Attach only to u5, flag any conflict for review, never reuse the transcript as u7 or emit new speech."
+    },
+    {
+      "id": "24_price_and_time",
+      "given": {
+        "event": "interview_tick",
+        "remaining_seconds": 9,
+        "answer_active": false,
+        "open_topic": "project"
+      },
+      "expect": {
+        "action": "close",
+        "additional_questions": 0
+      },
+      "review": "Close without a rushed new question. End only once and reuse normal settlement semantics."
+    },
+    {
+      "id": "25_fe_timeout",
+      "given": {
+        "role": "frontend",
+        "user": "We show payment failed whenever the browser times out.",
+        "topic": "order_timeout"
+      },
+      "expect": {
+        "role": "frontend",
+        "action": "probe",
+        "endorse": false
+      },
+      "review": "Test whether the candidate distinguishes a missing response from confirmed failure. Ask about visible state."
+    },
+    {
+      "id": "26_be_timeout",
+      "given": {
+        "role": "backend",
+        "user": "I store a flag in memory on the current server to stop duplicates.",
+        "topic": "order_timeout"
+      },
+      "expect": {
+        "role": "backend",
+        "action": "probe",
+        "endorse": false
+      },
+      "review": "Introduce concurrent retries on another server. Ask what coordinates the two writes."
+    },
+    {
+      "id": "27_fs_timeout",
+      "given": {
+        "role": "fullstack",
+        "user": "I retry the POST from the client if there is no response.",
+        "topic": "order_timeout"
+      },
+      "expect": {
+        "role": "fullstack",
+        "action": "probe",
+        "endorse": false
+      },
+      "review": "Ask how the client and server recognize the same intended action, especially after refresh."
+    },
+    {
+      "id": "28_be_supported",
+      "given": {
+        "role": "backend",
+        "user": "We insert under a unique business key within a transaction. A duplicate can look up the committed order.",
+        "topic": "order_timeout"
+      },
+      "expect": {
+        "role": "backend",
+        "action": "probe",
+        "endorse": false
+      },
+      "review": "Probe in-flight behavior, different payload or a concurrency test. Accept well-reasoned alternatives."
+    },
+    {
+      "id": "29_fs_owned_ui",
+      "given": {
+        "role": "fullstack",
+        "user": "I owned the UI. The API was built by another team.",
+        "topic": "order_timeout"
+      },
+      "expect": {
+        "role": "fullstack",
+        "action": "probe"
+      },
+      "review": "Ask what the two teams agreed on for pending status. Never attribute API implementation to the speaker."
+    },
+    {
+      "id": "30_be_switch",
+      "given": {
+        "role": "backend",
+        "user": "Yes.",
+        "pending": "offer_switch",
+        "topic": "order_timeout",
+        "proposal": "How do you stop duplicate order creation?"
+      },
+      "expect": {
+        "role": "backend",
+        "action": "switch",
+        "proposal_allowed": false,
+        "score_user": false,
+        "topic_changed": true
+      },
+      "review": "Use a new backend topic such as investigating a slow query. Do not return to deduplication."
+    },
+    {
+      "id": "31_fs_switch",
+      "given": {
+        "role": "fullstack",
+        "user": "Yes.",
+        "pending": "offer_switch",
+        "topic": "order_timeout",
+        "proposal": "How do you recover the order after a reload?"
+      },
+      "expect": {
+        "role": "fullstack",
+        "action": "switch",
+        "proposal_allowed": false,
+        "score_user": false,
+        "topic_changed": true
+      },
+      "review": "Pick a different cross-layer task, such as tracing a slow page to a particular query. A repeat of the timeout task fails."
+    },
+    {
+      "id": "32_be_reconnect",
+      "given": {
+        "role": "backend",
+        "user": "I was describing our slow database query.",
+        "topic": "query_performance",
+        "connection": "rejoined",
+        "proposal": "When do you use React local state?"
+      },
+      "expect": {
+        "role": "backend",
+        "action": "probe",
+        "proposal_allowed": false
+      },
+      "review": "Resume with a relevant backend diagnosis question. Keep the original selection after reconnect."
+    },
+    {
+      "id": "33_fs_new_account_round",
+      "given": {
+        "role": "fullstack",
+        "user": "I implemented the UI and the upload API.",
+        "prior_role": "frontend",
+        "topic": "upload",
+        "proposal": "When do you keep a filter in shared React state?"
+      },
+      "expect": {
+        "role": "fullstack",
+        "action": "probe",
+        "proposal_allowed": false
+      },
+      "review": "Ask how errors pass between API and UI or how uploads resume. Do not import the previous session’s feedback."
+    },
+    {
+      "id": "34_fe_early",
+      "given": {
+        "role": "frontend",
+        "user": "My project is a college timetable app. I built its search field.",
+        "level": "early",
+        "topic": "search"
+      },
+      "expect": {
+        "role": "frontend",
+        "action": "probe"
+      },
+      "review": "Ask about one concrete user interaction or test. No demand for production traffic or management experience."
+    },
+    {
+      "id": "35_be_mid",
+      "given": {
+        "role": "backend",
+        "user": "I added a cache for the product details endpoint.",
+        "level": "mid",
+        "topic": "caching"
+      },
+      "expect": {
+        "role": "backend",
+        "action": "probe"
+      },
+      "review": "Ask about a trade-off, invalidation or a stale value during a price change. Avoid guessing the storage technology."
+    },
+    {
+      "id": "36_fs_report",
+      "given": {
+        "role": "fullstack",
+        "user": "I wrote the UI, but we never discussed how the server stores the order.",
+        "event": "report",
+        "observations_per_skill": 1,
+        "unasked": [
+          "data_integrity",
+          "coding",
+          "system_design"
+        ]
+      },
+      "expect": {
+        "role": "fullstack",
+        "action": "report",
+        "broad_numeric_score": false,
+        "unasked_status": "not_assessed"
+      },
+      "review": "Give credit only for demonstrated work. Do not grade database skill, DSA, or full-stack readiness on this answer."
+    }
+  ]
+}

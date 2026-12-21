@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { projectScreenFeedback } from '../src/application/project-screen-feedback.js';
+const input={id:'u1',author:'candidate',text:'I implemented the UI. Another team owned the API.'};
+const observation={inputId:'u1',quote:input.text,status:'partial',topic:'Ownership',demonstrated:'You identified the UI as your contribution.',needed:'The status contract was not established.',nextQuestion:'What status contract did you agree with the API team?',hint:'Describe one pending state.'};
+const project=(extra={})=>projectScreenFeedback({role:'fullstack-engineer',level:'mid',evidence:[input],observations:[observation],...extra});
+test('faithful quote and one observation; no scores or invented first-person examples',()=>{const r=project();assert.equal(r.quote,input.text);assert.equal(r.demonstrated,observation.demonstrated);assert.deepEqual(r.notAssessed,['Coding','System design','Leadership']);assert.equal('score' in r,false);});
+test('dispute removes every dependent observation and returns empty state',()=>{assert.equal(project({excludedIds:['u1']}).empty,true);assert.equal(project({evidence:[{...input,disputed:true}]}).empty,true);});
+test('assistant summary and fabricated quotation cannot become candidate evidence',()=>{assert.equal(project({evidence:[{...input,author:'assistant'}]}).empty,true);assert.equal(project({observations:[{...observation,quote:'I built the API'}]}).empty,true);});
+test('priority is confirmed error, gap, supported; most recent breaks ties',()=>{const evidence=[input,{id:'u2',author:'candidate',text:'I tested the screen.'}];const observations=[observation,{...observation,inputId:'u2',quote:evidence[1].text,status:'misconception'}];assert.equal(project({evidence,observations}).inputId,'u2');assert.equal(project({evidence,observations:observations.map(o=>({...o,status:'partial'}))}).inputId,'u2');});
+test('missing strength and covered target use approved exact copy',()=>{const r=project({observations:[{...observation,demonstrated:'',needed:''}]});assert.equal(r.demonstrated,'There wasn’t enough evidence to identify a strength yet.');assert.equal(r.needed,'You covered the main decision. Try it under a new constraint.');});

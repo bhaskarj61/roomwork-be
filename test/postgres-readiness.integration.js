@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import pg from 'pg';
+import { createDatabasePool } from '../src/infrastructure/database/pool.js';
+import { migrateDatabase } from '../src/infrastructure/database/migrate.js';
+import { PostgresReadinessRepository } from '../src/infrastructure/postgres-readiness-repository.js';
+
+test('PostgreSQL preparation preserves progress, quotas, feedback and isolation', async t => {
+ const admin=createDatabasePool();const schema='prep_test_'+randomUUID().replaceAll('-','');
+ await admin.query(`CREATE SCHEMA ${schema}`);
+ const pool=new pg.Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema}`,max:5});
+ t.after(async()=>{await pool.end();await admin.query(`DROP SCHEMA ${schema} CASCADE`);await admin.end();});
+ await migrateDatabase(pool);
+ await pool.query("INSERT INTO users(id,email) VALUES ('a','a@example.test'),('b','b@example.test')");
+ const repo=new PostgresReadinessRepository(pool);
+ const session={id:'s1',role:'frontend-engineer',level:'Senior'};
+ const report={skillAssessment:{technical:{rating:3},reasoning:{rating:null},communication:{rating:2}},focusAreas:[],topicCoverage:[]};
+ await repo.recordInterview('a',session,'feedback_failed');
+ assert.equal((await new PostgresReadinessRepository(pool).dashboard('a')).interviews[0].status,'feedback_failed');
+ await Promise.all(Array.from({length:4},()=>repo.save('a',session,report,'mock')));
+ const state=await repo.dashboard('a');assert.equal(state.reports.length,1);assert.equal(state.profile.skills[1].score,null);
+ assert.equal((await repo.dashboard('b')).reports.length,0);
+ await repo.task('a',state.tasks[0].id,{completed:true});
+ assert.equal((await new PostgresReadinessRepository(pool).dashboard('a')).tasks[0].completed,true);
+ const practice=await Promise.allSettled(Array.from({length:6},()=>repo.practice('a',state.tasks[1].id)));
+ assert.equal(practice.filter(r=>r.status==='fulfilled').length,3);
+ const input={eventId:'same',rating:'mixed',category:'audio',message:'Audio stopped',reportId:'s1'};
+ const sent=await Promise.all(Array.from({length:4},()=>repo.feedback('a',input)));
+ assert.equal(new Set(sent.map(r=>r.id)).size,1);
+ await assert.rejects(repo.feedback('b',{...input,eventId:'b'}),{statusCode:404});
+ await repo.status(sent[0].id,'resolved');
+ const feedback=await repo.admin();assert.equal(feedback.length,1);assert.equal(feedback[0].status,'resolved');assert.equal(feedback[0].userId,undefined);
+ await repo.delete('a');assert.equal((await repo.dashboard('a')).reports.length,0);assert.equal((await repo.admin()).length,0);
+ assert.equal((await repo.dashboard('b')).reports.length,0);
+});

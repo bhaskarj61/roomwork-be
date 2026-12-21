@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import pg from 'pg';
+import { createDatabasePool } from '../src/infrastructure/database/pool.js';
+import { migrateDatabase } from '../src/infrastructure/database/migrate.js';
+import { PostgresPlanRepository } from '../src/infrastructure/postgres-plan-repository.js';
+
+test('credits survive restart and serialize concurrent account requests', async t => {
+  const admin = createDatabasePool();
+  const schema = 'credits_test_' + randomUUID().replaceAll('-', '');
+  await admin.query(`CREATE SCHEMA ${schema}`);
+  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, options: `-c search_path=${schema}`, max: 5 });
+  t.after(async () => { await pool.end(); await admin.query(`DROP SCHEMA ${schema} CASCADE`); await admin.end(); });
+  await migrateDatabase(pool);
+  await pool.query("INSERT INTO users(id,email) VALUES ('a','a@example.test'),('b','b@example.test')");
+  const repo = new PostgresPlanRepository(pool);
+  const attempts = await Promise.all(Array.from({length: 8}, (_, i) => repo.reserveTrial('a', 'session-' + i)));
+  assert.equal(attempts.filter(Boolean).length, 1);
+  const session = attempts.find(Boolean).sessionId;
+  assert.equal((await repo.getState('a')).availableInterviews, 0);
+  assert.ok(await repo.consumeTrial('a', session));
+  assert.ok(await repo.consumeTrial('a', session));
+  assert.equal((await new PostgresPlanRepository(pool).getState('a')).usedInterviews, 1);
+  assert.equal(await repo.releaseTrial('a', session), false);
+  assert.equal(await repo.consumeTrial('b', session), false);
+  await assert.rejects(repo.reserveTrial('b', session));
+  assert.equal((await repo.getState('b')).availableInterviews, 1);
+  await repo.reserveTrial('b', 'expires');
+  await pool.query(`UPDATE credit_reservations SET data=jsonb_set(data,'{expiresAt}',to_jsonb('2000-01-01T00:00:00Z'::text)) WHERE session_id='expires'`);
+  assert.equal(await repo.consumeTrial('b', 'expires'), false);
+  assert.equal((await repo.getState('b')).availableInterviews, 1);
+  assert.ok(await repo.grantLocalPack('a', 'gift'));
+  assert.equal(await repo.grantLocalPack('a', 'gift'), false);
+  assert.equal((await repo.getState('a')).availableInterviews, 5);
+  const events = await pool.query("SELECT data FROM credit_ledger WHERE user_id='a' AND data->>'event'='interview_consumed'");
+  assert.equal(events.rowCount, 1);
+});

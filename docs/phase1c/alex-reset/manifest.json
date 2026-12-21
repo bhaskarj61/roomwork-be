@@ -1,0 +1,145 @@
+{
+  "status": "PARTIAL / STOPPED",
+  "files": [
+    {
+      "path": "APPROVED_BRIEF.md",
+      "sha256": "bd83cf7a03523aa7fb7f5847d792dd42e00a6d84b286159af34fed1790bb8d0d",
+      "bytes": 6693
+    },
+    {
+      "path": "FILES.md",
+      "sha256": "0cf4477ea1f84ff6f00dc1b1197ae284c7ab4517feb1c577bc355f767858ac38",
+      "bytes": 865
+    },
+    {
+      "path": "PROGRESS.md",
+      "sha256": "035ea412e6f72da2f07de2f6328efaee7ae42521bb7c1c0369788d99a5c235a4",
+      "bytes": 44219
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "efe39d0b50525741dc07ba2ee80e07ee4aa4bbfde425be49c9d636fa66457072",
+      "bytes": 7629
+    },
+    {
+      "path": "api-after.log",
+      "sha256": "d41d8004727f27982a8a57fcca7f60bb8725358a1c9a1062fd2f18d3ef4c2990",
+      "bytes": 22814
+    },
+    {
+      "path": "api-first.log",
+      "sha256": "c59c84277faead8858a8cbc35315eff0793c56f3dca0955aec349bdca7b1c5cc",
+      "bytes": 23577
+    },
+    {
+      "path": "before.log",
+      "sha256": "91ad1c0e339d044858ce875cf68df754af59e27f0a81542a281d42a5bc8d80d5",
+      "bytes": 2864
+    },
+    {
+      "path": "conversation-after.log",
+      "sha256": "2c50fdd5a0a08460b1b9892d0995e2d3ed16c4cf0b61001beb0d67e769692c52",
+      "bytes": 481
+    },
+    {
+      "path": "conversation-first.log",
+      "sha256": "7a74921d3723bdfdab923f95013768d82b70b1cd90671fe253f4d736e7ed9f2b",
+      "bytes": 1374
+    },
+    {
+      "path": "conversations.json",
+      "sha256": "698c003c501ac0d303bfbb84aa7ff5dca34c0894b4a05de911691dc44b267732",
+      "bytes": 19041
+    },
+    {
+      "path": "effective-mode.json",
+      "sha256": "b4107a012210b71c0eaf9eef45ad40b401b333c443c1fb4527c85ce5ef55fc2f",
+      "bytes": 328
+    },
+    {
+      "path": "pending-after.log",
+      "sha256": "72fe02656a7a9acf8f3b1854abc46dfa89b154f730e58fdf0f733a13d2317a69",
+      "bytes": 226
+    },
+    {
+      "path": "pending-first.log",
+      "sha256": "7e81ee8e625920389959973b162340d647f5fea1f7434664c4571a0c74809b7a",
+      "bytes": 1073
+    },
+    {
+      "path": "source/interview-coach-api/src/application/adaptive-screen.js",
+      "sha256": "c7d092fada99c822cd3455ca7356957637465acd46ac966bd5aaec165bdd0a24",
+      "bytes": 17723
+    },
+    {
+      "path": "source/interview-coach-api/src/application/open-project-preparation.js",
+      "sha256": "67b23a62dfa3190b9da7264491cfd971986bec382fd65d2cb98971f448bb8226",
+      "bytes": 10221
+    },
+    {
+      "path": "source/interview-coach-api/src/domain/adaptive-validation.js",
+      "sha256": "bb8421b824de4ede9d0250f4c8360c898b48d58787afcec383144a81ed82bd28",
+      "bytes": 7216
+    },
+    {
+      "path": "source/interview-coach-api/src/routes/interviews.js",
+      "sha256": "c0caf8e7bdd64e95bed7c58d6bf4a8e4a38ff53b7c26ebe74b5b9fc08d879e3f",
+      "bytes": 29138
+    },
+    {
+      "path": "source/interview-coach-api/test/alex-reset.test.js",
+      "sha256": "f73e1525349687d63f9061b2f8179359d784b64e3f3281e6b82c917fb7131882",
+      "bytes": 5349
+    },
+    {
+      "path": "source/interview-coach-web/src/components/ControlledExperience.jsx",
+      "sha256": "3afe38eb496a9af7a942adfe8f7397c8f30e82f358f9bcd0329519155dcf7df2",
+      "bytes": 7926
+    },
+    {
+      "path": "source/interview-coach-web/src/interview/controlled-transport.js",
+      "sha256": "1be7916dcfe31b5f1f412b5f14fe7c5561d60e7237ef6f499227c74d3b29bf2d",
+      "bytes": 20234
+    },
+    {
+      "path": "source/interview-coach-web/src/interview/controller.js",
+      "sha256": "1a3958d967eac1aafd40a9461f9f24761a170428d61ab5964f63102865b3ab99",
+      "bytes": 78040
+    },
+    {
+      "path": "source/interview-coach-web/src/interview/microphone-lease.js",
+      "sha256": "e5aa1dbd4246b512b002fc3e8eb006a7d65650c11f028ec9f581ae21d69228a6",
+      "bytes": 502
+    },
+    {
+      "path": "source/interview-coach-web/test/adaptive-transport.test.js",
+      "sha256": "65ef1b3326644c12603dcbf9622f51b6e14f0c3906a2c4dc92bc2f3c8d968735",
+      "bytes": 13052
+    },
+    {
+      "path": "source/interview-coach-web/test/alex-reset.test.js",
+      "sha256": "7a66200ca5cde57b04783d9a2b4846cd8af99e29189b65c4ada8a58516847b2e",
+      "bytes": 2861
+    },
+    {
+      "path": "source/interview-coach-web/test/voice-reset-fixture.mjs",
+      "sha256": "c4cf162618b20c8998e3ac467bb841991e11063721643aa527068e6add2b4c5f",
+      "bytes": 2098
+    },
+    {
+      "path": "targeted-first.log",
+      "sha256": "3a956e439548838d015eda53ab300c4eb4e5db8e8eb83c10830c26b87d7d7f80",
+      "bytes": 429
+    },
+    {
+      "path": "web-after.log",
+      "sha256": "6fa9712f6ec7a972850fa9e012affd3ae0ec5b3f7c2b4963293b2e269f7917f3",
+      "bytes": 4951
+    },
+    {
+      "path": "web-first.log",
+      "sha256": "1c1c1b31e4adf6437d93f80c08847258c7d0fa6c3fb4831d564210e23414bac6",
+      "bytes": 6199
+    }
+  ]
+}

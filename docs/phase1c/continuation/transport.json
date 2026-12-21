@@ -1,0 +1,248 @@
+{
+  "condition": "real API routes, simulated peer/media/speech and text Responses; not device voice",
+  "captures": [
+    {
+      "case": "rejected→fallback",
+      "speech": [
+        "What part of your chosen project did you work on?",
+        "What does that mean in the part you worked on?"
+      ],
+      "turns": [
+        {
+          "id": "f1f8e9be-47d3-4c84-9fa5-9f752d04f1f4",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "a",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation."
+        },
+        {
+          "id": "9275d422-846b-498b-8959-09ea544f2b5d",
+          "speaker": "Alex",
+          "text": "What does that mean in the part you worked on?"
+        }
+      ],
+      "reportInput": [
+        {
+          "id": "q:a",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "a",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation."
+        }
+      ],
+      "calls": 1,
+      "approvalToSimulatedAudioStartMs": 0.002999999999985903
+    },
+    {
+      "case": "cancel and repeat",
+      "speech": [
+        "What part of your chosen project did you work on?",
+        "What part of your chosen project did you work on?"
+      ],
+      "turns": [
+        {
+          "id": "a",
+          "speaker": "You",
+          "text": "I tested keyboard focus in the venue map."
+        },
+        {
+          "id": "dbddf516-a9f3-47a1-a7e3-087bd37fb6c4",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "timeout→late→owner teardown",
+      "speech": [
+        "What part of your chosen project did you work on?",
+        "What does that mean in the part you worked on?"
+      ],
+      "calls": 1
+    },
+    {
+      "case": "unrelated",
+      "rejectedDraft": {
+        "question": "What is database replication?"
+      },
+      "delivered": "What does that mean in the part you worked on?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "fakeSource",
+      "rejectedDraft": {
+        "question": "How did you test keyboard navigation?",
+        "sourceIds": [
+          "not-a-source"
+        ]
+      },
+      "delivered": "What does that mean in the part you worked on?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "ownership",
+      "rejectedDraft": {
+        "question": "Why did you implement the seat map architecture?"
+      },
+      "delivered": "What does that mean in the part you worked on?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "metric",
+      "rejectedDraft": {
+        "question": "What did 500 customers say about keyboard navigation?"
+      },
+      "delivered": "What does that mean in the part you worked on?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "multiple",
+      "rejectedDraft": {
+        "question": "How did you test navigation and what did you change?"
+      },
+      "delivered": "What does that mean in the part you worked on?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "advice",
+      "rejectedDraft": {
+        "question": "You should use Redis. How did navigation work?"
+      },
+      "delivered": "What does that mean in the part you worked on?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "private",
+      "rejectedDraft": {
+        "question": "What is your password for navigation?"
+      },
+      "delivered": "What does that mean in the part you worked on?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "invalidSupersession",
+      "rejectedDraft": {
+        "question": "How did you test keyboard navigation?",
+        "supersedes": [
+          "not-a-source"
+        ]
+      },
+      "delivered": "What does that mean in the part you worked on?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "controls and confirmed switch",
+      "speech": [
+        "What part of your chosen project did you work on?",
+        "What part of your chosen project did you work on?",
+        "A release doubled first render time. What would you measure first?",
+        "Could you explain what you mean?"
+      ],
+      "calls": 0
+    }
+  ],
+  "externalCalls": 0
+}

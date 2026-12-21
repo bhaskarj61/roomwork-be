@@ -1,0 +1,167 @@
+{
+  "frontend": {
+    "name": "Frontend Engineer",
+    "topic": "Widget rendering",
+    "opener": "Which user-facing behaviour did you personally implement?",
+    "intro": "I built the registry that turns server configuration into widgets on our checkout page.",
+    "summary": "You identified the widget registry as your contribution.",
+    "levels": {
+      "early": {
+        "q": "Suppose the server sends an unknown widget. What would the user see?",
+        "a": "I would show a placeholder instead of a broken widget.",
+        "demonstrated": "You described a visible fallback for an unknown widget.",
+        "gap": "How would a customer know what to do next?",
+        "tryit": "An item cannot load. How would you help someone finish the task?",
+        "tip": "Describe the message and one action the user can take.",
+        "followup": "An item cannot load. How would you help someone finish the task?",
+        "alternateAttempt": "I would show an accessible message with a retry button and test it with a keyboard.",
+        "better": "You described an accessible fallback and a keyboard check.",
+        "verification": "How would you check that a screen reader announces the message?"
+      },
+      "mid": {
+        "q": "Which trade-off would you make between hiding an unsupported widget and showing a fallback?",
+        "a": "I would hide it so the checkout page still loads.",
+        "demonstrated": "You prioritised keeping the rest of the page usable.",
+        "gap": "You did not explain when hiding a widget could block a required step.",
+        "tryit": "Compare the fallback for a missing banner with a missing consent step.",
+        "tip": "Describe how the consequences change between those two cases.",
+        "followup": "Compare the fallback for a missing banner with a missing consent step.",
+        "alternateAttempt": "I would skip a promotional banner but block checkout if a required step fails.",
+        "better": "You treated optional and required content differently.",
+        "verification": "How would you prove a required step cannot be bypassed?"
+      },
+      "senior": {
+        "q": "An older app receives a widget it cannot render. What should happen?",
+        "a": "I would skip that widget so the rest of the page still works.",
+        "demonstrated": "You kept the rest of the page usable when one widget failed.",
+        "gap": "You did not distinguish optional content from a required checkout step.",
+        "tryit": "How would you handle an unsupported widget that collects mandatory consent?",
+        "tip": "Explain what the user can still do, what must be blocked and how you would verify it.",
+        "followup": "What if the missing widget collects mandatory consent?",
+        "alternateAttempt": "I would hide optional content and block any required step until a supported route is available.",
+        "better": "You distinguished optional content from a blocking step and offered a recovery route.",
+        "verification": "How would you test that fallback on an older client?"
+      }
+    },
+    "alternates": [
+      {
+        "topic": "performance",
+        "q": "A release doubled first render time. What would you measure first?"
+      },
+      {
+        "topic": "accessibility",
+        "q": "How would you check that a keyboard user can finish a form?"
+      }
+    ]
+  },
+  "backend": {
+    "name": "Backend Engineer",
+    "topic": "Order creation",
+    "opener": "Which service or data decision did you personally own?",
+    "intro": "I built the order endpoint. We keep a request ID so retries can be recognised.",
+    "summary": "You identified the order endpoint as your responsibility.",
+    "levels": {
+      "early": {
+        "q": "What should your service do when the same order request arrives twice?",
+        "a": "I would check whether the order already exists.",
+        "demonstrated": "You identified a check for an existing order.",
+        "gap": "What should the caller receive when the order exists?",
+        "tryit": "How should the API respond to a repeat request for a completed order?",
+        "tip": "Explain how the caller can identify the original order.",
+        "followup": "How should the API respond to a repeat request for a completed order?",
+        "alternateAttempt": "I would return the saved order ID for a completed request.",
+        "better": "You explained how the caller recovers the completed order.",
+        "verification": "How would you check that only one order exists?"
+      },
+      "mid": {
+        "q": "Where would you store the request ID so another worker can recognise a retry?",
+        "a": "I would store it in a cache that all workers can read.",
+        "demonstrated": "You proposed a shared place to look up the request ID.",
+        "gap": "You did not explain how to handle two workers checking at the same time.",
+        "tryit": "Two workers see a missing request ID at once. How do you prevent duplicate orders?",
+        "tip": "Identify the step that only one worker may complete.",
+        "followup": "Two workers see a missing request ID at once. How do you prevent duplicate orders?",
+        "alternateAttempt": "I would use a database uniqueness constraint on the business key and fetch the existing result on a conflict.",
+        "better": "You named a shared guarantee and a way to resolve a conflict.",
+        "verification": "How would you test two writes arriving at once?"
+      },
+      "senior": {
+        "q": "A retry reaches a second server while the first request is still running. How do you prevent two orders?",
+        "a": "I would keep a lock in memory on the first server until the order is saved.",
+        "demonstrated": "You identified that simultaneous requests need coordination.",
+        "gap": "A lock local to one server cannot coordinate a second server.",
+        "tryit": "Two servers receive the same request ID together. How would you ensure only one order is created?",
+        "tip": "Name the shared guarantee that prevents a second write. Then explain how you would test it.",
+        "followup": "What can the second server observe about that lock?",
+        "alternateAttempt": "I would enforce a unique business key in the database transaction and return the committed order on retry.",
+        "better": "You placed duplicate prevention in the database and described how to recover the first result.",
+        "verification": "How would you simulate a lost response after the first transaction commits?"
+      }
+    },
+    "alternates": [
+      {
+        "topic": "query_performance",
+        "q": "A database query became slow after a release. What would you inspect first?"
+      },
+      {
+        "topic": "cache_consistency",
+        "q": "Customers see stale prices after an update. How would you diagnose the cause?"
+      }
+    ]
+  },
+  "fullstack": {
+    "name": "Full-stack Engineer",
+    "topic": "Order recovery",
+    "opener": "Walk me through one feature you worked on from the screen to the database.",
+    "intro": "I built the checkout form and the order API. We write the order before sending the confirmation.",
+    "summary": "You described both the checkout form and the order API you built.",
+    "levels": {
+      "early": {
+        "q": "The request times out. What can the screen reliably tell the customer?",
+        "a": "I would show an error and let them retry.",
+        "demonstrated": "You offered the customer a way to retry.",
+        "gap": "The server may already have saved the order. A timeout leaves the outcome unknown.",
+        "tryit": "What should the page show while the server checks the order?",
+        "tip": "Describe a pending state and where the final status comes from.",
+        "followup": "What should the page show while the server checks the order?",
+        "alternateAttempt": "I would show an unknown status while checking the order with the API.",
+        "better": "You separated an unknown result from a confirmed failure.",
+        "verification": "How would you check the final screen after a late response?"
+      },
+      "mid": {
+        "q": "The order is saved but the response is lost. How does the page find the result?",
+        "a": "I would refresh the order list and show the most recent order.",
+        "demonstrated": "You looked for the result on the server.",
+        "gap": "The newest order could belong to a different submission.",
+        "tryit": "How would the page find the result of this specific request?",
+        "tip": "Trace one identifier from submission to the status lookup.",
+        "followup": "How would the page find the result of this specific request?",
+        "alternateAttempt": "I would ask the API for the result using the request identifier we saved before submitting.",
+        "better": "You connected a client request identifier to a server lookup.",
+        "verification": "How would you test two tabs submitting different orders?"
+      },
+      "senior": {
+        "q": "After a timeout and a page refresh, how does the UI recover the correct order?",
+        "a": "I would send the same form again and wait for a successful response.",
+        "demonstrated": "You described how the page could retry after a lost response.",
+        "gap": "You did not explain how the server distinguishes a retry from a new order.",
+        "tryit": "How would the browser and API agree that a second request belongs to the original order?",
+        "tip": "Trace the request identity across a reload, the server write and the final screen.",
+        "followup": "How would the server know whether this was a new order?",
+        "alternateAttempt": "I would persist a request ID before sending, then reconcile with the order API using the same key after refresh.",
+        "better": "You connected browser recovery to a stable identity on the server.",
+        "verification": "Which test would prove that one order was saved and the correct confirmation appeared?"
+      }
+    },
+    "alternates": [
+      {
+        "topic": "latency",
+        "q": "A page loads slowly. How would you separate browser time from API time?"
+      },
+      {
+        "topic": "uploads",
+        "q": "A large upload stops halfway. How would the browser and server resume it?"
+      }
+    ]
+  }
+}

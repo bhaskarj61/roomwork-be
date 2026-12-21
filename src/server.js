@@ -1,3 +1,4 @@
+import { PostgresReadinessRepository } from './infrastructure/postgres-readiness-repository.js';
 import { LocalReadinessRepository } from './infrastructure/local-readiness-repository.js';
 import { readinessRoutes } from './routes/readiness.js';
 import Fastify from 'fastify';
@@ -14,13 +15,19 @@ import { healthRoutes } from './routes/health.js';
 import { interviewRoutes } from './routes/interviews.js';
 import { authRoutes } from './routes/auth.js';
 import { planRoutes } from './routes/plans.js';
+import { PostgresPlanRepository } from './infrastructure/postgres-plan-repository.js';
 import { LocalPlanRepository } from './infrastructure/local-plan-repository.js';
+import {readPaymentConfig,verifyPaymentDatabase} from './payments/config.js';
+import {PostgresPaymentRepository} from './payments/repository.js';
+import {RazorpayTestProvider} from './payments/provider.js';
+import {TestPaymentService} from './payments/service.js';
+import {testPaymentRoutes} from './payments/routes.js';
 
 if (config.isProduction) throw new Error('Production startup is disabled until plans, readiness and interview storage are migrated and verified.');
 
 const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? 'info', redact: ['req.headers.authorization', 'req.headers.cookie'] }, bodyLimit: 64 * 1024 });
 const repository = new MemorySessionRepository();
-const readinessRepository = new LocalReadinessRepository(process.env.READINESS_STORE_PATH ?? './data/readiness-store.json');
+
 if (!['json','postgres'].includes(config.authStorage)) throw new Error('AUTH_STORAGE must be json or postgres.');
 const authPool = config.authStorage === 'postgres' ? createDatabasePool() : null;
 if (authPool) {
@@ -28,11 +35,24 @@ if (authPool) {
   catch { await authPool.end(); throw new Error('Authentication database unavailable or not migrated. Run npm run db:migrate before starting the API.'); }
   app.addHook('onClose', async () => { await authPool.end(); });
 }
+if (!['json','postgres'].includes(config.readinessStorage)) throw new Error('READINESS_STORAGE must be json or postgres.');
+if (config.readinessStorage === 'postgres' && !authPool) throw new Error('PostgreSQL preparation requires AUTH_STORAGE=postgres.');
+if (config.readinessStorage === 'postgres') await authPool.query('SELECT user_id FROM preparation_accounts LIMIT 0');
+const readinessRepository = config.readinessStorage === 'postgres' ? new PostgresReadinessRepository(authPool) : new LocalReadinessRepository(process.env.READINESS_STORE_PATH ?? './data/readiness-store.json');
 const authRepository = authPool ? new PostgresAuthRepository(authPool) : new LocalAuthRepository(config.authStorePath);
 const googleVerifier = config.googleClientId ? new GoogleIdTokenVerifier(config.googleClientId) : null;
 const authService = new AuthService(authRepository, googleVerifier);
 const interviewService = new InterviewService(repository);
-const planService = new PlanService(new LocalPlanRepository(config.planStorePath));
+if (!['json', 'postgres'].includes(config.planStorage)) throw new Error('PLAN_STORAGE must be json or postgres.');
+if (config.planStorage === 'postgres' && !authPool) throw new Error('PostgreSQL credits require AUTH_STORAGE=postgres.');
+if (config.planStorage === 'postgres') await authPool.query('SELECT user_id FROM credit_accounts LIMIT 0');
+const planService = new PlanService(config.planStorage === 'postgres' ? new PostgresPlanRepository(authPool) : new LocalPlanRepository(config.planStorePath));
+// Default off. No provider, database or payment logic on interview routes.
+const paymentConfig=readPaymentConfig();
+await verifyPaymentDatabase(authPool,paymentConfig);
+const paymentService=new TestPaymentService(paymentConfig,
+  paymentConfig.enabled?new PostgresPaymentRepository(authPool,paymentConfig.stagingId):null,
+  paymentConfig.enabled?new RazorpayTestProvider(paymentConfig):null);
 app.decorateRequest('user', null);
 
 app.addHook('onRequest', async (request, reply) => {
@@ -58,6 +78,7 @@ app.setErrorHandler((error, request, reply) => {
 });
 
 await app.register(healthRoutes, { prefix: '/v1' });
+await app.register(testPaymentRoutes,{prefix:'/v1',service:paymentService,webOrigin:config.webOrigin});
 await app.register(authRoutes, { prefix: '/v1', service: authService, secureCookies: config.isProduction, googleClientId: config.googleClientId });
 await app.register(planRoutes, { prefix: '/v1', service: planService, requireAuth: async (request, reply) => {
   if (!request.user) return reply.code(401).send({ error: 'Sign in to view your interview allowance.' });

@@ -1,0 +1,799 @@
+{
+  "kind": "actual HTTP routes, synthetic auth / provider report stubs; not live AI",
+  "tokenCalls": 18,
+  "reports": 18,
+  "captures": [
+    {
+      "role": "frontend",
+      "level": "early",
+      "branch": "weaker",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which user-facing behaviour did you personally implement?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the registry that turns server configuration into widgets on our checkout page."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Suppose the server sends an unknown widget. What would the user see?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would show a placeholder instead of a broken widget."
+        },
+        {
+          "speaker": "Alex",
+          "text": "An item cannot load. How would you help someone finish the task?"
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "early",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would show a placeholder instead of a broken widget.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "frontend",
+      "level": "early",
+      "branch": "stronger",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which user-facing behaviour did you personally implement?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the registry that turns server configuration into widgets on our checkout page."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Suppose the server sends an unknown widget. What would the user see?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would show an accessible message with a retry button and test it with a keyboard."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How would you test that fallback on an older client?"
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "early",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would show an accessible message with a retry button and test it with a keyboard.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "frontend",
+      "level": "mid",
+      "branch": "weaker",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which user-facing behaviour did you personally implement?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the registry that turns server configuration into widgets on our checkout page."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Which trade-off would you make between hiding an unsupported widget and showing a fallback?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would hide it so the checkout page still loads."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What if the missing widget collects mandatory consent?"
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "mid",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would hide it so the checkout page still loads.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "frontend",
+      "level": "mid",
+      "branch": "stronger",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which user-facing behaviour did you personally implement?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the registry that turns server configuration into widgets on our checkout page."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Which trade-off would you make between hiding an unsupported widget and showing a fallback?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would skip a promotional banner but block checkout if a required step fails."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How would you test that fallback on an older client?"
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "mid",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would skip a promotional banner but block checkout if a required step fails.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "frontend",
+      "level": "senior",
+      "branch": "weaker",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which user-facing behaviour did you personally implement?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the registry that turns server configuration into widgets on our checkout page."
+        },
+        {
+          "speaker": "Alex",
+          "text": "An older app receives a widget it cannot render. What should happen?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would skip that widget so the rest of the page still works."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What if the missing widget collects mandatory consent?"
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would skip that widget so the rest of the page still works.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "frontend",
+      "level": "senior",
+      "branch": "stronger",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which user-facing behaviour did you personally implement?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the registry that turns server configuration into widgets on our checkout page."
+        },
+        {
+          "speaker": "Alex",
+          "text": "An older app receives a widget it cannot render. What should happen?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would hide optional content and block any required step until a supported route is available."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How would you test that fallback on an older client?"
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would hide optional content and block any required step until a supported route is available.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "backend",
+      "level": "early",
+      "branch": "weaker",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which service or data decision did you personally own?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the order endpoint. We keep a request ID so retries can be recognised."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What should your service do when the same order request arrives twice?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would check whether the order already exists."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Which implementation decision was yours?"
+        }
+      ],
+      "feedback": {
+        "role": "backend-engineer",
+        "level": "early",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would check whether the order already exists.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "backend",
+      "level": "early",
+      "branch": "stronger",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which service or data decision did you personally own?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the order endpoint. We keep a request ID so retries can be recognised."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What should your service do when the same order request arrives twice?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would return the saved order ID for a completed request."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How would you test two writes arriving at once?"
+        }
+      ],
+      "feedback": {
+        "role": "backend-engineer",
+        "level": "early",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would return the saved order ID for a completed request.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "backend",
+      "level": "mid",
+      "branch": "weaker",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which service or data decision did you personally own?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the order endpoint. We keep a request ID so retries can be recognised."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Where would you store the request ID so another worker can recognise a retry?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would store it in a cache that all workers can read."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What trade-off did you accept when a cached price becomes stale?"
+        }
+      ],
+      "feedback": {
+        "role": "backend-engineer",
+        "level": "mid",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would store it in a cache that all workers can read.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "backend",
+      "level": "mid",
+      "branch": "stronger",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which service or data decision did you personally own?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the order endpoint. We keep a request ID so retries can be recognised."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Where would you store the request ID so another worker can recognise a retry?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would use a database uniqueness constraint on the business key and fetch the existing result on a conflict."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How would you test two writes arriving at once?"
+        }
+      ],
+      "feedback": {
+        "role": "backend-engineer",
+        "level": "mid",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would use a database uniqueness constraint on the business key and fetch the existing result on a conflict.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "backend",
+      "level": "senior",
+      "branch": "weaker",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which service or data decision did you personally own?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the order endpoint. We keep a request ID so retries can be recognised."
+        },
+        {
+          "speaker": "Alex",
+          "text": "A retry reaches a second server while the first request is running. How do you prevent two orders?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would keep a lock in memory on the first server until the order is saved."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What can the second server observe about that lock?"
+        }
+      ],
+      "feedback": {
+        "role": "backend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would keep a lock in memory on the first server until the order is saved.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "backend",
+      "level": "senior",
+      "branch": "stronger",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which service or data decision did you personally own?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the order endpoint. We keep a request ID so retries can be recognised."
+        },
+        {
+          "speaker": "Alex",
+          "text": "A retry reaches a second server while the first request is running. How do you prevent two orders?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would enforce a unique business key in the database transaction and return the committed order on retry."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What does the caller receive while the original request is still running?"
+        }
+      ],
+      "feedback": {
+        "role": "backend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would enforce a unique business key in the database transaction and return the committed order on retry.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "fullstack",
+      "level": "early",
+      "branch": "weaker",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Walk me through one feature you worked on from the screen to the database."
+        },
+        {
+          "speaker": "You",
+          "text": "I built the checkout form and the order API. We write the order before sending the confirmation."
+        },
+        {
+          "speaker": "Alex",
+          "text": "The request times out. What can the screen reliably tell the customer?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would show an error and let them retry."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Which implementation decision was yours?"
+        }
+      ],
+      "feedback": {
+        "role": "fullstack-engineer",
+        "level": "early",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would show an error and let them retry.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "fullstack",
+      "level": "early",
+      "branch": "stronger",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Walk me through one feature you worked on from the screen to the database."
+        },
+        {
+          "speaker": "You",
+          "text": "I built the checkout form and the order API. We write the order before sending the confirmation."
+        },
+        {
+          "speaker": "Alex",
+          "text": "The request times out. What can the screen reliably tell the customer?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would show an unknown status while checking the order with the API."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Which test proves one order was saved and the right confirmation appeared?"
+        }
+      ],
+      "feedback": {
+        "role": "fullstack-engineer",
+        "level": "early",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would show an unknown status while checking the order with the API.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "fullstack",
+      "level": "mid",
+      "branch": "weaker",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Walk me through one feature you worked on from the screen to the database."
+        },
+        {
+          "speaker": "You",
+          "text": "I built the checkout form and the order API. We write the order before sending the confirmation."
+        },
+        {
+          "speaker": "Alex",
+          "text": "The order is saved but the response is lost. How does the page find the result?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would refresh the order list and show the most recent order."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Which implementation decision was yours?"
+        }
+      ],
+      "feedback": {
+        "role": "fullstack-engineer",
+        "level": "mid",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would refresh the order list and show the most recent order.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "fullstack",
+      "level": "mid",
+      "branch": "stronger",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Walk me through one feature you worked on from the screen to the database."
+        },
+        {
+          "speaker": "You",
+          "text": "I built the checkout form and the order API. We write the order before sending the confirmation."
+        },
+        {
+          "speaker": "Alex",
+          "text": "The order is saved but the response is lost. How does the page find the result?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would ask the API for the result using the request identifier we saved before submitting."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Which test proves one order was saved and the right confirmation appeared?"
+        }
+      ],
+      "feedback": {
+        "role": "fullstack-engineer",
+        "level": "mid",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would ask the API for the result using the request identifier we saved before submitting.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "fullstack",
+      "level": "senior",
+      "branch": "weaker",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Walk me through one feature you worked on from the screen to the database."
+        },
+        {
+          "speaker": "You",
+          "text": "I built the checkout form and the order API. We write the order before sending the confirmation."
+        },
+        {
+          "speaker": "Alex",
+          "text": "After a timeout and a page refresh, how does the UI recover the correct order?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would send the same form again and wait for a successful response."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How would the server know whether this was a new order?"
+        }
+      ],
+      "feedback": {
+        "role": "fullstack-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would send the same form again and wait for a successful response.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    },
+    {
+      "role": "fullstack",
+      "level": "senior",
+      "branch": "stronger",
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Walk me through one feature you worked on from the screen to the database."
+        },
+        {
+          "speaker": "You",
+          "text": "I built the checkout form and the order API. We write the order before sending the confirmation."
+        },
+        {
+          "speaker": "Alex",
+          "text": "After a timeout and a page refresh, how does the UI recover the correct order?"
+        },
+        {
+          "speaker": "You",
+          "text": "I would persist a request ID before sending, then reconcile with the order API using the same key after refresh."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Which test proves one order was saved and the right confirmation appeared?"
+        }
+      ],
+      "feedback": {
+        "role": "fullstack-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u2",
+        "quote": "I would persist a request ID before sending, then reconcile with the order API using the same key after refresh.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "How would you verify the result under a changed constraint?",
+        "hint": "Name a test and the expected result."
+      }
+    }
+  ]
+}

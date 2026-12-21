@@ -1,0 +1,1371 @@
+[
+  {
+    "adapter": "json",
+    "scenario": "crash-save",
+    "first": null,
+    "initialModelCalls": 1,
+    "recoveryModelCalls": 0,
+    "recovered": {
+      "beforeAllowance": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "privateAnswerPersisted": true,
+      "priorPreserved": false,
+      "status": 200,
+      "body": {
+        "sessionSummary": "Synthetic report.",
+        "evidenceLevel": "limited",
+        "skillAssessment": {
+          "technical": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "reasoning": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "communication": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          }
+        },
+        "strengths": [],
+        "focusAreas": [],
+        "answerFeedback": [],
+        "topicCoverage": [],
+        "nextPractice": "Describe the expected result.",
+        "evidenceWarnings": [
+          "A skill without verified answer references was left unassessed."
+        ],
+        "projectScreen": {
+          "role": "frontend-engineer",
+          "level": "senior",
+          "notAssessed": [
+            "Coding",
+            "System design",
+            "Leadership"
+          ],
+          "empty": false,
+          "inputId": "u1",
+          "quote": "I owned the client-side fallback and wrote its tests.",
+          "topic": "your engineering decision",
+          "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+          "needed": "Explain how you verified the fallback.",
+          "nextQuestion": "Which test verifies the fallback?",
+          "hint": "Describe the expected result."
+        },
+        "savedReportId": "37215f8a-86b8-4d0b-8a4f-c5c081dad3f3",
+        "planState": {
+          "planId": "free_trial",
+          "maxDurationSeconds": 240,
+          "availableInterviews": 0,
+          "usedInterviews": 1,
+          "reservedInterviews": 0
+        }
+      },
+      "ownerGet": 200,
+      "otherGet": 404,
+      "accountGet": 200,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": [
+        "37215f8a-86b8-4d0b-8a4f-c5c081dad3f3"
+      ],
+      "tasks": [
+        "37215f8a-86b8-4d0b-8a4f-c5c081dad3f3:project-screen"
+      ],
+      "modelCalls": 0
+    }
+  },
+  {
+    "adapter": "json",
+    "scenario": "lost-response",
+    "first": {
+      "statuses": [
+        200
+      ],
+      "bodies": [
+        {
+          "sessionSummary": "Synthetic report.",
+          "evidenceLevel": "limited",
+          "skillAssessment": {
+            "technical": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "reasoning": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "communication": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            }
+          },
+          "strengths": [],
+          "focusAreas": [],
+          "answerFeedback": [],
+          "topicCoverage": [],
+          "nextPractice": "Describe the expected result.",
+          "evidenceWarnings": [
+            "A skill without verified answer references was left unassessed."
+          ],
+          "projectScreen": {
+            "role": "frontend-engineer",
+            "level": "senior",
+            "notAssessed": [
+              "Coding",
+              "System design",
+              "Leadership"
+            ],
+            "empty": false,
+            "inputId": "u1",
+            "quote": "I owned the client-side fallback and wrote its tests.",
+            "topic": "your engineering decision",
+            "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+            "needed": "Explain how you verified the fallback.",
+            "nextQuestion": "Which test verifies the fallback?",
+            "hint": "Describe the expected result."
+          },
+          "savedReportId": "be6a9769-c21b-481b-acb3-c5d9073b14f3",
+          "planState": {
+            "planId": "free_trial",
+            "maxDurationSeconds": 240,
+            "availableInterviews": 0,
+            "usedInterviews": 1,
+            "reservedInterviews": 0
+          }
+        }
+      ],
+      "modelCalls": 1
+    },
+    "initialModelCalls": 1,
+    "recoveryModelCalls": 0,
+    "recovered": {
+      "beforeAllowance": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "privateAnswerPersisted": true,
+      "priorPreserved": false,
+      "status": 200,
+      "body": {
+        "sessionSummary": "Synthetic report.",
+        "evidenceLevel": "limited",
+        "skillAssessment": {
+          "technical": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "reasoning": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "communication": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          }
+        },
+        "strengths": [],
+        "focusAreas": [],
+        "answerFeedback": [],
+        "topicCoverage": [],
+        "nextPractice": "Describe the expected result.",
+        "evidenceWarnings": [
+          "A skill without verified answer references was left unassessed."
+        ],
+        "projectScreen": {
+          "role": "frontend-engineer",
+          "level": "senior",
+          "notAssessed": [
+            "Coding",
+            "System design",
+            "Leadership"
+          ],
+          "empty": false,
+          "inputId": "u1",
+          "quote": "I owned the client-side fallback and wrote its tests.",
+          "topic": "your engineering decision",
+          "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+          "needed": "Explain how you verified the fallback.",
+          "nextQuestion": "Which test verifies the fallback?",
+          "hint": "Describe the expected result."
+        },
+        "savedReportId": "be6a9769-c21b-481b-acb3-c5d9073b14f3",
+        "planState": {
+          "planId": "free_trial",
+          "maxDurationSeconds": 240,
+          "availableInterviews": 0,
+          "usedInterviews": 1,
+          "reservedInterviews": 0
+        }
+      },
+      "ownerGet": 200,
+      "otherGet": 404,
+      "accountGet": 200,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": [
+        "be6a9769-c21b-481b-acb3-c5d9073b14f3"
+      ],
+      "tasks": [
+        "be6a9769-c21b-481b-acb3-c5d9073b14f3:project-screen"
+      ],
+      "modelCalls": 0
+    }
+  },
+  {
+    "adapter": "json",
+    "scenario": "unknown-commit",
+    "first": {
+      "statuses": [
+        200
+      ],
+      "bodies": [
+        {
+          "sessionSummary": "Synthetic report.",
+          "evidenceLevel": "limited",
+          "skillAssessment": {
+            "technical": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "reasoning": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "communication": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            }
+          },
+          "strengths": [],
+          "focusAreas": [],
+          "answerFeedback": [],
+          "topicCoverage": [],
+          "nextPractice": "Describe the expected result.",
+          "evidenceWarnings": [
+            "A skill without verified answer references was left unassessed."
+          ],
+          "projectScreen": {
+            "role": "frontend-engineer",
+            "level": "senior",
+            "notAssessed": [
+              "Coding",
+              "System design",
+              "Leadership"
+            ],
+            "empty": false,
+            "inputId": "u1",
+            "quote": "I owned the client-side fallback and wrote its tests.",
+            "topic": "your engineering decision",
+            "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+            "needed": "Explain how you verified the fallback.",
+            "nextQuestion": "Which test verifies the fallback?",
+            "hint": "Describe the expected result."
+          },
+          "savedReportId": "8adda4bf-d180-4bea-8f5c-411e826f5983",
+          "planState": {
+            "planId": "free_trial",
+            "maxDurationSeconds": 240,
+            "availableInterviews": 0,
+            "usedInterviews": 1,
+            "reservedInterviews": 0
+          }
+        }
+      ],
+      "modelCalls": 1
+    },
+    "initialModelCalls": 1,
+    "recoveryModelCalls": 0,
+    "recovered": {
+      "beforeAllowance": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "privateAnswerPersisted": true,
+      "priorPreserved": false,
+      "status": 200,
+      "body": {
+        "sessionSummary": "Synthetic report.",
+        "evidenceLevel": "limited",
+        "skillAssessment": {
+          "technical": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "reasoning": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "communication": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          }
+        },
+        "strengths": [],
+        "focusAreas": [],
+        "answerFeedback": [],
+        "topicCoverage": [],
+        "nextPractice": "Describe the expected result.",
+        "evidenceWarnings": [
+          "A skill without verified answer references was left unassessed."
+        ],
+        "projectScreen": {
+          "role": "frontend-engineer",
+          "level": "senior",
+          "notAssessed": [
+            "Coding",
+            "System design",
+            "Leadership"
+          ],
+          "empty": false,
+          "inputId": "u1",
+          "quote": "I owned the client-side fallback and wrote its tests.",
+          "topic": "your engineering decision",
+          "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+          "needed": "Explain how you verified the fallback.",
+          "nextQuestion": "Which test verifies the fallback?",
+          "hint": "Describe the expected result."
+        },
+        "savedReportId": "8adda4bf-d180-4bea-8f5c-411e826f5983",
+        "planState": {
+          "planId": "free_trial",
+          "maxDurationSeconds": 240,
+          "availableInterviews": 0,
+          "usedInterviews": 1,
+          "reservedInterviews": 0
+        }
+      },
+      "ownerGet": 200,
+      "otherGet": 404,
+      "accountGet": 200,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": [
+        "8adda4bf-d180-4bea-8f5c-411e826f5983"
+      ],
+      "tasks": [
+        "8adda4bf-d180-4bea-8f5c-411e826f5983:project-screen"
+      ],
+      "modelCalls": 0
+    }
+  },
+  {
+    "adapter": "json",
+    "scenario": "unknown-rollback",
+    "first": {
+      "statuses": [
+        500
+      ],
+      "bodies": [
+        {
+          "statusCode": 500,
+          "error": "Internal Server Error",
+          "message": "Synthetic uncertain stage outcome"
+        }
+      ],
+      "modelCalls": 1
+    },
+    "initialModelCalls": 1,
+    "recoveryModelCalls": 0,
+    "recovered": {
+      "beforeAllowance": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "privateAnswerPersisted": false,
+      "priorPreserved": false,
+      "status": 410,
+      "body": {
+        "statusCode": 410,
+        "error": "Gone",
+        "message": "This interview no longer has an active allowance."
+      },
+      "ownerGet": 410,
+      "otherGet": 404,
+      "accountGet": 200,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "reports": [],
+      "tasks": [],
+      "modelCalls": 0
+    }
+  },
+  {
+    "adapter": "json",
+    "scenario": "concurrent",
+    "first": {
+      "statuses": [
+        200,
+        200
+      ],
+      "bodies": [
+        {
+          "sessionSummary": "Synthetic report.",
+          "evidenceLevel": "limited",
+          "skillAssessment": {
+            "technical": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "reasoning": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "communication": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            }
+          },
+          "strengths": [],
+          "focusAreas": [],
+          "answerFeedback": [],
+          "topicCoverage": [],
+          "nextPractice": "Describe the expected result.",
+          "evidenceWarnings": [
+            "A skill without verified answer references was left unassessed."
+          ],
+          "projectScreen": {
+            "role": "frontend-engineer",
+            "level": "senior",
+            "notAssessed": [
+              "Coding",
+              "System design",
+              "Leadership"
+            ],
+            "empty": false,
+            "inputId": "u1",
+            "quote": "I owned the client-side fallback and wrote its tests.",
+            "topic": "your engineering decision",
+            "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+            "needed": "Explain how you verified the fallback.",
+            "nextQuestion": "Which test verifies the fallback?",
+            "hint": "Describe the expected result."
+          },
+          "savedReportId": "886da708-16c7-462c-9f33-c4b8c93e936a",
+          "planState": {
+            "planId": "free_trial",
+            "maxDurationSeconds": 240,
+            "availableInterviews": 0,
+            "usedInterviews": 1,
+            "reservedInterviews": 0
+          }
+        },
+        {
+          "sessionSummary": "Synthetic report.",
+          "evidenceLevel": "limited",
+          "skillAssessment": {
+            "technical": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "reasoning": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "communication": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            }
+          },
+          "strengths": [],
+          "focusAreas": [],
+          "answerFeedback": [],
+          "topicCoverage": [],
+          "nextPractice": "Describe the expected result.",
+          "evidenceWarnings": [
+            "A skill without verified answer references was left unassessed."
+          ],
+          "projectScreen": {
+            "role": "frontend-engineer",
+            "level": "senior",
+            "notAssessed": [
+              "Coding",
+              "System design",
+              "Leadership"
+            ],
+            "empty": false,
+            "inputId": "u1",
+            "quote": "I owned the client-side fallback and wrote its tests.",
+            "topic": "your engineering decision",
+            "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+            "needed": "Explain how you verified the fallback.",
+            "nextQuestion": "Which test verifies the fallback?",
+            "hint": "Describe the expected result."
+          },
+          "savedReportId": "886da708-16c7-462c-9f33-c4b8c93e936a",
+          "planState": {
+            "planId": "free_trial",
+            "maxDurationSeconds": 240,
+            "availableInterviews": 0,
+            "usedInterviews": 1,
+            "reservedInterviews": 0
+          }
+        }
+      ],
+      "modelCalls": 1
+    },
+    "initialModelCalls": 1,
+    "recoveryModelCalls": 0,
+    "recovered": {
+      "beforeAllowance": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "privateAnswerPersisted": true,
+      "priorPreserved": false,
+      "status": 200,
+      "body": {
+        "sessionSummary": "Synthetic report.",
+        "evidenceLevel": "limited",
+        "skillAssessment": {
+          "technical": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "reasoning": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "communication": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          }
+        },
+        "strengths": [],
+        "focusAreas": [],
+        "answerFeedback": [],
+        "topicCoverage": [],
+        "nextPractice": "Describe the expected result.",
+        "evidenceWarnings": [
+          "A skill without verified answer references was left unassessed."
+        ],
+        "projectScreen": {
+          "role": "frontend-engineer",
+          "level": "senior",
+          "notAssessed": [
+            "Coding",
+            "System design",
+            "Leadership"
+          ],
+          "empty": false,
+          "inputId": "u1",
+          "quote": "I owned the client-side fallback and wrote its tests.",
+          "topic": "your engineering decision",
+          "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+          "needed": "Explain how you verified the fallback.",
+          "nextQuestion": "Which test verifies the fallback?",
+          "hint": "Describe the expected result."
+        },
+        "savedReportId": "886da708-16c7-462c-9f33-c4b8c93e936a",
+        "planState": {
+          "planId": "free_trial",
+          "maxDurationSeconds": 240,
+          "availableInterviews": 0,
+          "usedInterviews": 1,
+          "reservedInterviews": 0
+        }
+      },
+      "ownerGet": 200,
+      "otherGet": 404,
+      "accountGet": 200,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": [
+        "886da708-16c7-462c-9f33-c4b8c93e936a"
+      ],
+      "tasks": [
+        "886da708-16c7-462c-9f33-c4b8c93e936a:project-screen"
+      ],
+      "modelCalls": 0
+    }
+  },
+  {
+    "adapter": "json",
+    "scenario": "late-worker",
+    "first": {
+      "statuses": [
+        409
+      ],
+      "bodies": [
+        {
+          "statusCode": 409,
+          "error": "Conflict",
+          "message": "This interview no longer has an active allowance."
+        }
+      ],
+      "modelCalls": 1
+    },
+    "initialModelCalls": 1,
+    "recoveryModelCalls": 0,
+    "recovered": {
+      "beforeAllowance": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "privateAnswerPersisted": false,
+      "priorPreserved": false,
+      "status": 410,
+      "body": {
+        "statusCode": 410,
+        "error": "Gone",
+        "message": "This interview no longer has an active allowance."
+      },
+      "ownerGet": 410,
+      "otherGet": 404,
+      "accountGet": 200,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "reports": [],
+      "tasks": [],
+      "modelCalls": 0
+    }
+  },
+  {
+    "adapter": "json",
+    "scenario": "dispute",
+    "first": {
+      "statuses": [
+        200
+      ],
+      "bodies": [
+        {
+          "sessionSummary": "Synthetic report.",
+          "evidenceLevel": "limited",
+          "skillAssessment": {
+            "technical": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "reasoning": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "communication": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            }
+          },
+          "strengths": [],
+          "focusAreas": [],
+          "answerFeedback": [],
+          "topicCoverage": [],
+          "nextPractice": "Describe the expected result.",
+          "evidenceWarnings": [
+            "A skill without verified answer references was left unassessed."
+          ],
+          "projectScreen": {
+            "role": "frontend-engineer",
+            "level": "senior",
+            "notAssessed": [
+              "Coding",
+              "System design",
+              "Leadership"
+            ],
+            "empty": false,
+            "inputId": "u1",
+            "quote": "I owned the client-side fallback and wrote its tests.",
+            "topic": "your engineering decision",
+            "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+            "needed": "Explain how you verified the fallback.",
+            "nextQuestion": "Which test verifies the fallback?",
+            "hint": "Describe the expected result."
+          },
+          "savedReportId": "7ae7d361-efbd-4316-9bdd-302d241c49f0",
+          "planState": {
+            "planId": "free_trial",
+            "maxDurationSeconds": 240,
+            "availableInterviews": 0,
+            "usedInterviews": 1,
+            "reservedInterviews": 0
+          }
+        }
+      ],
+      "modelCalls": 1
+    },
+    "initialModelCalls": 1,
+    "recoveryModelCalls": 0,
+    "recovered": {
+      "beforeAllowance": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "privateAnswerPersisted": false,
+      "priorPreserved": false,
+      "status": 200,
+      "body": {
+        "sessionSummary": "Synthetic report.",
+        "evidenceLevel": "limited",
+        "skillAssessment": {
+          "technical": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "reasoning": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "communication": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          }
+        },
+        "strengths": [],
+        "focusAreas": [],
+        "answerFeedback": [],
+        "topicCoverage": [],
+        "nextPractice": "Describe the expected result.",
+        "evidenceWarnings": [
+          "A skill without verified answer references was left unassessed."
+        ],
+        "projectScreen": {
+          "role": "frontend-engineer",
+          "level": "senior",
+          "notAssessed": [
+            "Coding",
+            "System design",
+            "Leadership"
+          ],
+          "empty": true,
+          "heading": "No answers to review"
+        },
+        "savedReportId": "7ae7d361-efbd-4316-9bdd-302d241c49f0",
+        "planState": {
+          "planId": "free_trial",
+          "maxDurationSeconds": 240,
+          "availableInterviews": 0,
+          "usedInterviews": 1,
+          "reservedInterviews": 0
+        }
+      },
+      "ownerGet": 200,
+      "otherGet": 404,
+      "accountGet": 200,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": [
+        "7ae7d361-efbd-4316-9bdd-302d241c49f0"
+      ],
+      "tasks": [],
+      "modelCalls": 0
+    }
+  },
+  {
+    "adapter": "json",
+    "scenario": "dispute-during-generation",
+    "first": {
+      "statuses": [
+        200
+      ],
+      "bodies": [
+        {
+          "sessionSummary": "Synthetic report.",
+          "evidenceLevel": "limited",
+          "skillAssessment": {
+            "technical": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "reasoning": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "communication": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            }
+          },
+          "strengths": [],
+          "focusAreas": [],
+          "answerFeedback": [],
+          "topicCoverage": [],
+          "nextPractice": "Describe the expected result.",
+          "evidenceWarnings": [
+            "A skill without verified answer references was left unassessed."
+          ],
+          "projectScreen": {
+            "role": "frontend-engineer",
+            "level": "senior",
+            "notAssessed": [
+              "Coding",
+              "System design",
+              "Leadership"
+            ],
+            "empty": true,
+            "heading": "No answers to review"
+          },
+          "savedReportId": "c75dc809-3957-4c38-9115-27a49deb7c7e",
+          "planState": {
+            "planId": "free_trial",
+            "maxDurationSeconds": 240,
+            "availableInterviews": 0,
+            "usedInterviews": 1,
+            "reservedInterviews": 0
+          }
+        }
+      ],
+      "modelCalls": 1
+    },
+    "initialModelCalls": 1,
+    "recoveryModelCalls": 0,
+    "recovered": {
+      "beforeAllowance": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "privateAnswerPersisted": false,
+      "priorPreserved": false,
+      "status": 200,
+      "body": {
+        "sessionSummary": "Synthetic report.",
+        "evidenceLevel": "limited",
+        "skillAssessment": {
+          "technical": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "reasoning": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "communication": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          }
+        },
+        "strengths": [],
+        "focusAreas": [],
+        "answerFeedback": [],
+        "topicCoverage": [],
+        "nextPractice": "Describe the expected result.",
+        "evidenceWarnings": [
+          "A skill without verified answer references was left unassessed."
+        ],
+        "projectScreen": {
+          "role": "frontend-engineer",
+          "level": "senior",
+          "notAssessed": [
+            "Coding",
+            "System design",
+            "Leadership"
+          ],
+          "empty": true,
+          "heading": "No answers to review"
+        },
+        "savedReportId": "c75dc809-3957-4c38-9115-27a49deb7c7e",
+        "planState": {
+          "planId": "free_trial",
+          "maxDurationSeconds": 240,
+          "availableInterviews": 0,
+          "usedInterviews": 1,
+          "reservedInterviews": 0
+        }
+      },
+      "ownerGet": 200,
+      "otherGet": 404,
+      "accountGet": 200,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": [
+        "c75dc809-3957-4c38-9115-27a49deb7c7e"
+      ],
+      "tasks": [],
+      "modelCalls": 0
+    }
+  },
+  {
+    "adapter": "json",
+    "scenario": "delete",
+    "first": {
+      "statuses": [
+        200
+      ],
+      "bodies": [
+        {
+          "sessionSummary": "Synthetic report.",
+          "evidenceLevel": "limited",
+          "skillAssessment": {
+            "technical": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "reasoning": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "communication": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            }
+          },
+          "strengths": [],
+          "focusAreas": [],
+          "answerFeedback": [],
+          "topicCoverage": [],
+          "nextPractice": "Describe the expected result.",
+          "evidenceWarnings": [
+            "A skill without verified answer references was left unassessed."
+          ],
+          "projectScreen": {
+            "role": "frontend-engineer",
+            "level": "senior",
+            "notAssessed": [
+              "Coding",
+              "System design",
+              "Leadership"
+            ],
+            "empty": false,
+            "inputId": "u1",
+            "quote": "I owned the client-side fallback and wrote its tests.",
+            "topic": "your engineering decision",
+            "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+            "needed": "Explain how you verified the fallback.",
+            "nextQuestion": "Which test verifies the fallback?",
+            "hint": "Describe the expected result."
+          },
+          "savedReportId": "55a337d0-e07c-4e0f-b237-37a1784c05ce",
+          "planState": {
+            "planId": "free_trial",
+            "maxDurationSeconds": 240,
+            "availableInterviews": 0,
+            "usedInterviews": 1,
+            "reservedInterviews": 0
+          }
+        }
+      ],
+      "modelCalls": 1
+    },
+    "initialModelCalls": 1,
+    "recoveryModelCalls": 0,
+    "recovered": {
+      "beforeAllowance": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "privateAnswerPersisted": false,
+      "priorPreserved": false,
+      "status": 410,
+      "body": {
+        "statusCode": 410,
+        "error": "Gone",
+        "message": "Interview report is no longer available."
+      },
+      "ownerGet": 410,
+      "otherGet": 404,
+      "accountGet": 200,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": [],
+      "tasks": [],
+      "modelCalls": 0
+    }
+  },
+  {
+    "adapter": "json",
+    "scenario": "private-loss",
+    "first": {
+      "statuses": [
+        200
+      ],
+      "bodies": [
+        {
+          "sessionSummary": "Synthetic report.",
+          "evidenceLevel": "limited",
+          "skillAssessment": {
+            "technical": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "reasoning": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "communication": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            }
+          },
+          "strengths": [],
+          "focusAreas": [],
+          "answerFeedback": [],
+          "topicCoverage": [],
+          "nextPractice": "Describe the expected result.",
+          "evidenceWarnings": [
+            "A skill without verified answer references was left unassessed."
+          ],
+          "projectScreen": {
+            "role": "frontend-engineer",
+            "level": "senior",
+            "notAssessed": [
+              "Coding",
+              "System design",
+              "Leadership"
+            ],
+            "empty": false,
+            "inputId": "u1",
+            "quote": "I owned the client-side fallback and wrote its tests.",
+            "topic": "your engineering decision",
+            "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+            "needed": "Explain how you verified the fallback.",
+            "nextQuestion": "Which test verifies the fallback?",
+            "hint": "Describe the expected result."
+          },
+          "savedReportId": null,
+          "planState": {
+            "planId": "free_trial",
+            "maxDurationSeconds": 240,
+            "availableInterviews": 0,
+            "usedInterviews": 1,
+            "reservedInterviews": 0
+          }
+        }
+      ],
+      "modelCalls": 1
+    },
+    "initialModelCalls": 1,
+    "recoveryModelCalls": 0,
+    "recovered": {
+      "beforeAllowance": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "privateAnswerPersisted": false,
+      "priorPreserved": false,
+      "status": 404,
+      "body": {
+        "error": "Interview session was not found or has ended."
+      },
+      "ownerGet": 404,
+      "otherGet": 404,
+      "accountGet": 200,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": [],
+      "tasks": [],
+      "modelCalls": 0
+    }
+  },
+  {
+    "adapter": "json",
+    "scenario": "previous-history",
+    "first": {
+      "statuses": [
+        200
+      ],
+      "bodies": [
+        {
+          "sessionSummary": "Synthetic report.",
+          "evidenceLevel": "limited",
+          "skillAssessment": {
+            "technical": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "reasoning": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            },
+            "communication": {
+              "rating": null,
+              "evidenceTurnIds": [],
+              "evidence": "Not assessed",
+              "nextStep": "Explain verification."
+            }
+          },
+          "strengths": [],
+          "focusAreas": [],
+          "answerFeedback": [],
+          "topicCoverage": [],
+          "nextPractice": "Describe the expected result.",
+          "evidenceWarnings": [
+            "A skill without verified answer references was left unassessed."
+          ],
+          "projectScreen": {
+            "role": "frontend-engineer",
+            "level": "senior",
+            "notAssessed": [
+              "Coding",
+              "System design",
+              "Leadership"
+            ],
+            "empty": false,
+            "inputId": "u1",
+            "quote": "I owned the client-side fallback and wrote its tests.",
+            "topic": "your engineering decision",
+            "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+            "needed": "Explain how you verified the fallback.",
+            "nextQuestion": "Which test verifies the fallback?",
+            "hint": "Describe the expected result."
+          },
+          "savedReportId": "e73312a6-f756-42e8-b716-a5e0c84b61a3",
+          "planState": {
+            "planId": "free_trial",
+            "maxDurationSeconds": 240,
+            "availableInterviews": 0,
+            "usedInterviews": 1,
+            "reservedInterviews": 0
+          }
+        }
+      ],
+      "modelCalls": 1
+    },
+    "initialModelCalls": 1,
+    "recoveryModelCalls": 0,
+    "recovered": {
+      "beforeAllowance": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "privateAnswerPersisted": true,
+      "priorPreserved": true,
+      "status": 200,
+      "body": {
+        "sessionSummary": "Synthetic report.",
+        "evidenceLevel": "limited",
+        "skillAssessment": {
+          "technical": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "reasoning": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "communication": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          }
+        },
+        "strengths": [],
+        "focusAreas": [],
+        "answerFeedback": [],
+        "topicCoverage": [],
+        "nextPractice": "Describe the expected result.",
+        "evidenceWarnings": [
+          "A skill without verified answer references was left unassessed."
+        ],
+        "projectScreen": {
+          "role": "frontend-engineer",
+          "level": "senior",
+          "notAssessed": [
+            "Coding",
+            "System design",
+            "Leadership"
+          ],
+          "empty": false,
+          "inputId": "u1",
+          "quote": "I owned the client-side fallback and wrote its tests.",
+          "topic": "your engineering decision",
+          "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+          "needed": "Explain how you verified the fallback.",
+          "nextQuestion": "Which test verifies the fallback?",
+          "hint": "Describe the expected result."
+        },
+        "savedReportId": "e73312a6-f756-42e8-b716-a5e0c84b61a3",
+        "planState": {
+          "planId": "free_trial",
+          "maxDurationSeconds": 240,
+          "availableInterviews": 0,
+          "usedInterviews": 1,
+          "reservedInterviews": 0
+        }
+      },
+      "ownerGet": 200,
+      "otherGet": 404,
+      "accountGet": 200,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": [
+        "e73312a6-f756-42e8-b716-a5e0c84b61a3"
+      ],
+      "tasks": [
+        "e73312a6-f756-42e8-b716-a5e0c84b61a3:project-screen"
+      ],
+      "modelCalls": 0
+    }
+  }
+]

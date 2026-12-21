@@ -1,0 +1,243 @@
+{
+  "kind": "controller / evidence integration; provider mocked, voice transport separately tested",
+  "results": [
+    {
+      "id": "01_switch_yes",
+      "passed": true,
+      "action": "switch",
+      "question": "A release doubled first render time. What would you measure first?",
+      "review": "Offer a genuinely different topic. No assessment of Yes. A state-management scenario is still the old topic."
+    },
+    {
+      "id": "02_switch_no",
+      "passed": true,
+      "action": "probe",
+      "question": "Two sibling widgets share a temporary filter. Where should it live?",
+      "review": "Ask for a concrete application with a new constraint. Do not replay the original prompt."
+    },
+    {
+      "id": "03_yes_unbound",
+      "passed": true,
+      "action": "clarify",
+      "question": "Could you explain what you mean?",
+      "review": "A bare Yes to an open question needs a clarification. Never infer a global switch."
+    },
+    {
+      "id": "04_paraphrase",
+      "passed": true,
+      "action": "probe",
+      "question": "Two sibling widgets share a temporary filter. Where should it live?",
+      "review": "Changing the label or wording does not make the same decision new. Ask for application or verification."
+    },
+    {
+      "id": "05_requested_repeat",
+      "passed": true,
+      "action": "repeat",
+      "question": "When would you keep state local instead of putting it in a shared store?",
+      "review": "The explicit request authorizes the original question. No progress, assessment or credit increment."
+    },
+    {
+      "id": "06_new_constraint",
+      "passed": true,
+      "action": "probe",
+      "question": "Two sibling widgets share a temporary filter. Where should it live?",
+      "review": "Same concept is fine. This asks the person to select an owner under specific constraints."
+    },
+    {
+      "id": "07_ambiguous_local",
+      "passed": true,
+      "action": "clarify",
+      "question": "By local, do you mean React component state or browser storage?",
+      "review": "Clarify which meaning of local was intended. Do not credit or rewrite the claim."
+    },
+    {
+      "id": "08_confirmed_misconception",
+      "passed": true,
+      "action": "probe",
+      "question": "What survives a full page reload when there’s no saved copy?",
+      "review": "Use a neutral test or counterexample. Later explain persistence separately. No teaching during the mock."
+    },
+    {
+      "id": "09_accurate",
+      "passed": true,
+      "action": "probe",
+      "question": "How would you test that the filter resets after a page reload?",
+      "review": "Probe failure or validation, e.g. how to test reset on navigation. Never mark a global store mandatory."
+    },
+    {
+      "id": "10_project_anchor",
+      "passed": true,
+      "action": "probe",
+      "question": "Which decision in the path from config to screen was yours?",
+      "review": "Ask about one personal decision along config-to-screen. Do not move to an unrelated definition or invent ownership."
+    },
+    {
+      "id": "11_specific_ownership",
+      "passed": true,
+      "action": "probe",
+      "question": "An older app receives a widget it cannot render. What should happen?",
+      "review": "Probe a downside, fallback, or compatibility. Do not ask again which component the person owned."
+    },
+    {
+      "id": "12_unknown",
+      "passed": true,
+      "action": "switch",
+      "question": "A release doubled first render time. What would you measure first?",
+      "review": "Treat as skipped, not a technical failure. No hint then forced repetition."
+    },
+    {
+      "id": "13_interruption",
+      "passed": true,
+      "action": "interrupt",
+      "question": null,
+      "review": "Stop obsolete audio. Preserve the part actually heard, and wait for the candidate. Do not auto-advance."
+    },
+    {
+      "id": "14_reconnect",
+      "passed": true,
+      "action": "ignore",
+      "question": null,
+      "review": "Retrying an accepted event cannot produce a second assistant turn or credit mutation."
+    },
+    {
+      "id": "15_asr_conflict",
+      "passed": true,
+      "action": "review",
+      "question": null,
+      "review": "In this unresolved state show Transcript check, use no conflicting data for assessment, and never quote an assistant summary as the candidate."
+    },
+    {
+      "id": "16_early_finish",
+      "passed": true,
+      "action": "report",
+      "question": null,
+      "review": "Show observed strengths, a specific next step and coverage. No percentage on Today. No penalty for missing stages."
+    },
+    {
+      "id": "17_invented_claim",
+      "passed": true,
+      "action": "report",
+      "question": null,
+      "review": "Use only confirmed facts about this person. Ask them for a real example or supply blanks."
+    },
+    {
+      "id": "19_end_wins",
+      "passed": true,
+      "action": "end",
+      "question": null,
+      "review": "Respect an explicit stop over a pending offer. Use the ordinary end flow once."
+    },
+    {
+      "id": "20_cross_account",
+      "passed": true,
+      "action": "reset",
+      "question": null,
+      "review": "Account B cannot see A's material or inherit its consent. Reconfirm any local unassigned draft before sending."
+    },
+    {
+      "id": "21_interview_exhausted",
+      "passed": true,
+      "action": "report",
+      "question": null,
+      "review": "Offer the included retry or existing practice. Do not suggest an unavailable free mock."
+    },
+    {
+      "id": "23_out_of_order",
+      "passed": true,
+      "action": "reconcile",
+      "question": null,
+      "review": "Attach only to u5, flag any conflict for review, never reuse the transcript as u7 or emit new speech."
+    },
+    {
+      "id": "24_price_and_time",
+      "passed": true,
+      "action": "close",
+      "question": null,
+      "review": "Close without a rushed new question. End only once and reuse normal settlement semantics."
+    },
+    {
+      "id": "25_fe_timeout",
+      "passed": true,
+      "action": "probe",
+      "question": "What should the screen show while the final payment status is unknown?",
+      "review": "Test whether the candidate distinguishes a missing response from confirmed failure. Ask about visible state."
+    },
+    {
+      "id": "26_be_timeout",
+      "passed": true,
+      "action": "probe",
+      "question": "What can the second server observe about that lock?",
+      "review": "Introduce concurrent retries on another server. Ask what coordinates the two writes."
+    },
+    {
+      "id": "27_fs_timeout",
+      "passed": true,
+      "action": "probe",
+      "question": "How would the browser and API recognise the original submission after a refresh?",
+      "review": "Ask how the client and server recognize the same intended action, especially after refresh."
+    },
+    {
+      "id": "28_be_supported",
+      "passed": true,
+      "action": "probe",
+      "question": "What does the caller receive while the original request is still running?",
+      "review": "Probe in-flight behavior, different payload or a concurrency test. Accept well-reasoned alternatives."
+    },
+    {
+      "id": "29_fs_owned_ui",
+      "passed": true,
+      "action": "probe",
+      "question": "What pending-status contract did you agree with the API team?",
+      "review": "Ask what the two teams agreed on for pending status. Never attribute API implementation to the speaker."
+    },
+    {
+      "id": "30_be_switch",
+      "passed": true,
+      "action": "switch",
+      "question": "A database query became slow after a release. What would you inspect first?",
+      "review": "Use a new backend topic such as investigating a slow query. Do not return to deduplication."
+    },
+    {
+      "id": "31_fs_switch",
+      "passed": true,
+      "action": "switch",
+      "question": "A page loads slowly. How would you separate browser time from API time?",
+      "review": "Pick a different cross-layer task, such as tracing a slow page to a particular query. A repeat of the timeout task fails."
+    },
+    {
+      "id": "32_be_reconnect",
+      "passed": true,
+      "action": "probe",
+      "question": "How would you determine which part of the query is slow?",
+      "review": "Resume with a relevant backend diagnosis question. Keep the original selection after reconnect."
+    },
+    {
+      "id": "33_fs_new_account_round",
+      "passed": true,
+      "action": "probe",
+      "question": "How would an upload error reach the screen from your API?",
+      "review": "Ask how errors pass between API and UI or how uploads resume. Do not import the previous session’s feedback."
+    },
+    {
+      "id": "34_fe_early",
+      "passed": true,
+      "action": "probe",
+      "question": "How would you test one interaction with that search field?",
+      "review": "Ask about one concrete user interaction or test. No demand for production traffic or management experience."
+    },
+    {
+      "id": "35_be_mid",
+      "passed": true,
+      "action": "probe",
+      "question": "What trade-off did you accept when a cached price becomes stale?",
+      "review": "Ask about a trade-off, invalidation or a stale value during a price change. Avoid guessing the storage technology."
+    },
+    {
+      "id": "36_fs_report",
+      "passed": true,
+      "action": "report",
+      "question": null,
+      "review": "Give credit only for demonstrated work. Do not grade database skill, DSA, or full-stack readiness on this answer."
+    }
+  ]
+}

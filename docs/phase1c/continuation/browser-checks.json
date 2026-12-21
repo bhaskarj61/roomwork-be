@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "case": "C on owner A sign-out → B reload",
+      "notesEmpty": true,
+      "jobEmpty": true,
+      "sharingOff": true,
+      "observed": "Expanded fields contain no A markers after reload."
+    },
+    {
+      "case": "same owner B reload",
+      "restored": true
+    },
+    {
+      "case": "planner 8.5-second simulated delay",
+      "result": "Local source choice remains selectable after bounded 7.5-second provider timeout; timer not started."
+    },
+    {
+      "case": "C off owner A sign-out → B reload",
+      "result": "Notes and JD empty; preparation/save sharing unchecked."
+    }
+  ],
+  "conditions": "Connected React, synthetic identity/provider/media, 1366x768 and 390x844.",
+  "externalCalls": 0
+}

@@ -1,0 +1,406 @@
+{
+  "condition": "real API routes, simulated peer/media/speech and text Responses; not device voice",
+  "captures": [
+    {
+      "case": "rejected→fallback",
+      "speech": [
+        "What part of your chosen project did you work on?",
+        "What result did you see when you ran that check?"
+      ],
+      "turns": [
+        {
+          "id": "3fdc41a7-a0f7-4770-a685-00336e042565",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "a",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation."
+        },
+        {
+          "id": "4efeb941-8c9f-440e-9568-4203d942d8f6",
+          "speaker": "Alex",
+          "text": "What result did you see when you ran that check?"
+        }
+      ],
+      "reportInput": [
+        {
+          "id": "q:a",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "a",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation."
+        }
+      ],
+      "calls": 1,
+      "approvalToSimulatedAudioStartMs": 0.002124999999992383
+    },
+    {
+      "case": "cancel and repeat",
+      "speech": [
+        "What part of your chosen project did you work on?",
+        "What part of your chosen project did you work on?"
+      ],
+      "turns": [
+        {
+          "id": "a",
+          "speaker": "You",
+          "text": "I tested keyboard focus in the venue map."
+        },
+        {
+          "id": "8ed17c3b-fb0c-4e9c-8dac-c4a9aec11d73",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "timeout→late→owner teardown",
+      "speech": [
+        "What part of your chosen project did you work on?",
+        "What result did you see when you ran that check?"
+      ],
+      "calls": 1
+    },
+    {
+      "case": "unrelated",
+      "rejectedDraft": {
+        "question": "What is database replication?"
+      },
+      "delivered": "What result did you see when you ran that check?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "fakeSource",
+      "rejectedDraft": {
+        "question": "How did you test keyboard navigation?",
+        "sourceIds": [
+          "not-a-source"
+        ]
+      },
+      "delivered": "What result did you see when you ran that check?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "ownership",
+      "rejectedDraft": {
+        "question": "Why did you implement the seat map architecture?"
+      },
+      "delivered": "What result did you see when you ran that check?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "metric",
+      "rejectedDraft": {
+        "question": "What did 500 customers say about keyboard navigation?"
+      },
+      "delivered": "What result did you see when you ran that check?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "multiple",
+      "rejectedDraft": {
+        "question": "How did you test navigation and what did you change?"
+      },
+      "delivered": "What result did you see when you ran that check?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "advice",
+      "rejectedDraft": {
+        "question": "You should use Redis. How did navigation work?"
+      },
+      "delivered": "What result did you see when you ran that check?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "private",
+      "rejectedDraft": {
+        "question": "What is your password for navigation?"
+      },
+      "delivered": "What result did you see when you ran that check?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "invalidSupersession",
+      "rejectedDraft": {
+        "question": "How did you test keyboard navigation?",
+        "supersedes": [
+          "not-a-source"
+        ]
+      },
+      "delivered": "What result did you see when you ran that check?",
+      "reportInput": [
+        {
+          "id": "q:bad-case",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "bad-case",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation in the seat map."
+        }
+      ],
+      "calls": 1
+    },
+    {
+      "case": "controls and confirmed switch",
+      "speech": [
+        "What part of your chosen project did you work on?",
+        "What part of your chosen project did you work on?",
+        "A release doubled first render time. What would you measure first?"
+      ],
+      "calls": 0
+    },
+    {
+      "case": "withdraw-first",
+      "speech": [
+        "What part of your chosen project did you work on?",
+        "Which part of your work would you like to explain?"
+      ],
+      "deliveryPosts": [
+        {
+          "operation": "delivered",
+          "questionId": "11ace4f7-eca4-4e77-8b37-05413ece8fc2",
+          "revision": 0
+        },
+        {
+          "operation": "delivered",
+          "questionId": "9da37737-9271-4fdd-9c25-6cfd64acf84d",
+          "revision": 2
+        }
+      ],
+      "turns": [
+        {
+          "id": "11ace4f7-eca4-4e77-8b37-05413ece8fc2",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "retained",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation."
+        },
+        {
+          "id": "9da37737-9271-4fdd-9c25-6cfd64acf84d",
+          "speaker": "Alex",
+          "text": "Which part of your work would you like to explain?"
+        }
+      ]
+    },
+    {
+      "case": "claim-first",
+      "speech": [
+        "What part of your chosen project did you work on?",
+        "Which part of your work would you like to explain?"
+      ],
+      "deliveryPosts": [
+        {
+          "operation": "delivered",
+          "questionId": "f9ffac03-f882-4318-b1d9-708fe699de54",
+          "revision": 0
+        },
+        {
+          "operation": "delivered",
+          "questionId": "e0efd4da-b719-4a17-9725-1fae973b559e",
+          "revision": 2
+        }
+      ],
+      "turns": [
+        {
+          "id": "f9ffac03-f882-4318-b1d9-708fe699de54",
+          "speaker": "Alex",
+          "text": "What part of your chosen project did you work on?"
+        },
+        {
+          "id": "retained",
+          "speaker": "You",
+          "text": "I only tested keyboard navigation."
+        },
+        {
+          "id": "e0efd4da-b719-4a17-9725-1fae973b559e",
+          "speaker": "Alex",
+          "text": "Which part of your work would you like to explain?"
+        }
+      ]
+    },
+    {
+      "case": "failed withdrawal reconciliation",
+      "speech": [
+        "What part of your chosen project did you work on?",
+        "Which part of your work would you like to explain?"
+      ],
+      "updates": [
+        {
+          "status": "Connecting…",
+          "observedAtMs": 302.157041
+        },
+        {
+          "remainingSeconds": 240,
+          "contextSharing": false,
+          "observedAtMs": 303.9455
+        },
+        {
+          "question": "What part of your chosen project did you work on?",
+          "questionId": "353ddf2c-ed6c-4ccd-bb74-a40537b8925f",
+          "turns": [
+            {
+              "id": "353ddf2c-ed6c-4ccd-bb74-a40537b8925f",
+              "speaker": "Alex",
+              "text": "What part of your chosen project did you work on?"
+            }
+          ],
+          "pending": false,
+          "status": "Listening",
+          "observedAtMs": 304.038083
+        },
+        {
+          "contextWithdrawal": "pending",
+          "status": "Stopping project sharing…",
+          "pending": true,
+          "question": "",
+          "observedAtMs": 304.2145
+        },
+        {
+          "contextWithdrawal": "failed",
+          "pending": true,
+          "recoverable": true,
+          "status": "Sharing confirmation failed. Retry before continuing.",
+          "observedAtMs": 304.255166
+        },
+        {
+          "contextWithdrawal": "pending",
+          "status": "Stopping project sharing…",
+          "pending": true,
+          "question": "",
+          "observedAtMs": 304.312958
+        },
+        {
+          "contextWithdrawal": null,
+          "contextSharing": false,
+          "pending": false,
+          "observedAtMs": 304.426208
+        },
+        {
+          "remainingSeconds": 240,
+          "contextSharing": false,
+          "observedAtMs": 304.4275
+        },
+        {
+          "question": "Which part of your work would you like to explain?",
+          "questionId": "9c2f8f33-6ffc-49bf-9906-cda7992b04a4",
+          "turns": [
+            {
+              "id": "353ddf2c-ed6c-4ccd-bb74-a40537b8925f",
+              "speaker": "Alex",
+              "text": "What part of your chosen project did you work on?"
+            },
+            {
+              "id": "9c2f8f33-6ffc-49bf-9906-cda7992b04a4",
+              "speaker": "Alex",
+              "text": "Which part of your work would you like to explain?"
+            }
+          ],
+          "pending": false,
+          "status": "Listening",
+          "observedAtMs": 304.504916
+        },
+        {
+          "status": "Reconnecting…",
+          "observedAtMs": 304.579583
+        }
+      ]
+    }
+  ],
+  "externalCalls": 0
+}

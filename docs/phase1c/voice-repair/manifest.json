@@ -1,0 +1,120 @@
+{
+  "status": "PARTIAL / STOPPED",
+  "files": [
+    {
+      "path": "APPROVED_BRIEF.md",
+      "sha256": "1a013a21c13a748149cefdaa942c976bb98e1b1718cc0bb435ade95dc7e0c323",
+      "bytes": 12075
+    },
+    {
+      "path": "FILES.md",
+      "sha256": "187d60c60f9adafad90e52d17a339ae8d4b35d678189d7866a7668cdb76037c7",
+      "bytes": 800
+    },
+    {
+      "path": "PROGRESS.md",
+      "sha256": "96eacfb0a57da57bb213060f76edc2b491fcc18ce6b576a563ecf169b70b3e0e",
+      "bytes": 43077
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "cb3ae7f59627923761b7d9a196f18d772659bb33048115c786c9f49537af0abe",
+      "bytes": 5953
+    },
+    {
+      "path": "after-first.log",
+      "sha256": "b37ae86d75051aced26f16ab21743dc90a12db3c05306d195cb915e3a250969a",
+      "bytes": 325
+    },
+    {
+      "path": "api-targeted-after.log",
+      "sha256": "b2a5f7eebd7c0a77778e3d36951c52ebbb5cd207803a19f3a917b028cb12d13b",
+      "bytes": 670
+    },
+    {
+      "path": "api-targeted-first.log",
+      "sha256": "ca290e1298138382181854add1918f62785d8509fb2ab360e6735f47bdb8448e",
+      "bytes": 2423
+    },
+    {
+      "path": "api-traces.json",
+      "sha256": "7f0435c1a5530fd63b43b397b168623365a9d4138d0f4a7bd2260ab5d1307fe1",
+      "bytes": 83245
+    },
+    {
+      "path": "before.log",
+      "sha256": "a271eecb0428f61ce922a58848f36cbd6903581812af21e7ab974eacd96a9f8c",
+      "bytes": 1708
+    },
+    {
+      "path": "source/interview-coach-api/src/application/adaptive-proposal.js",
+      "sha256": "83215833ece0dd00c0af37d689192173e7fc78abdf75c595b5f8ad7164b0bd6b",
+      "bytes": 4750
+    },
+    {
+      "path": "source/interview-coach-api/src/application/adaptive-screen.js",
+      "sha256": "b1cca06b9c002f8d16f3cca47f3d92d772e7fc6fd8cea064e954e8e775100d19",
+      "bytes": 16217
+    },
+    {
+      "path": "source/interview-coach-api/src/routes/interviews.js",
+      "sha256": "f9fe8d86c35900c58f33918daa215e987fab8dcaa60853430e92391b2598ed35",
+      "bytes": 29086
+    },
+    {
+      "path": "source/interview-coach-api/test/voice-repair.test.js",
+      "sha256": "df8f33f52a18a197f0e2d852d2be28783fd2ba0f857313a49bbfe5b4730dc55b",
+      "bytes": 5510
+    },
+    {
+      "path": "source/interview-coach-web/src/components/ControlledExperience.jsx",
+      "sha256": "98e9200b43187e68b3f33c7cfbf0ca2c9a6de86495828752d207004620e6711b",
+      "bytes": 7508
+    },
+    {
+      "path": "source/interview-coach-web/src/components/ProjectScreen.jsx",
+      "sha256": "0b09da8d82c97c729986777311fe91edcd457863c19ba1057a0c54e64987349e",
+      "bytes": 7231
+    },
+    {
+      "path": "source/interview-coach-web/src/interview/audio-origin.js",
+      "sha256": "76af4880eddae0ca16ac0276db0b682fc585fa4978a8fbce47a2dc6ac1c486e4",
+      "bytes": 360
+    },
+    {
+      "path": "source/interview-coach-web/src/interview/controlled-transport.js",
+      "sha256": "0493654244f3f3f76a7a1c2fbf59a50bd77aedf0dca9d2ab0ee8db262a07f048",
+      "bytes": 17985
+    },
+    {
+      "path": "source/interview-coach-web/src/interview/controller.js",
+      "sha256": "279d1a77dd87a89d387d1014a6f7e60ff8681b9f8178625e326da4d3ca126753",
+      "bytes": 77809
+    },
+    {
+      "path": "source/interview-coach-web/src/interview/local-screen-voice.js",
+      "sha256": "b89b8bf5f4cf49fc5242b268493fb407ce5f08a957e0706da7e4e9f0a72cd348",
+      "bytes": 2351
+    },
+    {
+      "path": "source/interview-coach-web/test/voice-repair.test.js",
+      "sha256": "75f34dbc0127d565ba13297131fd238beafae1c51ab94d9a1f2ec7b98b1d4ddc",
+      "bytes": 7640
+    },
+    {
+      "path": "targeted-first.log",
+      "sha256": "f042cfe35aac6dbe5d763b247ca17b5d61d5fffc7232aeb72bb613babed61acf",
+      "bytes": 1619
+    },
+    {
+      "path": "web-after.log",
+      "sha256": "8a4c0c2748ace5288a76c17bdf8616ea8be0e73c57ee776461f018f11da9db85",
+      "bytes": 5238
+    },
+    {
+      "path": "web-first.log",
+      "sha256": "73a23e8feb0e30ca3f6a4722651a6bf06605c2d947ae5038749d5a7b8771ed5d",
+      "bytes": 5859
+    }
+  ]
+}

@@ -32,5 +32,12 @@ test('rejects malformed output and nulls insufficient-evidence ratings', () => {
   assert.equal(validatePracticeReport(insufficient).skillAssessment.technical.rating, null);
 });
 test('provider output is validated before returning feedback', async () => {
-  await assert.rejects(generatePracticeReport({ apiKey: 'test', model: 'test', transcript: [], fetchImpl: async () => ({ ok: true, json: async () => ({ output: [{ content: [{ type: 'output_text', text: '{}' }] }] }) }) }), { statusCode: 502 });
+  await assert.rejects(generatePracticeReport({ apiKey: 'test', model: 'test', transcript: [{id:'answer',speaker:'You',text:'I used unique request keys to prevent duplicate writes during concurrent retries.'}], fetchImpl: async () => ({ ok: true, json: async () => ({ output: [{ content: [{ type: 'output_text', text: '{}' }] }] }) }) }), { statusCode: 502 });
+});
+
+test('recognition prompt echo is excluded rather than graded as a candidate answer', async () => {
+ const result = await generatePracticeReport({ apiKey:'unused', model:'unused', level:'Senior', transcript:[{speaker:'You',text:'An English software engineering interview. Transcribe English speech in Latin script. Technical vocabulary: design system, React, Redux, JavaScript.'}], fetchImpl:async()=>{throw Error('No provider request expected');} });
+ assert.equal(result.skillAssessment.technical.rating,null);
+ assert.equal(result.evidenceLevel,'insufficient');
+ assert.ok(result.transcriptionNotice);
 });

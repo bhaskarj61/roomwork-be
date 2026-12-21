@@ -1,4 +1,8 @@
 export const config = Object.freeze({
+  alexQuestionCopyV2: process.env.NODE_ENV !== 'production' && process.env.ROOMWORK_ALEX_QUESTION_COPY_V2 === 'true',
+  phase1A: process.env.NODE_ENV !== 'production' && process.env.ROOMWORK_PHASE1A === 'true',
+  phase1B: process.env.NODE_ENV !== 'production' && process.env.ROOMWORK_PHASE1A === 'true' && process.env.ROOMWORK_PHASE1B === 'true',
+  phase1C: process.env.NODE_ENV !== 'production' && process.env.ROOMWORK_PHASE1A === 'true' && process.env.ROOMWORK_PHASE1B === 'true' && process.env.ROOMWORK_PHASE1C === 'true',
   host: process.env.HOST ?? '127.0.0.1',
   port: Number(process.env.PORT ?? 8083),
   webOrigin: process.env.WEB_ORIGIN ?? 'http://localhost:8082',
@@ -7,6 +11,8 @@ export const config = Object.freeze({
   realtimeModel: process.env.OPENAI_REALTIME_MODEL ?? 'gpt-realtime-2.1',
   realtimeVoice: process.env.OPENAI_REALTIME_VOICE ?? 'marin',
   reportModel: process.env.OPENAI_REPORT_MODEL ?? 'gpt-4.1-mini',
+  readinessStorage: process.env.READINESS_STORAGE ?? 'json',
+  planStorage: process.env.PLAN_STORAGE ?? 'json',
   authStorage: process.env.AUTH_STORAGE ?? 'json',
   authStorePath: process.env.AUTH_STORE_PATH ?? './data/auth-store.json',
   planStorePath: process.env.PLAN_STORE_PATH ?? './data/plan-store.json',

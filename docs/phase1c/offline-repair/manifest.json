@@ -1,0 +1,46 @@
+[
+  {
+    "path": "source/interview-coach-api/src/application/open-project-preparation.js",
+    "sha256": "49e33ebe9f1c3fefc88156311afc07e9359395590badf0fe6f0b36d4d2355ce4"
+  },
+  {
+    "path": "source/interview-coach-api/src/application/adaptive-screen.js",
+    "sha256": "eae92a5e5d6e446f74e526c85634c3f8e404316f42e331d71e813b17f2f46547"
+  },
+  {
+    "path": "source/interview-coach-api/src/domain/adaptive-memory.js",
+    "sha256": "a6689dbb0afb30c4f8dccd862ef68f6857b0e3d8bb5ae39e625d466cacccd71d"
+  },
+  {
+    "path": "source/interview-coach-api/src/domain/adaptive-validation.js",
+    "sha256": "a7a17bd2d6bc485e0ad65052339b6fd568ecf51f20abeb67d4976f264177c8d8"
+  },
+  {
+    "path": "source/interview-coach-api/src/routes/interviews.js",
+    "sha256": "705d37a3a34f2e8f7302030d1a51ffbe96254b6b6e222ae66bf10bc1fbfd451b"
+  },
+  {
+    "path": "source/interview-coach-api/test/phase1c-repair.test.js",
+    "sha256": "8478571dbf93a9dbb7b6f1e12e2de4ffe890304d78c96a53ae829b71f4bf86cf"
+  },
+  {
+    "path": "source/interview-coach-api/test/phase1c.test.js",
+    "sha256": "c93fed8541c0aa2672472b9a17b50b326b55fe787213700953e7b2d84cd9b091"
+  },
+  {
+    "path": "source/interview-coach-api/test/phase1c-fixtures.js",
+    "sha256": "16b234d02831a1304ad3108dc745b1d209133e0edd9d3314ee2839f8ecb2edc3"
+  },
+  {
+    "path": "source/interview-coach-web/src/interview/controlled-transport.js",
+    "sha256": "3afa7358f82da9bb2ea65175f16a9c88c0099465bc64757937c4c14ca29ef1ac"
+  },
+  {
+    "path": "source/interview-coach-web/src/components/ControlledExperience.jsx",
+    "sha256": "6577f8a7b4616bcad3d6f1de26a863a37c953c5767a529269919818e8e664a4f"
+  },
+  {
+    "path": "source/interview-coach-web/src/components/ProjectScreen.jsx",
+    "sha256": "2d7bab0bd360fa5b2a4b48f2b4edbd2b7cd5432ca7a810aec79d5e6ecf78660e"
+  }
+]

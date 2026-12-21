@@ -1,0 +1,66 @@
+[
+  {
+    "file": "interview-coach-api/src/config.js",
+    "sha256": "c13bba88895a75ac17869c261b85f3c866041350647b6ed2800ec35034e515fd"
+  },
+  {
+    "file": "interview-coach-api/src/routes/interviews.js",
+    "sha256": "a8b719dcafec09d0b5a91d23f93404cea5182c6cfacf222e414810259d36348f"
+  },
+  {
+    "file": "interview-coach-api/src/application/adaptive-proposal.js",
+    "sha256": "6dba4d33cfd9e561cce7f5989ae598b28ef8d4ac9b2fef4b952a4ca4582cf3ed"
+  },
+  {
+    "file": "interview-coach-api/src/application/adaptive-screen.js",
+    "sha256": "0f6b80e9ec2515b01d50269bcf0368e39fcc5ad77f7c5d22a2348d0e6f0ad84c"
+  },
+  {
+    "file": "interview-coach-api/src/application/open-project-preparation.js",
+    "sha256": "d950280a0a8fb5ae18faf46386c507a76c770df1e661963c0c331fdeeb922254"
+  },
+  {
+    "file": "interview-coach-api/src/domain/adaptive-validation.js",
+    "sha256": "6835eb2d52c90508a6507552aa452f88e3626ab14cb782656545f326a2b04387"
+  },
+  {
+    "file": "interview-coach-api/src/domain/adaptive-memory.js",
+    "sha256": "d52695693426947305ae9ce715e5600a5f952c8505a3c00b7dc2023f6573443f"
+  },
+  {
+    "file": "interview-coach-api/scripts/phase1c-live-replay.js",
+    "sha256": "b01448e63df1147b02cd4b86e84e58d7dab816ca28a9f8bfcb12478258ecd017"
+  },
+  {
+    "file": "interview-coach-api/test/phase1c.test.js",
+    "sha256": "79c52215770c4f05609ef59793fc30539e827fcb2b7502a73a1b518370a1313f"
+  },
+  {
+    "file": "interview-coach-api/test/phase1c-fixtures.js",
+    "sha256": "50485474dde6f1372161d38ca975f4c1e879cfc08b1d5d821ff5f1363c96dcb1"
+  },
+  {
+    "file": "interview-coach-api/test/phase1c-browser-server.mjs",
+    "sha256": "51ae26240f436aa4abd63b03743cb483ccd97d6ab6e33df9df5d9d1ffa700e84"
+  },
+  {
+    "file": "interview-coach-web/src/components/ProjectPreparation.jsx",
+    "sha256": "3c2176e1acd7eca7818bb72204475f736de604ad6e9c278519a4bc25666952b4"
+  },
+  {
+    "file": "interview-coach-web/src/interview/controller.js",
+    "sha256": "9f1d6e52b0b329c178f859faf4c3b609f5e7d592690ecc51b18e608618860e0b"
+  },
+  {
+    "file": "interview-coach-web/src/interview/controlled-transport.js",
+    "sha256": "67dbd2d7f53daf5225db2f860f474c5cf743f11d9fe65525eecdecddcc250457"
+  },
+  {
+    "file": "interview-coach-web/src/project-preparation.css",
+    "sha256": "a1f9619dca09c9cb60c03a8e43e8450bede29d39a5c20060855a194b16b749d0"
+  },
+  {
+    "file": "interview-coach-web/test/adaptive-transport.test.js",
+    "sha256": "9a4bcad6aa2631b86f73bf05086fd7ad754e81e3ace1bdbf813adf1797d58440"
+  }
+]

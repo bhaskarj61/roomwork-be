@@ -1,0 +1,51 @@
+Browser tab: 17, Title: "Roomwork · Interview preparation", URL: "http://127.0.0.1:8092/interview".
+1 AXWebArea Roomwork · Interview preparation, URL: 127.0.0.1:8092/interview
+	13 container root
+		14 container
+			15 link Description: Roomwork home, Value: 127.0.0.1:8092/interview#home
+			16 container Main navigation
+				17 link Description: How it works, Value: 127.0.0.1:8092/interview#how
+				18 link Description: The interview, Value: 127.0.0.1:8092/interview#round
+				19 link Description: Plans, Value: 127.0.0.1:8092/interview#plans
+				20 link Description: My preparation, Value: 127.0.0.1:8092/progress
+				21 link Description: Privacy, Value: 127.0.0.1:8092/interview#privacy-info
+			22 link Description: Free interview: 1 interviews remaining, Value: 127.0.0.1:8092/#plans
+			23 button Sign out, Help: Signed in as synthetic@example.test, ID: authBtn
+			24 link Description: Start interview, Value: 127.0.0.1:8092/interview#prepare
+		25 container controlled-experience
+			26 container
+				27 text Technical screen ·  Project deep dive
+				28 container Time remaining
+					29 text 03:36 remaining
+				30 text Alex Morgan
+				31 text AI interviewer
+				32 text Listening
+				33 container
+					34 text BACKEND ENGINEER  ·  MID-LEVEL
+				35 heading What part of your chosen project did you work on?, Value: 1
+					36 text What part of your chosen project did you work on?
+				37 checkbox Mute, Value: 0
+				38 button Repeat
+				39 button Skip
+				40 button End interview
+					41 text End
+					42 text interview
+				43 container
+					44 heading Conversation, Value: 2
+						45 text Conversation
+					46 text Previous questions and answers
+				47 container Previous turns
+				48 text Need a moment? Take your time. You can ask Alex to repeat or skip a question.
+			49 container
+				50 text Your answer
+				51 text entry area (settable) Your answer, ID: controlled-text-answer
+				52 button Send answer
+	6 container
+		7 button (expanded) Synthetic verification input, Secondary Actions: Collapse
+			8 text Synthetic verification input
+		9 container
+			10 text entry area (settable)
+		11 button
+		12 button
+
+The focused UI element is 35 heading What part of your chosen project did you work on?, Value: 1

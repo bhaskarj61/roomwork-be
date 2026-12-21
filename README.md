@@ -73,3 +73,38 @@ The importer preserves user IDs, Google identity bindings, legacy password hashe
 `npm run test:postgres` tests against a temporary isolated schema in the configured database and removes that schema afterward. Run locally, not against production. Existing tests remain `node --test test/*.test.js`. Applied SQL migration files are immutable; add a new numbered file for future schema changes.
 
 This machine's import completed on 2026-11-30 and AUTH_STORAGE is set to postgres locally. Restart the usual API process once, while keeping db:local running.
+
+### PostgreSQL interview credits
+
+Stop the API before importing, so JSON balances cannot change during migration.
+Run `npm run db:migrate`, then `npm run db:import-plans`. The import preserves
+existing allowance, consumption, reservations and ledger entries; it refuses
+existing destination accounts and never overwrites them. The source is retained.
+A recorded import cannot be rerun to restore spent credits.
+After successful import, set `PLAN_STORAGE=postgres` alongside
+`AUTH_STORAGE=postgres` in the local `.env`, then restart the API.
+Run `npm run test:postgres` for isolated database checks.
+
+Each credit transition locks the account row inside a transaction. Reservations
+expire after 30 minutes; expired reservations cannot be consumed. Duplicate
+consumption does not spend another credit. Ledger entries are append-only through
+this repository. JSON remains the default until explicitly switched. Readiness
+and live session storage still block production startup.
+
+### PostgreSQL reports, preparation and feedback
+
+With the API stopped, run `npm run db:migrate` followed by
+`npm run db:import-readiness` to copy the existing local data. A missing source
+file is reported as an import failure; for an account with no prior preparation
+history, no import is needed. The import retains the source, refuses conflicting
+destination rows, commits all records together and records a one-time marker.
+Set `READINESS_STORAGE=postgres` and `AUTH_STORAGE=postgres`, then restart.
+Do not change storage adapters while the API is serving requests.
+
+Preparation uses one JSONB aggregate per account to preserve report/task contracts.
+Reports remain bounded at 500 per account. Transactions lock the owning user row,
+so concurrent reports/tasks and practice quotas cannot overwrite each other.
+Feedback has a separate table with unique account/event keys, protected admin
+routes and account deletion. Existing storage consent behavior is retained.
+Live interview state and provider sessions still require separate durable recovery
+work; switching these adapters does not enable production startup.

@@ -1,0 +1,17 @@
+{
+  "flags": {
+    "api": {
+      "phase1A": true,
+      "phase1B": true,
+      "phase1C": true
+    },
+    "web": {
+      "phase1A": true,
+      "phase1B": true,
+      "phase1C": true
+    }
+  },
+  "selectedPath": "controlled Phase 1C",
+  "actualWebTarget": "/api -> http://127.0.0.1:8083/v1",
+  "normalServiceRestarted": false
+}

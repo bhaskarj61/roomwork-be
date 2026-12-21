@@ -1,0 +1,12 @@
+{
+  "condition": "read-only local status and served Vite module; no account/session accessed",
+  "envHeaderMatched": true,
+  "effectiveApiBase": "/api",
+  "proxyTarget": "http://127.0.0.1:8083/v1",
+  "status": {
+    "configured": true,
+    "phase1A": false,
+    "phase1B": false,
+    "phase1C": false
+  }
+}

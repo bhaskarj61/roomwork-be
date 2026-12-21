@@ -1,3 +1,5 @@
+import {config} from '../config.js';
+import {redactContacts} from '../domain/contact-redaction.js';
 import { createRound, buildPracticeSummary } from '../domain/interview.js';
 import { getInterviewContext } from '../domain/interview-contexts.js';
 import { getEngineeringRole, isEngineeringRole } from '../domain/engineering-roles.js';
@@ -6,18 +8,27 @@ export class InterviewService {
   #recentQuestions = new Map();
   constructor(repository) { this.repository = repository; }
 
-  start({ userId, role, level, projectContext, jobDescription = '', focusArea = null, interviewContext = 'general' }) {
+  start({ userId, role, level, projectContext, jobDescription = '', focusArea = null, interviewContext = 'general', ordinary = false, deliveredQuestionIds = [] }) {
     if (!isEngineeringRole(role)) throw Object.assign(new Error('Choose Frontend Engineer, Backend Engineer, or Full-stack Engineer.'), { statusCode: 400 });
     if (typeof level !== 'string' || !level.trim() || level.length > 60) throw Object.assign(new Error('Choose a valid experience level.'), { statusCode: 400 });
+    projectContext=redactContacts(projectContext).text;jobDescription=redactContacts(jobDescription).text;
+    const questionCopyV2=ordinary&&!focusArea&&config.alexQuestionCopyV2;
     const rotationKey = JSON.stringify([userId,role]);
-    const recentQuestionIds = this.#recentQuestions.get(rotationKey) ?? [];
-    const questions = createRound(role, projectContext, { recentQuestionIds, jobDescription });
+    // General Realtime speech is freely phrased: a plan is not delivery evidence.
+    // Use only proven keys recovered from consented saved reports; never invent delivery.
+    const variety = ordinary && !focusArea;
+    const recentQuestionIds = variety ? deliveredQuestionIds : this.#recentQuestions.get(rotationKey) ?? [];
+    const questions = createRound(role, projectContext, { recentQuestionIds, jobDescription, variety, questionCopyV2 });
     const selectedIds = questions.map(q=>q.questionKey).filter(Boolean);
-    this.#recentQuestions.delete(rotationKey);
-    this.#recentQuestions.set(rotationKey, [...recentQuestionIds,...selectedIds].slice(-12));
+    if (!variety) {
+      this.#recentQuestions.delete(rotationKey);
+      this.#recentQuestions.set(rotationKey, [...recentQuestionIds,...selectedIds].slice(-12));
+    }
     if (this.#recentQuestions.size > 500) this.#recentQuestions.delete(this.#recentQuestions.keys().next().value);
     const context = getInterviewContext(interviewContext);
     const session = this.repository.create({ userId, role, level: String(level).slice(0, 60), projectContext: String(projectContext ?? '').slice(0, 10000), jobDescription: String(jobDescription ?? '').slice(0, 8000), focusArea, interviewContext: context.id, questions });
+    session.generalQuestionVariety = variety;
+    session.alexQuestionCopyV2 = questionCopyV2;
     return { id: session.id, mode: 'realtime', role: getEngineeringRole(role), interviewContext: context, questions: session.questions };
   }
 

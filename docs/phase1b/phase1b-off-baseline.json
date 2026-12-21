@@ -1,0 +1,370 @@
+{
+  "kind": "actual HTTP routes plus separately labelled service/projection tests; synthetic auth, provider and text input; no live AI, microphone or voice",
+  "comparisons": [
+    {
+      "label": "A",
+      "formPayload": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "projectContext": "I built a checkout renderer for widgets defined by a server. Older clients sometimes receive unknown widget types.",
+        "jobDescription": ""
+      },
+      "opening": "Which user-facing behaviour did you personally implement?",
+      "answer": "I owned the client-side fallback and wrote its tests.",
+      "follows": "What could fail in the behaviour you implemented?",
+      "action": "probe",
+      "selectorInputs": "ControlledScreen.turn receives final answer/question/revision; session holds notes, but selector does not read projectContext. Fixed clock/randomness; proposal, if any, selects first reviewed option in this runner."
+    },
+    {
+      "label": "B",
+      "formPayload": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "projectContext": "I built an autocomplete search screen. Older network responses sometimes replace newer results.",
+        "jobDescription": ""
+      },
+      "opening": "Which user-facing behaviour did you personally implement?",
+      "answer": "I owned the client-side fallback and wrote its tests.",
+      "follows": "What could fail in the behaviour you implemented?",
+      "action": "probe",
+      "selectorInputs": "ControlledScreen.turn receives final answer/question/revision; session holds notes, but selector does not read projectContext. Fixed clock/randomness; proposal, if any, selects first reviewed option in this runner."
+    },
+    {
+      "label": "C",
+      "formPayload": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "projectContext": "I built a checkout renderer for widgets defined by a server. Older clients sometimes receive unknown widget types.",
+        "jobDescription": ""
+      },
+      "opening": "Which user-facing behaviour did you personally implement?",
+      "answer": "I skip unknown optional widgets. If a required step cannot load, I block submission and show a supported recovery route.",
+      "follows": "How would you test that fallback on an older client?",
+      "action": "probe",
+      "selectorInputs": "ControlledScreen.turn receives final answer/question/revision; session holds notes, but selector does not read projectContext. Fixed clock/randomness; proposal, if any, selects first reviewed option in this runner."
+    },
+    {
+      "label": "ownership",
+      "formPayload": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "projectContext": "My team built a checkout renderer for widgets defined by a server. Older clients sometimes receive unknown widget types.",
+        "jobDescription": ""
+      },
+      "opening": "Which user-facing behaviour did you personally implement?",
+      "answer": "I only wrote the tests.",
+      "follows": "Which implementation decision was yours?",
+      "action": "probe",
+      "selectorInputs": "ControlledScreen.turn receives final answer/question/revision; session holds notes, but selector does not read projectContext. Fixed clock/randomness; proposal, if any, selects first reviewed option in this runner."
+    }
+  ],
+  "anchors": [
+    {
+      "label": "safe",
+      "question": "A required consent step must complete before checkout submission. An older client cannot render the step. What would you do?",
+      "answer": "Skip optional content, block submission if the required step fails, and test both cases on older clients.",
+      "generatedBy": "Test double, not AI",
+      "projected": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u1",
+        "quote": "Skip optional content, block submission if the required step fails, and test both cases on older clients.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "You distinguish optional content from a required step and identify tests. Explain the supported recovery route.",
+        "nextQuestion": "Which test verifies the required step cannot be bypassed?",
+        "hint": "Describe your own test and expected result."
+      },
+      "routeStatus": "partial (hardcoded route mapping); not exposed by projection",
+      "actualModelJudgment": "unverified"
+    },
+    {
+      "label": "unsafe",
+      "question": "A required consent step must complete before checkout submission. An older client cannot render the step. What would you do?",
+      "answer": "Skip every unknown widget and let the order go through.",
+      "generatedBy": "Test double, not AI",
+      "projected": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u1",
+        "quote": "Skip every unknown widget and let the order go through.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Allowing checkout without required consent can bypass the required step. Block that submission and verify the rule.",
+        "nextQuestion": "Which test verifies the required step cannot be bypassed?",
+        "hint": "Describe your own test and expected result."
+      },
+      "routeStatus": "partial (hardcoded route mapping); not exposed by projection",
+      "actualModelJudgment": "unverified"
+    },
+    {
+      "label": "ambiguous",
+      "question": "A required consent step must complete before checkout submission. An older client cannot render the step. What would you do?",
+      "answer": "It depends on the widget.",
+      "generatedBy": "Test double, not AI",
+      "projected": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u1",
+        "quote": "It depends on the widget.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "What determines whether the widget can be omitted? The decision has not yet been established.",
+        "nextQuestion": "Which test verifies the required step cannot be bypassed?",
+        "hint": "Describe your own test and expected result."
+      },
+      "routeStatus": "partial (hardcoded route mapping); not exposed by projection",
+      "actualModelJudgment": "unverified"
+    }
+  ],
+  "recovery": [
+    {
+      "case": "Concurrent finish + same-session report reload",
+      "requests": 1,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": 1,
+      "tasks": 1,
+      "outcome": "One report, one consumption; HTTP retry within same process, not a browser reload."
+    },
+    {
+      "case": "saveProgress=false",
+      "reports": 0,
+      "tasks": 7,
+      "projectTaskCount": 0,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      }
+    },
+    {
+      "case": "saveProgress=true",
+      "reports": 1,
+      "tasks": 1,
+      "projectTaskCount": 1,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      }
+    },
+    {
+      "case": "Missing Realtime connection",
+      "status": 502,
+      "held": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 0,
+        "reservedInterviews": 1
+      },
+      "recoveredBy": "Retry token works; explicit DELETE releases",
+      "released": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      },
+      "automaticImmediateRelease": false
+    },
+    {
+      "case": "Injected provider TimeoutError (not 45-second wall-clock test)",
+      "statuses": [
+        500,
+        500
+      ],
+      "requests": 1,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 0,
+        "reservedInterviews": 1
+      },
+      "reports": 0,
+      "projectTaskCount": 0,
+      "outcome": "Failure latches; retry cannot regenerate in this screen; reservation held until delete/expiry."
+    },
+    {
+      "case": "Fresh app/repositories after before-consumption",
+      "status": 500,
+      "retry": 200,
+      "requests": 1,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": 1,
+      "projectTaskCount": 1,
+      "outcome": "Durable pending report recovered through the owner route; no regeneration or duplicate consumption."
+    },
+    {
+      "case": "Fresh app/repositories after after-consumption-before-save",
+      "status": 500,
+      "retry": 200,
+      "requests": 1,
+      "state": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      },
+      "reports": 1,
+      "projectTaskCount": 1,
+      "outcome": "Durable pending report recovered through the owner route; no regeneration or duplicate consumption."
+    }
+  ],
+  "trace": {
+    "answerId": "u1",
+    "pairedTranscript": [
+      {
+        "id": "q:u1",
+        "speaker": "Alex",
+        "text": "Which user-facing behaviour did you personally implement?"
+      },
+      {
+        "id": "u1",
+        "speaker": "You",
+        "text": "I owned the client-side fallback and wrote its tests."
+      }
+    ],
+    "report": {
+      "sessionSummary": "Synthetic report supplied by the verification runner.",
+      "evidenceLevel": "limited",
+      "skillAssessment": {
+        "technical": {
+          "rating": null,
+          "evidenceTurnIds": [],
+          "evidence": "Not assessed",
+          "nextStep": "Explain verification."
+        },
+        "reasoning": {
+          "rating": null,
+          "evidenceTurnIds": [],
+          "evidence": "Not assessed",
+          "nextStep": "Explain verification."
+        },
+        "communication": {
+          "rating": null,
+          "evidenceTurnIds": [],
+          "evidence": "Not assessed",
+          "nextStep": "Explain verification."
+        }
+      },
+      "strengths": [],
+      "focusAreas": [],
+      "answerFeedback": [],
+      "topicCoverage": [],
+      "nextPractice": "Describe your own test and expected result.",
+      "evidenceWarnings": [
+        "A skill without verified answer references was left unassessed."
+      ],
+      "projectScreen": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "u1",
+        "quote": "I owned the client-side fallback and wrote its tests.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification has not yet been established.",
+        "nextQuestion": "Which test verifies the required step cannot be bypassed?",
+        "hint": "Describe your own test and expected result."
+      },
+      "savedReportId": "bb8020a0-d66a-49cd-afda-d248d7af0e77",
+      "planState": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      }
+    },
+    "task": {
+      "id": "bb8020a0-d66a-49cd-afda-d248d7af0e77:project-screen",
+      "key": "bb8020a0-d66a-49cd-afda-d248d7af0e77:project-screen",
+      "title": "Which test verifies the required step cannot be bypassed?",
+      "prompt": "Which test verifies the required step cannot be bypassed?",
+      "why": "Verification has not yet been established.",
+      "kind": "drill",
+      "minutes": 20,
+      "date": "2026-12-20",
+      "rescheduled": false,
+      "completed": false
+    },
+    "provider": "STUB - not a technical-quality result"
+  },
+  "dispute": {
+    "report": {
+      "role": "frontend-engineer",
+      "level": "senior",
+      "notAssessed": [
+        "Coding",
+        "System design",
+        "Leadership"
+      ],
+      "empty": true,
+      "heading": "No answers to review"
+    },
+    "tasks": 0,
+    "reports": 1
+  },
+  "projectContextChangedFollowup": false,
+  "negativeControl": "A deliberately wrong stub correction survived validation. This proves the semantic validation gap, NOT that the real model generated it.",
+  "practice": {
+    "reportTask": "Which test verifies the required step cannot be bypassed?",
+    "targetedRetrySaved": "drill:0fd4bbe2-9466-432e-8630-cedab1e048c3:project-screen",
+    "requests": 1,
+    "repeatReused": true,
+    "lessonSeparatelySelected": "validation-boundary",
+    "coached": "coached",
+    "earlyTransferStatus": 409,
+    "laterTransfer": "independent",
+    "questionChanged": true,
+    "linkage": "Report task retry works through real HTTP with stub assessment. The lesson was manually selected by the runner; the report does not automatically attach this concept or independent check. Actual AI quality and browser journey unverified."
+  },
+  "counters": {
+    "interceptedFetches": 20,
+    "tokenRequests": 12,
+    "reportRequests": 8,
+    "realProviderCalls": 0
+  }
+}

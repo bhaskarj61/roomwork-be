@@ -1,3 +1,4 @@
+import {beginSavedReport,commitSavedReport,publishSavedReport,abandonSavedReport,retrySavedReport,disputeSavedReport} from '../application/saved-report-transitions.js';
 import { mkdir, readFile, rename, chmod, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -124,4 +125,13 @@ export class LocalPlanRepository {
       return true;
     });
   }
+  async savedReservations(user,id){await this.#queue;const d=await this.#read();return structuredClone(d.reservations.filter(r=>r.userId===user&&(!id||r.sessionId===id)));}
+  beginSavedReport(user,id,token){return this.#update(d=>beginSavedReport(d,user,id,token));}
+  commitSavedReport(user,id,token){return this.#update(d=>commitSavedReport(d,user,id,token));}
+  publishSavedReport(user,id,token){return this.#update(d=>publishSavedReport(d,user,id,token));}
+  abandonSavedReport(user,id,token){return this.#update(d=>abandonSavedReport(d,user,id,token));}
+  retrySavedReport(user,id,token){return this.#update(d=>retrySavedReport(d,user,id,token));}
+
+  disputeSavedReport(user,id,inputId,eligible){return this.#update(d=>disputeSavedReport(d,user,id,inputId,eligible));}
+
 }

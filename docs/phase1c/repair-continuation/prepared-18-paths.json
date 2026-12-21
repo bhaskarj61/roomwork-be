@@ -1,0 +1,546 @@
+{
+  "kind": "Actual HTTP routes with synthetic tokens, local planning and typed answers",
+  "actualExternalCalls": 0,
+  "paths": [
+    {
+      "role": "frontend-engineer",
+      "level": "early",
+      "selected": {
+        "id": "0d5036e5-a522-4ebd-852e-88046a12ab8d",
+        "topic": "widget",
+        "title": "Server-driven checkout",
+        "description": "Checkout renders widgets described by the server.",
+        "headline": "Keeping checkout usable",
+        "focus": [
+          "Explain what the customer sees when a widget cannot load.",
+          "Walk through one check."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout screen did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What should a customer see if one checkout widget fails to load?"
+        }
+      ]
+    },
+    {
+      "role": "frontend-engineer",
+      "level": "mid",
+      "selected": {
+        "id": "5d324291-4089-4f4d-a86e-850a3e5acd02",
+        "topic": "widget",
+        "title": "Server-driven checkout",
+        "description": "Checkout renders widgets described by the server.",
+        "headline": "Keeping checkout usable",
+        "focus": [
+          "Weigh a trade-off around what the customer sees when a widget cannot load.",
+          "Explain how you would verify the result."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout screen did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "When would you hide a failed checkout widget instead of stopping checkout?"
+        }
+      ]
+    },
+    {
+      "role": "frontend-engineer",
+      "level": "senior",
+      "selected": {
+        "id": "c2636587-5d83-427d-b33a-f9f59e7dfc09",
+        "topic": "widget",
+        "title": "Server-driven checkout",
+        "description": "Checkout renders widgets described by the server.",
+        "headline": "Keeping checkout usable",
+        "focus": [
+          "Defend a decision about what the customer sees when a widget cannot load.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout screen did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "An older app receives a required widget it cannot display. What should happen to checkout?"
+        }
+      ]
+    },
+    {
+      "role": "frontend-engineer",
+      "level": "early",
+      "selected": {
+        "id": "a2476be6-7ac9-4304-927c-84abefc01298",
+        "topic": "search",
+        "title": "Search suggestions",
+        "description": "The search box fetches suggestions while customers type.",
+        "headline": "Showing the right results",
+        "focus": [
+          "Explain which results the customer sees as they type.",
+          "Walk through one check."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the search experience did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What should the search box show while a suggestion request is still loading?"
+        }
+      ]
+    },
+    {
+      "role": "frontend-engineer",
+      "level": "mid",
+      "selected": {
+        "id": "703ece96-35c4-4be8-ae53-0744eb44cd71",
+        "topic": "search",
+        "title": "Search suggestions",
+        "description": "The search box fetches suggestions while customers type.",
+        "headline": "Showing the right results",
+        "focus": [
+          "Weigh a trade-off around which results the customer sees as they type.",
+          "Explain how you would verify the result."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the search experience did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What do users gain or lose if you keep old suggestions visible during a new request?"
+        }
+      ]
+    },
+    {
+      "role": "frontend-engineer",
+      "level": "senior",
+      "selected": {
+        "id": "9c4d1831-695f-4cac-be9d-c9b197619954",
+        "topic": "search",
+        "title": "Search suggestions",
+        "description": "The search box fetches suggestions while customers type.",
+        "headline": "Showing the right results",
+        "focus": [
+          "Defend a decision about which results the customer sees as they type.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the search experience did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "A slower response arrives after newer suggestions are visible. How do you keep the results correct?"
+        }
+      ]
+    },
+    {
+      "role": "backend-engineer",
+      "level": "early",
+      "selected": {
+        "id": "42d56829-1436-444f-8c30-6bbac1d2ef00",
+        "topic": "order",
+        "title": "Order creation API",
+        "description": "The order API processes create-order requests and retries after a timeout.",
+        "headline": "Preventing duplicate orders",
+        "focus": [
+          "Explain how the service recognises a repeated order request.",
+          "Walk through one check."
+        ],
+        "why": "Alex will use your selected project to explore how the service behaves when something fails."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of order creation did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What should a retry return when the order already exists?"
+        }
+      ]
+    },
+    {
+      "role": "backend-engineer",
+      "level": "mid",
+      "selected": {
+        "id": "066a7af0-4cd0-4e0b-b3fd-c4140c97ed26",
+        "topic": "order",
+        "title": "Order creation API",
+        "description": "The order API processes create-order requests and retries after a timeout.",
+        "headline": "Preventing duplicate orders",
+        "focus": [
+          "Weigh a trade-off around how the service recognises a repeated order request.",
+          "Explain how you would verify the result."
+        ],
+        "why": "Alex will use your selected project to explore how the service behaves when something fails."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of order creation did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What trade-off did you consider when deciding how long to remember a request?"
+        }
+      ]
+    },
+    {
+      "role": "backend-engineer",
+      "level": "senior",
+      "selected": {
+        "id": "f05f7cb3-e6e3-4d75-9f8d-65d994a95e4c",
+        "topic": "order",
+        "title": "Order creation API",
+        "description": "The order API processes create-order requests and retries after a timeout.",
+        "headline": "Preventing duplicate orders",
+        "focus": [
+          "Defend a decision about how the service recognises a repeated order request.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore how the service behaves when something fails."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of order creation did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "Two servers receive the same request together. What prevents a second order?"
+        }
+      ]
+    },
+    {
+      "role": "backend-engineer",
+      "level": "early",
+      "selected": {
+        "id": "45f76143-8430-4dee-a1cb-a3167ab6c573",
+        "topic": "queue",
+        "title": "Notification worker",
+        "description": "A notification worker processes queued deliveries and retries failures.",
+        "headline": "Recovering failed deliveries",
+        "focus": [
+          "Explain how the worker deals with a failed notification.",
+          "Walk through one check."
+        ],
+        "why": "Alex will use your selected project to explore how the service behaves when something fails."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the notification worker did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What should the worker do after a temporary delivery failure?"
+        }
+      ]
+    },
+    {
+      "role": "backend-engineer",
+      "level": "mid",
+      "selected": {
+        "id": "a3379090-c0c0-4fb1-8e13-98da3a35b767",
+        "topic": "queue",
+        "title": "Notification worker",
+        "description": "A notification worker processes queued deliveries and retries failures.",
+        "headline": "Recovering failed deliveries",
+        "focus": [
+          "Weigh a trade-off around how the worker deals with a failed notification.",
+          "Explain how you would verify the result."
+        ],
+        "why": "Alex will use your selected project to explore how the service behaves when something fails."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the notification worker did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How would you choose between retrying immediately and waiting?"
+        }
+      ]
+    },
+    {
+      "role": "backend-engineer",
+      "level": "senior",
+      "selected": {
+        "id": "f91f184c-dfa8-4eec-bd0c-888dbf59452d",
+        "topic": "queue",
+        "title": "Notification worker",
+        "description": "A notification worker processes queued deliveries and retries failures.",
+        "headline": "Recovering failed deliveries",
+        "focus": [
+          "Defend a decision about how the worker deals with a failed notification.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore how the service behaves when something fails."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the notification worker did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "The provider accepts a notification just before the worker crashes. What happens on redelivery?"
+        }
+      ]
+    },
+    {
+      "role": "fullstack-engineer",
+      "level": "early",
+      "selected": {
+        "id": "cf2e4a9d-c58d-4366-a7fb-d7c06fa82931",
+        "topic": "tracking",
+        "title": "Order confirmation",
+        "description": "The browser checkout page requests an order and shows status after a refresh.",
+        "headline": "Recovering an order after refresh",
+        "focus": [
+          "Explain how a click becomes a confirmed order on screen.",
+          "Walk through one check."
+        ],
+        "why": "Alex will use your selected project to explore how the browser and service work together."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout flow did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "What should the page show while the order API is still processing the request?"
+        }
+      ]
+    },
+    {
+      "role": "fullstack-engineer",
+      "level": "mid",
+      "selected": {
+        "id": "df47606d-ea4f-4609-8aec-30b339ce9d05",
+        "topic": "tracking",
+        "title": "Order confirmation",
+        "description": "The browser checkout page requests an order and shows status after a refresh.",
+        "headline": "Recovering an order after refresh",
+        "focus": [
+          "Weigh a trade-off around how a click becomes a confirmed order on screen.",
+          "Explain how you would verify the result."
+        ],
+        "why": "Alex will use your selected project to explore how the browser and service work together."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout flow did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "When would you check order status instead of retrying order creation?"
+        }
+      ]
+    },
+    {
+      "role": "fullstack-engineer",
+      "level": "senior",
+      "selected": {
+        "id": "efeb8982-f3a5-47b7-94af-ee4f97f8542e",
+        "topic": "tracking",
+        "title": "Order confirmation",
+        "description": "The browser checkout page requests an order and shows status after a refresh.",
+        "headline": "Recovering an order after refresh",
+        "focus": [
+          "Defend a decision about how a click becomes a confirmed order on screen.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore how the browser and service work together."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout flow did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "The order is saved but the browser times out. How does a refreshed page find the right order?"
+        }
+      ]
+    },
+    {
+      "role": "fullstack-engineer",
+      "level": "early",
+      "selected": {
+        "id": "2789e101-60a3-4896-9d1d-dfc1dcaf255f",
+        "topic": "upload",
+        "title": "Resumable uploads",
+        "description": "The browser uploads parts of a file and the server tracks received parts.",
+        "headline": "Resuming an interrupted upload",
+        "focus": [
+          "Explain how the page and API agree on upload progress.",
+          "Walk through one check."
+        ],
+        "why": "Alex will use your selected project to explore how the browser and service work together."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the upload flow did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How does the page know which parts the server has received?"
+        }
+      ]
+    },
+    {
+      "role": "fullstack-engineer",
+      "level": "mid",
+      "selected": {
+        "id": "8060f318-f45a-4970-ae91-90e3d9348136",
+        "topic": "upload",
+        "title": "Resumable uploads",
+        "description": "The browser uploads parts of a file and the server tracks received parts.",
+        "headline": "Resuming an interrupted upload",
+        "focus": [
+          "Weigh a trade-off around how the page and API agree on upload progress.",
+          "Explain how you would verify the result."
+        ],
+        "why": "Alex will use your selected project to explore how the browser and service work together."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the upload flow did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "When should the page trust the server’s progress over its local progress?"
+        }
+      ]
+    },
+    {
+      "role": "fullstack-engineer",
+      "level": "senior",
+      "selected": {
+        "id": "00cd25f9-0bc8-4b36-8e92-37c52e9266fb",
+        "topic": "upload",
+        "title": "Resumable uploads",
+        "description": "The browser uploads parts of a file and the server tracks received parts.",
+        "headline": "Resuming an interrupted upload",
+        "focus": [
+          "Defend a decision about how the page and API agree on upload progress.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore how the browser and service work together."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the upload flow did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the feature and its recovery path."
+        },
+        {
+          "speaker": "Alex",
+          "text": "The server saves a part but the browser misses confirmation. How does the next upload resume safely?"
+        }
+      ]
+    }
+  ]
+}

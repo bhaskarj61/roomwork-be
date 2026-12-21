@@ -1,0 +1,6 @@
+// Disposable database only. Does not load .env or use founder stores.
+import EmbeddedPostgres from 'embedded-postgres';
+import {mkdtemp,rm,readdir} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join} from 'node:path';import {spawn} from 'node:child_process';
+const dir=await mkdtemp(join(tmpdir(),'roomwork-mvp-pg-'));
+const db=new EmbeddedPostgres({databaseDir:join(dir,'db'),user:'mvp_disposable',password:'temporary-test-only',port:8198,persistent:false,authMethod:'scram-sha-256',postgresFlags:['-h','127.0.0.1','-k',dir],onLog(){},onError(){}});let started=false;
+try{await db.initialise();await db.start();started=true;const files=(await readdir('test')).filter(f=>f.startsWith('postgres-')&&f.endsWith('.integration.js')).map(f=>'test/'+f);console.log('Disposable PostgreSQL on loopback 8198; temporary data directory; no real stores.');const code=await new Promise((resolve,reject)=>{const child=spawn(process.execPath,['--test',...files],{stdio:'inherit',env:{...process.env,DATABASE_URL:'postgresql://mvp_disposable:temporary-test-only@127.0.0.1:8198/postgres'}});child.on('error',reject);child.on('exit',resolve);});process.exitCode=code;}finally{if(started)await db.stop();await rm(dir,{recursive:true,force:true});}

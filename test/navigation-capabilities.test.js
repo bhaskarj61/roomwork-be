@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import Fastify from 'fastify';import {readinessRoutes} from '../src/routes/readiness.js';
+test('admin capability is authenticated, private, fail-closed and matches unchanged server authorization',async t=>{
+ const app=Fastify();t.after(()=>app.close());app.decorateRequest('user',null);app.addHook('onRequest',async req=>{const email=req.headers['x-test-email'];if(email)req.user={id:'test',email};});await app.register(readinessRoutes,{repository:{admin:async()=>[]},requireAuth:async(req,reply)=>{if(!req.user)return reply.code(401).send({error:'Sign in'});},adminEmails:['admin@example.test']});
+ assert.equal((await app.inject('/readiness/capabilities')).statusCode,401);
+ for(const [email,allowed] of [['user@example.test',false],['Admin@Example.Test',true]]){const headers={'x-test-email':email},result=await app.inject({url:'/readiness/capabilities',headers});assert.deepEqual(result.json(),{canReviewFeedback:allowed});assert.equal(result.headers['cache-control'],'private, no-store');assert.equal((await app.inject({url:'/admin/feedback',headers})).statusCode,allowed?200:403);}
+ assert.equal((await app.inject({method:'POST',url:'/admin/feedback/x',headers:{'x-test-email':'user@example.test'},payload:{status:'resolved'}})).statusCode,403);
+});
+test('empty admin allowlist never advertises admin access',async t=>{const app=Fastify();t.after(()=>app.close());app.decorateRequest('user',null);app.addHook('onRequest',async req=>{req.user={id:'test',email:'admin@example.test'};});await app.register(readinessRoutes,{repository:{},requireAuth:async()=>{}});assert.deepEqual((await app.inject('/readiness/capabilities')).json(),{canReviewFeedback:false});});

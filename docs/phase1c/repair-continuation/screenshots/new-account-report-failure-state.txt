@@ -1,0 +1,29 @@
+Browser tab: 17, Title: "Roomwork · Interview preparation", URL: "http://127.0.0.1:8092/report".
+1 AXWebArea Roomwork · Interview preparation, URL: 127.0.0.1:8092/report
+	2 container root
+		3 container
+			4 link Description: Roomwork home, Value: 127.0.0.1:8092/report#home
+			5 container Main navigation
+				6 link Description: How it works, Value: 127.0.0.1:8092/report#how
+				7 link Description: The interview, Value: 127.0.0.1:8092/report#round
+				8 link Description: Plans, Value: 127.0.0.1:8092/report#plans
+				9 link Description: My preparation, Value: 127.0.0.1:8092/progress
+				10 link Description: Privacy, Value: 127.0.0.1:8092/report#privacy-info
+			11 link Description: Free interview: 1 interviews remaining, Value: 127.0.0.1:8092/#plans
+			12 button Sign out, Help: Signed in as synthetic@example.test, ID: authBtn
+			13 link Description: Start interview, Value: 127.0.0.1:8092/report#prepare
+		14 container controlled-experience
+			15 text Feedback couldn’t load.
+			16 button Try again
+			17 container
+				18 link Description: My preparation, Value: 127.0.0.1:8092/progress
+				19 button Back to preparation
+	20 container
+		21 button (expanded) Synthetic verification input, Secondary Actions: Collapse
+			22 text Synthetic verification input
+		23 container
+			24 text entry area (settable)
+		25 button
+		26 button
+
+The focused UI element is 1 AXWebArea Roomwork · Interview preparation, URL: 127.0.0.1:8092/report

@@ -85,9 +85,22 @@ function matchesTerm(text, term) {
   const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, 'i').test(text);
 }
-function choose(pool, { recentQuestionIds, context, random, avoidTopic }) {
+function choose(pool, { recentQuestionIds, context, random, avoidTopic, variety }) {
+  if (variety) {
+    // Relevance wins over novelty. Never trade a project-matched family for an
+    // unrelated one merely because it has not appeared in a plan before.
+    const relevance = q => q.terms.filter(term => matchesTerm(context, term)).length;
+    const highest = Math.max(...pool.map(relevance));
+    pool = pool.filter(q => relevance(q) === highest);
+  }
   let eligible = pool.filter(q => !recentQuestionIds.includes(q.questionKey));
-  if (!eligible.length) eligible = pool; // Exhaustion permits reuse, never an empty interview.
+  if (!eligible.length) {
+    eligible = pool; // Exhaustion permits reuse, never an empty interview.
+    if (variety) {
+      const oldest = Math.min(...pool.map(q => recentQuestionIds.lastIndexOf(q.questionKey)));
+      eligible = pool.filter(q => recentQuestionIds.lastIndexOf(q.questionKey) === oldest);
+    }
+  }
   const differentTopic = eligible.filter(q => q.topic !== avoidTopic);
   if (differentTopic.length) eligible = differentTopic;
   const weighted = eligible.map(q => ({ q, weight:1 + Math.min(2,q.terms.filter(term => matchesTerm(context,term)).length) }));
@@ -95,11 +108,18 @@ function choose(pool, { recentQuestionIds, context, random, avoidTopic }) {
   for (const item of weighted) { draw -= item.weight; if (draw < 0) return item.q; }
   return weighted.at(-1).q;
 }
-export function selectRoleQuestions(roleId, { recentQuestionIds = [], context = '', random = Math.random } = {}) {
+export function selectRoleQuestions(roleId, { recentQuestionIds = [], context = '', random = Math.random, variety = false } = {}) {
   const bank = QUESTION_BANK[roleId];
-  const fundamental = choose(bank.fundamentals, {recentQuestionIds,context,random});
-  const scenario = choose(bank.scenarios, {recentQuestionIds,context,random,avoidTopic:fundamental.topic});
+  const fundamental = choose(bank.fundamentals, {recentQuestionIds,context,random,variety});
+  const scenario = choose(bank.scenarios, {recentQuestionIds,context,random,avoidTopic:fundamental.topic,variety});
   // Never send matching metadata or evaluation guidance as candidate content.
   const publicQuestion = ({questionKey,topic,prompt})=>({questionKey,topic,prompt});
   return { fundamental:publicQuestion(fundamental), scenario:publicQuestion(scenario) };
+}
+
+export function selectUnplannedRoleQuestion(roleId, stage, plannedIds, context, random = Math.random) {
+  const bank = QUESTION_BANK[roleId];
+  const pool = (stage === 1 ? bank.fundamentals : bank.scenarios)
+    .filter(q => !plannedIds.has(q.questionKey));
+  return pool.length ? choose(pool, { recentQuestionIds: [], context, random, variety: true }) : null;
 }

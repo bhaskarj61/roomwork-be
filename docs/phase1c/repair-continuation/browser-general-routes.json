@@ -1,0 +1,383 @@
+{
+  "observed": [
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/realtime/status",
+      "status": 200,
+      "data": {
+        "configured": true,
+        "phase1A": false,
+        "phase1B": false,
+        "phase1C": false
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans",
+      "status": 200,
+      "data": {
+        "currency": "INR",
+        "checkoutEnabled": false,
+        "plans": [
+          {
+            "id": "free_trial",
+            "name": "Free interview",
+            "pricePaise": 0,
+            "billingPeriod": "one-time",
+            "interviewCredits": 1,
+            "interviewType": "mini",
+            "maxDurationSeconds": 240,
+            "features": [
+              "One short diagnostic, up to 4 minutes",
+              "Evidence-based AI debrief",
+              "A focused next step"
+            ],
+            "availability": "available",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "starter",
+            "name": "Starter",
+            "pricePaise": 9900,
+            "billingPeriod": "one-time",
+            "interviewCredits": 1,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "One standard interview up to 15 minutes",
+              "Role-specific interview track",
+              "Evidence-based AI debrief",
+              "Specific improvement actions"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "prep_pack",
+            "name": "Interview preparation",
+            "pricePaise": 39900,
+            "billingPeriod": "one-time",
+            "interviewCredits": 5,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "Five standard interviews up to 15 minutes each",
+              "Frontend, backend, or full-stack track",
+              "Debrief after each session",
+              "Session history and progress summary"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "pro_monthly",
+            "name": "Pro",
+            "pricePaise": 69900,
+            "billingPeriod": "monthly",
+            "interviewCredits": 10,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "Ten standard interviews up to 15 minutes each per month",
+              "Résumé-informed interviews",
+              "Evidence-based skill snapshots",
+              "Progress across the monthly cycle"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/realtime/status",
+      "status": 200,
+      "data": {
+        "configured": true,
+        "phase1A": false,
+        "phase1B": false,
+        "phase1C": false
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans",
+      "status": 200,
+      "data": {
+        "currency": "INR",
+        "checkoutEnabled": false,
+        "plans": [
+          {
+            "id": "free_trial",
+            "name": "Free interview",
+            "pricePaise": 0,
+            "billingPeriod": "one-time",
+            "interviewCredits": 1,
+            "interviewType": "mini",
+            "maxDurationSeconds": 240,
+            "features": [
+              "One short diagnostic, up to 4 minutes",
+              "Evidence-based AI debrief",
+              "A focused next step"
+            ],
+            "availability": "available",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "starter",
+            "name": "Starter",
+            "pricePaise": 9900,
+            "billingPeriod": "one-time",
+            "interviewCredits": 1,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "One standard interview up to 15 minutes",
+              "Role-specific interview track",
+              "Evidence-based AI debrief",
+              "Specific improvement actions"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "prep_pack",
+            "name": "Interview preparation",
+            "pricePaise": 39900,
+            "billingPeriod": "one-time",
+            "interviewCredits": 5,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "Five standard interviews up to 15 minutes each",
+              "Frontend, backend, or full-stack track",
+              "Debrief after each session",
+              "Session history and progress summary"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "pro_monthly",
+            "name": "Pro",
+            "pricePaise": 69900,
+            "billingPeriod": "monthly",
+            "interviewCredits": 10,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "Ten standard interviews up to 15 minutes each per month",
+              "Résumé-informed interviews",
+              "Evidence-based skill snapshots",
+              "Progress across the monthly cycle"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions",
+      "status": 200,
+      "data": {
+        "id": "9aeb60fb-b322-4b79-a0cc-c62d503518bf",
+        "mode": "realtime",
+        "role": {
+          "id": "frontend-engineer",
+          "label": "Frontend Engineer",
+          "shortLabel": "FRONTEND",
+          "focus": "JavaScript and TypeScript, browser behavior, UI architecture, accessibility, security, testing, performance, and API integration",
+          "fundamentalsLabel": "Frontend fundamentals",
+          "scenarioLabel": "Frontend product scenario",
+          "noResumeProject": "Tell me about a frontend project you worked on recently. What problem did it solve, and what part did you personally own?"
+        },
+        "interviewContext": {
+          "id": "general",
+          "label": "Balanced general interview",
+          "prompt": "Use a balanced engineering interview context: understand the candidate’s ownership, technical reasoning, trade-offs, communication, and ability to investigate a realistic problem."
+        },
+        "questions": [
+          {
+            "id": "project",
+            "prompt": "Choose one frontend engineer project from your résumé. What was your main responsibility in that project?",
+            "guidance": "Start with the problem and your role. Then explain one decision and what changed because of your work.",
+            "section": "Project ownership",
+            "sectionIndex": 0
+          },
+          {
+            "id": "fundamentals",
+            "questionKey": "fe-state",
+            "topic": "state",
+            "prompt": "When would you keep state local instead of putting it in a shared store?",
+            "guidance": "Probe one reason or implementation detail; do not reveal the expected answer.",
+            "section": "Frontend fundamentals",
+            "sectionIndex": 1
+          },
+          {
+            "id": "scenario",
+            "questionKey": "fe-keyboard-trap",
+            "topic": "accessibility",
+            "prompt": "After a modal closes, keyboard users lose their place on the page. How would you diagnose that?",
+            "guidance": "Ask for one next diagnostic step and the evidence that would support it.",
+            "section": "Frontend product scenario",
+            "sectionIndex": 2
+          },
+          {
+            "id": "reflection",
+            "prompt": "Looking back at the project you described, what would you improve first and why?",
+            "guidance": "Explain the trade-off and what evidence would change your decision.",
+            "section": "Reflection",
+            "sectionIndex": 3
+          }
+        ],
+        "phase1A": false,
+        "phase1C": false,
+        "planId": "free_trial",
+        "maxDurationSeconds": 240
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/9aeb60fb-b322-4b79-a0cc-c62d503518bf/realtime-token",
+      "status": 200,
+      "data": {
+        "phase1A": false,
+        "phase1C": false,
+        "credential": "redacted synthetic"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/sessions/9aeb60fb-b322-4b79-a0cc-c62d503518bf/state",
+      "status": 200,
+      "data": {
+        "stage": 0,
+        "revision": 0,
+        "remainingSeconds": 225,
+        "complete": false,
+        "questionId": "project"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/sessions/9aeb60fb-b322-4b79-a0cc-c62d503518bf/state",
+      "status": 200,
+      "data": {
+        "stage": 0,
+        "revision": 0,
+        "remainingSeconds": 210,
+        "complete": false,
+        "questionId": "project"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/sessions/9aeb60fb-b322-4b79-a0cc-c62d503518bf/state",
+      "status": 200,
+      "data": {
+        "stage": 0,
+        "revision": 0,
+        "remainingSeconds": 195,
+        "complete": false,
+        "questionId": "project"
+      }
+    }
+  ]
+}

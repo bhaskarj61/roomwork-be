@@ -7,7 +7,7 @@ export class PlanService {
     return { currency: 'INR', checkoutEnabled: false, plans: PLAN_CATALOG };
   }
 
-  state(userId) { return this.repository.getState(userId); }
+  async state(userId) { await this.reconcileSavedReports?.(userId);return this.repository.getState(userId); }
 
   async reserveTrial(userId, sessionId) {
     return this.repository.reserveTrial(userId, sessionId);

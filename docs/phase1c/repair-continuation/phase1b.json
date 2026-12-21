@@ -1,0 +1,410 @@
+{
+  "kind": "actual HTTP and approval/claim/delivered routes; injected planner, token and report doubles",
+  "simulated": {
+    "preparation": 7,
+    "tokens": 7,
+    "reports": 7
+  },
+  "actualExternalCalls": 0,
+  "captures": [
+    {
+      "scenario": "A",
+      "selected": {
+        "id": "d489981a-b944-4867-bacd-e1a65fb51bc7",
+        "topic": "widget",
+        "title": "Server-driven checkout",
+        "description": "The Meridian checkout screen renders widgets described by the server.",
+        "headline": "Keeping checkout usable",
+        "focus": [
+          "Defend a decision about what the customer sees when a widget cannot load.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences.",
+        "jobRequirement": "Support older app versions."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout screen did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I owned the client-side fallback and wrote its tests."
+        },
+        {
+          "speaker": "Alex",
+          "text": "An older app receives a required widget it cannot display. What should happen to checkout?"
+        },
+        {
+          "speaker": "You",
+          "text": "I wrote a test that reproduced this failure."
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "probe-answer",
+        "quote": "I wrote a test that reproduced this failure.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification remains to be established.",
+        "nextQuestion": "What result did your test establish?",
+        "hint": "Describe one test."
+      },
+      "sourceToQuestion": {
+        "source": "The Meridian checkout screen renders widgets described by the server.",
+        "topic": "widget",
+        "delivered": "An older app receives a required widget it cannot display. What should happen to checkout?",
+        "reportQuestion": "An older app receives a required widget it cannot display. What should happen to checkout?"
+      }
+    },
+    {
+      "scenario": "B",
+      "selected": {
+        "id": "625fbc3d-bbec-478d-91a7-0873af3839d8",
+        "topic": "search",
+        "title": "Search suggestions",
+        "description": "The Quasar search box fetches suggestions as the customer types.",
+        "headline": "Showing the right results",
+        "focus": [
+          "Defend a decision about which results the customer sees as they type.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences.",
+        "jobRequirement": "Reliable search on slow connections."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the search experience did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I owned the client-side fallback and wrote its tests."
+        },
+        {
+          "speaker": "Alex",
+          "text": "A slower response arrives after newer suggestions are visible. How do you keep the results correct?"
+        },
+        {
+          "speaker": "You",
+          "text": "I wrote a test that reproduced this failure."
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "probe-answer",
+        "quote": "I wrote a test that reproduced this failure.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification remains to be established.",
+        "nextQuestion": "What result did your test establish?",
+        "hint": "Describe one test."
+      },
+      "sourceToQuestion": {
+        "source": "The Quasar search box fetches suggestions as the customer types.",
+        "topic": "search",
+        "delivered": "A slower response arrives after newer suggestions are visible. How do you keep the results correct?",
+        "reportQuestion": "A slower response arrives after newer suggestions are visible. How do you keep the results correct?"
+      }
+    },
+    {
+      "scenario": "C",
+      "selected": {
+        "id": "23f2d3db-65e4-47c6-82c9-114c0ef7a7a2",
+        "topic": "widget",
+        "title": "Server-driven checkout",
+        "description": "The Meridian checkout screen renders widgets described by the server.",
+        "headline": "Keeping checkout usable",
+        "focus": [
+          "Defend a decision about what the customer sees when a widget cannot load.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences.",
+        "jobRequirement": "Support older app versions."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout screen did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I skip optional widgets and block submission if a required step cannot load."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How would you test that an older app cannot bypass a required step?"
+        },
+        {
+          "speaker": "You",
+          "text": "I wrote a test that reproduced this failure."
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "probe-answer",
+        "quote": "I wrote a test that reproduced this failure.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification remains to be established.",
+        "nextQuestion": "What result did your test establish?",
+        "hint": "Describe one test."
+      },
+      "sourceToQuestion": {
+        "source": "The Meridian checkout screen renders widgets described by the server.",
+        "topic": "widget",
+        "delivered": "How would you test that an older app cannot bypass a required step?",
+        "reportQuestion": "How would you test that an older app cannot bypass a required step?"
+      }
+    },
+    {
+      "scenario": "D",
+      "selected": {
+        "id": "b11feeeb-1794-49c8-8f2f-5844663f6f5e",
+        "topic": "widget",
+        "title": "Server-driven checkout",
+        "description": "The Meridian checkout screen renders widgets described by the server.",
+        "headline": "Keeping checkout usable",
+        "focus": [
+          "Defend a decision about what the customer sees when a widget cannot load.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences.",
+        "jobRequirement": "Support older app versions."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout screen did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "My team built it. I only wrote tests."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How would you test that an older app cannot bypass a required step?"
+        },
+        {
+          "speaker": "You",
+          "text": "I wrote a test that reproduced this failure."
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "probe-answer",
+        "quote": "I wrote a test that reproduced this failure.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification remains to be established.",
+        "nextQuestion": "What result did your test establish?",
+        "hint": "Describe one test."
+      },
+      "sourceToQuestion": {
+        "source": "The Meridian checkout screen renders widgets described by the server.",
+        "topic": "widget",
+        "delivered": "How would you test that an older app cannot bypass a required step?",
+        "reportQuestion": "How would you test that an older app cannot bypass a required step?"
+      }
+    },
+    {
+      "scenario": "D-negated",
+      "selected": {
+        "id": "395056f9-3522-4433-a59a-7eec93a28e9e",
+        "topic": "widget",
+        "title": "Server-driven checkout",
+        "description": "The Meridian checkout screen renders widgets described by the server.",
+        "headline": "Keeping checkout usable",
+        "focus": [
+          "Defend a decision about what the customer sees when a widget cannot load.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences.",
+        "jobRequirement": "Support older app versions."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout screen did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I didn't build it. I tested the integration."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How would you test that an older app cannot bypass a required step?"
+        },
+        {
+          "speaker": "You",
+          "text": "I wrote a test that reproduced this failure."
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "probe-answer",
+        "quote": "I wrote a test that reproduced this failure.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification remains to be established.",
+        "nextQuestion": "What result did your test establish?",
+        "hint": "Describe one test."
+      },
+      "sourceToQuestion": {
+        "source": "The Meridian checkout screen renders widgets described by the server.",
+        "topic": "widget",
+        "delivered": "How would you test that an older app cannot bypass a required step?",
+        "reportQuestion": "How would you test that an older app cannot bypass a required step?"
+      }
+    },
+    {
+      "scenario": "D-harness",
+      "selected": {
+        "id": "d6a93c3d-1f8b-42b4-8ad7-652a1dbca984",
+        "topic": "widget",
+        "title": "Server-driven checkout",
+        "description": "The Meridian checkout screen renders widgets described by the server.",
+        "headline": "Keeping checkout usable",
+        "focus": [
+          "Defend a decision about what the customer sees when a widget cannot load.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences.",
+        "jobRequirement": "Support older app versions."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout screen did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I built the test harness, not the checkout feature."
+        },
+        {
+          "speaker": "Alex",
+          "text": "How would you test that an older app cannot bypass a required step?"
+        },
+        {
+          "speaker": "You",
+          "text": "I wrote a test that reproduced this failure."
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "probe-answer",
+        "quote": "I wrote a test that reproduced this failure.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification remains to be established.",
+        "nextQuestion": "What result did your test establish?",
+        "hint": "Describe one test."
+      },
+      "sourceToQuestion": {
+        "source": "The Meridian checkout screen renders widgets described by the server.",
+        "topic": "widget",
+        "delivered": "How would you test that an older app cannot bypass a required step?",
+        "reportQuestion": "How would you test that an older app cannot bypass a required step?"
+      }
+    },
+    {
+      "scenario": "D-implementation",
+      "selected": {
+        "id": "bf4eaa37-28ea-4a45-86ef-c090ef06186b",
+        "topic": "widget",
+        "title": "Server-driven checkout",
+        "description": "The Meridian checkout screen renders widgets described by the server.",
+        "headline": "Keeping checkout usable",
+        "focus": [
+          "Defend a decision about what the customer sees when a widget cannot load.",
+          "Test your approach under a new constraint."
+        ],
+        "why": "Alex will use your selected project to explore what the user experiences.",
+        "jobRequirement": "Support older app versions."
+      },
+      "transcript": [
+        {
+          "speaker": "Alex",
+          "text": "Which part of the checkout screen did you personally work on?"
+        },
+        {
+          "speaker": "You",
+          "text": "I personally implemented the checkout renderer."
+        },
+        {
+          "speaker": "Alex",
+          "text": "An older app receives a required widget it cannot display. What should happen to checkout?"
+        },
+        {
+          "speaker": "You",
+          "text": "I wrote a test that reproduced this failure."
+        }
+      ],
+      "feedback": {
+        "role": "frontend-engineer",
+        "level": "senior",
+        "notAssessed": [
+          "Coding",
+          "System design",
+          "Leadership"
+        ],
+        "empty": false,
+        "inputId": "probe-answer",
+        "quote": "I wrote a test that reproduced this failure.",
+        "topic": "your engineering decision",
+        "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+        "needed": "Verification remains to be established.",
+        "nextQuestion": "What result did your test establish?",
+        "hint": "Describe one test."
+      },
+      "sourceToQuestion": {
+        "source": "The Meridian checkout screen renders widgets described by the server.",
+        "topic": "widget",
+        "delivered": "An older app receives a required widget it cannot display. What should happen to checkout?",
+        "reportQuestion": "An older app receives a required widget it cannot display. What should happen to checkout?"
+      }
+    }
+  ]
+}

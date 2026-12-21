@@ -1,0 +1,1218 @@
+{
+  "observed": [
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/realtime/status",
+      "status": 200,
+      "data": {
+        "configured": true,
+        "phase1A": true,
+        "phase1B": true,
+        "phase1C": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans",
+      "status": 200,
+      "data": {
+        "currency": "INR",
+        "checkoutEnabled": false,
+        "plans": [
+          {
+            "id": "free_trial",
+            "name": "Free interview",
+            "pricePaise": 0,
+            "billingPeriod": "one-time",
+            "interviewCredits": 1,
+            "interviewType": "mini",
+            "maxDurationSeconds": 240,
+            "features": [
+              "One short diagnostic, up to 4 minutes",
+              "Evidence-based AI debrief",
+              "A focused next step"
+            ],
+            "availability": "available",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "starter",
+            "name": "Starter",
+            "pricePaise": 9900,
+            "billingPeriod": "one-time",
+            "interviewCredits": 1,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "One standard interview up to 15 minutes",
+              "Role-specific interview track",
+              "Evidence-based AI debrief",
+              "Specific improvement actions"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "prep_pack",
+            "name": "Interview preparation",
+            "pricePaise": 39900,
+            "billingPeriod": "one-time",
+            "interviewCredits": 5,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "Five standard interviews up to 15 minutes each",
+              "Frontend, backend, or full-stack track",
+              "Debrief after each session",
+              "Session history and progress summary"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "pro_monthly",
+            "name": "Pro",
+            "pricePaise": 69900,
+            "billingPeriod": "monthly",
+            "interviewCredits": 10,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "Ten standard interviews up to 15 minutes each per month",
+              "Résumé-informed interviews",
+              "Evidence-based skill snapshots",
+              "Progress across the monthly cycle"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 1,
+        "usedInterviews": 0,
+        "reservedInterviews": 0
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/preparations",
+      "status": 200,
+      "data": {
+        "id": "84e20405-6960-4aaa-9c92-88150ceaa38d",
+        "revision": "550c0b45f524792f8f03062e1177edfc84ef0f06e543da890ad1c48228f07afd",
+        "role": "frontend-engineer",
+        "level": "early",
+        "mode": "resume",
+        "method": "local",
+        "phase1C": true,
+        "expiresAt": 1797765759663,
+        "choices": [
+          {
+            "id": "2781d9ac-9ae4-478e-bf80-4e5b2a5047f0",
+            "sourceId": "2781d9ac-9ae4-478e-bf80-4e5b2a5047f0",
+            "sourceRevision": "550c0b45f524792f8f03062e1177edfc84ef0f06e543da890ad1c48228f07afd",
+            "sourceSpans": [
+              {
+                "start": 9,
+                "end": 71,
+                "text": "- Loan form — restores drafts and supports keyboard navigation"
+              }
+            ],
+            "uncertain": false,
+            "suggested": true,
+            "topic": null,
+            "title": "Loan form — restores drafts and supports keyboard navigation",
+            "description": "- Loan form — restores drafts and supports keyboard navigation",
+            "spans": {
+              "purpose": "- Loan form — restores drafts and supports keyboard navigation",
+              "work": null,
+              "constraint": null
+            },
+            "headline": "Your project, in depth",
+            "focus": [
+              "Discuss Loan form — restores drafts and supports keyboard navigation",
+              "How you checked the result"
+            ],
+            "why": "Alex will start by asking what you worked on.",
+            "rank": 0
+          },
+          {
+            "id": "156182f0-54ae-4383-849a-d14f7a64b8f0",
+            "sourceId": "156182f0-54ae-4383-849a-d14f7a64b8f0",
+            "sourceRevision": "550c0b45f524792f8f03062e1177edfc84ef0f06e543da890ad1c48228f07afd",
+            "sourceSpans": [
+              {
+                "start": 72,
+                "end": 98,
+                "text": "- Maps app — syncs offline"
+              }
+            ],
+            "uncertain": false,
+            "suggested": true,
+            "topic": null,
+            "title": "Maps app — syncs offline",
+            "description": "- Maps app — syncs offline",
+            "spans": {
+              "purpose": "- Maps app — syncs offline",
+              "work": null,
+              "constraint": null
+            },
+            "headline": "Your project, in depth",
+            "focus": [
+              "Discuss Maps app — syncs offline",
+              "How you checked the result"
+            ],
+            "why": "Alex will start by asking what you worked on.",
+            "rank": 0
+          }
+        ],
+        "unreadable": false
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "/v1/preparations",
+      "status": 200,
+      "data": {
+        "cleared": true
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/preparations",
+      "status": 200,
+      "data": {
+        "id": "021fbb00-4b53-49be-95cd-708ea614fc03",
+        "revision": "8905c166b4eacdfcee1a3437589be16525977a6bf0230b4e5ae26bccde6de357",
+        "role": "frontend-engineer",
+        "level": "early",
+        "mode": "resume",
+        "method": "local",
+        "phase1C": true,
+        "expiresAt": 1797765789871,
+        "choices": [
+          {
+            "id": "6d3e16af-2713-44c3-8d0b-27a7e01dbdd5",
+            "sourceId": "6d3e16af-2713-44c3-8d0b-27a7e01dbdd5",
+            "sourceRevision": "8905c166b4eacdfcee1a3437589be16525977a6bf0230b4e5ae26bccde6de357",
+            "sourceSpans": [
+              {
+                "start": 9,
+                "end": 71,
+                "text": "- Loan form — restores drafts and supports keyboard navigation"
+              }
+            ],
+            "uncertain": false,
+            "suggested": true,
+            "topic": null,
+            "title": "Loan form — restores drafts and supports keyboard navigation",
+            "description": "- Loan form — restores drafts and supports keyboard navigation",
+            "spans": {
+              "purpose": "- Loan form — restores drafts and supports keyboard navigation",
+              "work": null,
+              "constraint": null
+            },
+            "headline": "Your project, in depth",
+            "focus": [
+              "Discuss Loan form — restores drafts and supports keyboard navigation",
+              "How you checked the result"
+            ],
+            "why": "Alex will start by asking what you worked on.",
+            "rank": 0
+          },
+          {
+            "id": "97717f48-5662-4ff3-8c54-1a4799d1b56c",
+            "sourceId": "97717f48-5662-4ff3-8c54-1a4799d1b56c",
+            "sourceRevision": "8905c166b4eacdfcee1a3437589be16525977a6bf0230b4e5ae26bccde6de357",
+            "sourceSpans": [
+              {
+                "start": 72,
+                "end": 98,
+                "text": "- Maps app — syncs offline"
+              }
+            ],
+            "uncertain": false,
+            "suggested": true,
+            "topic": null,
+            "title": "Maps app — syncs offline",
+            "description": "- Maps app — syncs offline",
+            "spans": {
+              "purpose": "- Maps app — syncs offline",
+              "work": null,
+              "constraint": null
+            },
+            "headline": "Your project, in depth",
+            "focus": [
+              "Discuss Maps app — syncs offline",
+              "How you checked the result"
+            ],
+            "why": "Alex will start by asking what you worked on.",
+            "rank": 0
+          }
+        ],
+        "unreadable": false
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions",
+      "status": 200,
+      "data": {
+        "id": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "mode": "realtime",
+        "role": {
+          "id": "frontend-engineer",
+          "label": "Frontend Engineer",
+          "shortLabel": "FRONTEND",
+          "focus": "JavaScript and TypeScript, browser behavior, UI architecture, accessibility, security, testing, performance, and API integration",
+          "fundamentalsLabel": "Frontend fundamentals",
+          "scenarioLabel": "Frontend product scenario",
+          "noResumeProject": "Tell me about a frontend project you worked on recently. What problem did it solve, and what part did you personally own?"
+        },
+        "interviewContext": {
+          "id": "general",
+          "label": "Balanced general interview",
+          "prompt": "Use a balanced engineering interview context: understand the candidate’s ownership, technical reasoning, trade-offs, communication, and ability to investigate a realistic problem."
+        },
+        "questions": [
+          {
+            "id": "project",
+            "prompt": "Choose one frontend engineer project from your résumé. What was your main responsibility in that project?",
+            "guidance": "Start with the problem and your role. Then explain one decision and what changed because of your work.",
+            "section": "Project ownership",
+            "sectionIndex": 0
+          },
+          {
+            "id": "fundamentals",
+            "questionKey": "fe-bundle",
+            "topic": "delivery",
+            "prompt": "How would you decide which parts of a large application to load on demand?",
+            "guidance": "Probe one reason or implementation detail; do not reveal the expected answer.",
+            "section": "Frontend fundamentals",
+            "sectionIndex": 1
+          },
+          {
+            "id": "scenario",
+            "questionKey": "fe-slow-input",
+            "topic": "rendering",
+            "prompt": "Typing into a form becomes slow as a result list grows. How would you find the bottleneck?",
+            "guidance": "Ask for one next diagnostic step and the evidence that would support it.",
+            "section": "Frontend product scenario",
+            "sectionIndex": 2
+          },
+          {
+            "id": "reflection",
+            "prompt": "Looking back at the project you described, what would you improve first and why?",
+            "guidance": "Explain the trade-off and what evidence would change your decision.",
+            "section": "Reflection",
+            "sectionIndex": 3
+          }
+        ],
+        "phase1A": true,
+        "phase1C": true,
+        "planId": "free_trial",
+        "maxDurationSeconds": 240
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/realtime-token",
+      "status": 200,
+      "data": {
+        "phase1A": true,
+        "phase1C": true,
+        "credential": "redacted synthetic"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 0,
+        "remainingSeconds": 240,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": null,
+          "questionId": "5ad3f486-ece1-47ca-9f2c-c913fb6d92cd",
+          "revision": 0,
+          "action": "opening",
+          "text": "What part of your chosen project did you work on?",
+          "deliveryId": "cb2b9295-7c91-40b6-beb7-a8fdef65f521"
+        },
+        "phase1C": true,
+        "contextSharing": true,
+        "action": "opening",
+        "endorse": false
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "approved": true,
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "inputId": null,
+        "questionId": "5ad3f486-ece1-47ca-9f2c-c913fb6d92cd",
+        "revision": 0,
+        "action": "opening",
+        "text": "What part of your chosen project did you work on?",
+        "deliveryId": "cb2b9295-7c91-40b6-beb7-a8fdef65f521"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "delivered": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/state",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 0,
+        "remainingSeconds": 236,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": null,
+          "questionId": "5ad3f486-ece1-47ca-9f2c-c913fb6d92cd",
+          "revision": 0,
+          "action": "opening",
+          "text": "What part of your chosen project did you work on?",
+          "deliveryId": "cb2b9295-7c91-40b6-beb7-a8fdef65f521"
+        },
+        "phase1C": true,
+        "contextSharing": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 1,
+        "remainingSeconds": 232,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": "f3fdb395-391d-4422-bf39-8c880dcdf3ab",
+          "questionId": "df7e0bcf-6b5d-4838-aa4c-df373f06bfe0",
+          "revision": 1,
+          "action": "clarify",
+          "text": "What result did you see when you ran that check?",
+          "deliveryId": "14ea1b41-30f9-4fdf-bc15-65267556290b"
+        },
+        "phase1C": true,
+        "contextSharing": true,
+        "action": "clarify",
+        "endorse": false,
+        "fallback": true
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "approved": true,
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "inputId": "f3fdb395-391d-4422-bf39-8c880dcdf3ab",
+        "questionId": "df7e0bcf-6b5d-4838-aa4c-df373f06bfe0",
+        "revision": 1,
+        "action": "clarify",
+        "text": "What result did you see when you ran that check?",
+        "deliveryId": "14ea1b41-30f9-4fdf-bc15-65267556290b"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "delivered": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/state",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 1,
+        "remainingSeconds": 230,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": "f3fdb395-391d-4422-bf39-8c880dcdf3ab",
+          "questionId": "df7e0bcf-6b5d-4838-aa4c-df373f06bfe0",
+          "revision": 1,
+          "action": "clarify",
+          "text": "What result did you see when you ran that check?",
+          "deliveryId": "14ea1b41-30f9-4fdf-bc15-65267556290b"
+        },
+        "phase1C": true,
+        "contextSharing": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 2,
+        "remainingSeconds": 227,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": "dfef906a-467d-466a-8485-65481f3ae3ed",
+          "questionId": "e2f68776-5463-4f31-ab48-6cb61c579829",
+          "revision": 2,
+          "action": "clarify",
+          "text": "What does that mean in the part you worked on?",
+          "deliveryId": "f1ab9bbd-87ab-41a5-9e9a-48033ddc95ae"
+        },
+        "phase1C": true,
+        "contextSharing": true,
+        "action": "clarify",
+        "endorse": false,
+        "fallback": true
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "approved": true,
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "inputId": "dfef906a-467d-466a-8485-65481f3ae3ed",
+        "questionId": "e2f68776-5463-4f31-ab48-6cb61c579829",
+        "revision": 2,
+        "action": "clarify",
+        "text": "What does that mean in the part you worked on?",
+        "deliveryId": "f1ab9bbd-87ab-41a5-9e9a-48033ddc95ae"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "delivered": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/state",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 2,
+        "remainingSeconds": 225,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": "dfef906a-467d-466a-8485-65481f3ae3ed",
+          "questionId": "e2f68776-5463-4f31-ab48-6cb61c579829",
+          "revision": 2,
+          "action": "clarify",
+          "text": "What does that mean in the part you worked on?",
+          "deliveryId": "f1ab9bbd-87ab-41a5-9e9a-48033ddc95ae"
+        },
+        "phase1C": true,
+        "contextSharing": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/state",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 2,
+        "remainingSeconds": 220,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": "dfef906a-467d-466a-8485-65481f3ae3ed",
+          "questionId": "e2f68776-5463-4f31-ab48-6cb61c579829",
+          "revision": 2,
+          "action": "clarify",
+          "text": "What does that mean in the part you worked on?",
+          "deliveryId": "f1ab9bbd-87ab-41a5-9e9a-48033ddc95ae"
+        },
+        "phase1C": true,
+        "contextSharing": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/state",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 2,
+        "remainingSeconds": 215,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": "dfef906a-467d-466a-8485-65481f3ae3ed",
+          "questionId": "e2f68776-5463-4f31-ab48-6cb61c579829",
+          "revision": 2,
+          "action": "clarify",
+          "text": "What does that mean in the part you worked on?",
+          "deliveryId": "f1ab9bbd-87ab-41a5-9e9a-48033ddc95ae"
+        },
+        "phase1C": true,
+        "contextSharing": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 3,
+        "remainingSeconds": 215,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": null,
+          "questionId": "ee505672-02ff-45c3-91c1-16272686e8fc",
+          "revision": 3,
+          "action": "clarify",
+          "text": "Which part of your work would you like to explain?",
+          "deliveryId": "d60dd15c-b4f1-4837-bb86-304606d37a4d"
+        },
+        "phase1C": true,
+        "contextSharing": false,
+        "action": "clarify",
+        "endorse": false
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "approved": true,
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "inputId": null,
+        "questionId": "ee505672-02ff-45c3-91c1-16272686e8fc",
+        "revision": 3,
+        "action": "clarify",
+        "text": "Which part of your work would you like to explain?",
+        "deliveryId": "d60dd15c-b4f1-4837-bb86-304606d37a4d"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "delivered": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 0,
+        "reservedInterviews": 1
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/realtime/status",
+      "status": 200,
+      "data": {
+        "configured": true,
+        "phase1A": true,
+        "phase1B": true,
+        "phase1C": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans",
+      "status": 200,
+      "data": {
+        "currency": "INR",
+        "checkoutEnabled": false,
+        "plans": [
+          {
+            "id": "free_trial",
+            "name": "Free interview",
+            "pricePaise": 0,
+            "billingPeriod": "one-time",
+            "interviewCredits": 1,
+            "interviewType": "mini",
+            "maxDurationSeconds": 240,
+            "features": [
+              "One short diagnostic, up to 4 minutes",
+              "Evidence-based AI debrief",
+              "A focused next step"
+            ],
+            "availability": "available",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "starter",
+            "name": "Starter",
+            "pricePaise": 9900,
+            "billingPeriod": "one-time",
+            "interviewCredits": 1,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "One standard interview up to 15 minutes",
+              "Role-specific interview track",
+              "Evidence-based AI debrief",
+              "Specific improvement actions"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "prep_pack",
+            "name": "Interview preparation",
+            "pricePaise": 39900,
+            "billingPeriod": "one-time",
+            "interviewCredits": 5,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "Five standard interviews up to 15 minutes each",
+              "Frontend, backend, or full-stack track",
+              "Debrief after each session",
+              "Session history and progress summary"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          },
+          {
+            "id": "pro_monthly",
+            "name": "Pro",
+            "pricePaise": 69900,
+            "billingPeriod": "monthly",
+            "interviewCredits": 10,
+            "interviewType": "standard",
+            "maxDurationSeconds": 900,
+            "features": [
+              "Ten standard interviews up to 15 minutes each per month",
+              "Résumé-informed interviews",
+              "Evidence-based skill snapshots",
+              "Progress across the monthly cycle"
+            ],
+            "availability": "planned",
+            "checkoutEnabled": false
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 0,
+        "reservedInterviews": 1
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 0,
+        "reservedInterviews": 1
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/state",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 3,
+        "remainingSeconds": 210,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": null,
+          "questionId": "ee505672-02ff-45c3-91c1-16272686e8fc",
+          "revision": 3,
+          "action": "clarify",
+          "text": "Which part of your work would you like to explain?",
+          "deliveryId": "d60dd15c-b4f1-4837-bb86-304606d37a4d"
+        },
+        "phase1C": true,
+        "contextSharing": false
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 4,
+        "remainingSeconds": 208,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": "abbe9ea9-7e10-4977-b60c-1349af295c6a",
+          "questionId": "63184350-bf47-4256-b6c8-63e894fb4786",
+          "revision": 4,
+          "action": "clarify",
+          "text": "Which result would show that your change worked?",
+          "deliveryId": "590b8cc1-f8fd-4ad2-bfe2-e052f440670a"
+        },
+        "phase1C": true,
+        "contextSharing": false,
+        "action": "clarify",
+        "endorse": false,
+        "fallback": true
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "approved": true,
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "inputId": "abbe9ea9-7e10-4977-b60c-1349af295c6a",
+        "questionId": "63184350-bf47-4256-b6c8-63e894fb4786",
+        "revision": 4,
+        "action": "clarify",
+        "text": "Which result would show that your change worked?",
+        "deliveryId": "590b8cc1-f8fd-4ad2-bfe2-e052f440670a"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "delivered": true
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/state",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 4,
+        "remainingSeconds": 205,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": "abbe9ea9-7e10-4977-b60c-1349af295c6a",
+          "questionId": "63184350-bf47-4256-b6c8-63e894fb4786",
+          "revision": 4,
+          "action": "clarify",
+          "text": "Which result would show that your change worked?",
+          "deliveryId": "590b8cc1-f8fd-4ad2-bfe2-e052f440670a"
+        },
+        "phase1C": true,
+        "contextSharing": false
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/state",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 4,
+        "remainingSeconds": 200,
+        "complete": false,
+        "approval": {
+          "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+          "inputId": "abbe9ea9-7e10-4977-b60c-1349af295c6a",
+          "questionId": "63184350-bf47-4256-b6c8-63e894fb4786",
+          "revision": 4,
+          "action": "clarify",
+          "text": "Which result would show that your change worked?",
+          "deliveryId": "590b8cc1-f8fd-4ad2-bfe2-e052f440670a"
+        },
+        "phase1C": true,
+        "contextSharing": false
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "sessionId": "864ce8e0-2e3b-4350-80e6-de6f785796ae",
+        "role": "frontend-engineer",
+        "level": "early",
+        "revision": 5,
+        "remainingSeconds": 198,
+        "complete": true,
+        "approval": null,
+        "phase1C": true,
+        "contextSharing": false,
+        "action": "close"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/reports",
+      "status": 200,
+      "data": {
+        "sessionSummary": "You identified your implementation.",
+        "evidenceLevel": "limited",
+        "skillAssessment": {
+          "technical": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "reasoning": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          },
+          "communication": {
+            "rating": null,
+            "evidenceTurnIds": [],
+            "evidence": "Not assessed",
+            "nextStep": "Explain verification."
+          }
+        },
+        "strengths": [],
+        "focusAreas": [],
+        "answerFeedback": [],
+        "topicCoverage": [],
+        "nextPractice": "Name one failure and the expected result of a test.",
+        "evidenceWarnings": [
+          "A skill without verified answer references was left unassessed."
+        ],
+        "projectScreen": {
+          "role": "frontend-engineer",
+          "level": "early",
+          "notAssessed": [
+            "Coding",
+            "System design",
+            "Leadership"
+          ],
+          "empty": false,
+          "inputId": "abbe9ea9-7e10-4977-b60c-1349af295c6a",
+          "quote": "I tested keyboard navigation and verified the displayed result.",
+          "topic": "your engineering decision",
+          "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+          "needed": "A concrete verification example has not yet been established.",
+          "nextQuestion": "How would you test the expected result under a changed constraint?",
+          "hint": "Name one failure and the expected result of a test."
+        },
+        "savedReportId": null,
+        "planState": {
+          "planId": "free_trial",
+          "maxDurationSeconds": 240,
+          "availableInterviews": 0,
+          "usedInterviews": 1,
+          "reservedInterviews": 0
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "eligible": false,
+        "original": "I tested keyboard navigation and verified the displayed result.",
+        "correction": "",
+        "report": {
+          "role": "frontend-engineer",
+          "level": "early",
+          "notAssessed": [
+            "Coding",
+            "System design",
+            "Leadership"
+          ],
+          "empty": true,
+          "heading": "No answers to review"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/v1/sessions/864ce8e0-2e3b-4350-80e6-de6f785796ae/screen",
+      "status": 200,
+      "data": {
+        "eligible": true,
+        "original": "I tested keyboard navigation and verified the displayed result.",
+        "correction": "",
+        "report": {
+          "role": "frontend-engineer",
+          "level": "early",
+          "notAssessed": [
+            "Coding",
+            "System design",
+            "Leadership"
+          ],
+          "empty": false,
+          "inputId": "abbe9ea9-7e10-4977-b60c-1349af295c6a",
+          "quote": "I tested keyboard navigation and verified the displayed result.",
+          "topic": "your engineering decision",
+          "demonstrated": "There wasn’t enough evidence to identify a strength yet.",
+          "needed": "A concrete verification example has not yet been established.",
+          "nextQuestion": "How would you test the expected result under a changed constraint?",
+          "hint": "Name one failure and the expected result of a test."
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/auth/me",
+      "status": 200,
+      "data": {
+        "user": {
+          "id": "phase1a-synthetic",
+          "email": "synthetic@example.test"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/v1/plans/me",
+      "status": 200,
+      "data": {
+        "planId": "free_trial",
+        "maxDurationSeconds": 240,
+        "availableInterviews": 0,
+        "usedInterviews": 1,
+        "reservedInterviews": 0
+      }
+    }
+  ]
+}

@@ -12,7 +12,9 @@
     "db:check": "node --env-file-if-exists=.env scripts/db-check.js",
     "db:migrate": "node --env-file-if-exists=.env scripts/db-migrate.js",
     "db:import-auth": "node --env-file-if-exists=.env scripts/db-import-auth.js",
-    "test:postgres": "node --env-file-if-exists=.env --test test/postgres-auth.integration.js"
+    "test:postgres": "node --env-file-if-exists=.env --test test/postgres-*.integration.js",
+    "db:import-plans": "node --env-file-if-exists=.env scripts/db-import-plans.js",
+    "db:import-readiness": "node --env-file-if-exists=.env scripts/db-import-readiness.js"
   },
   "dependencies": {
     "fastify": "^5.0.0",

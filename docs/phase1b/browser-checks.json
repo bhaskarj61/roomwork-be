@@ -1,0 +1,95 @@
+[
+  {
+    "case": "mobile-preview",
+    "columns": "354px",
+    "heading": "Showing the right results",
+    "radioTargets": [
+      92.3671875,
+      92.3671875
+    ],
+    "scrollWidth": 390,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  {
+    "case": "double-click: one planner request (server count 1), safe manual screen",
+    "manualVisible": true,
+    "choices": 0
+  },
+  {
+    "case": "eight-second timeout after waiting nine seconds",
+    "manualVisible": true,
+    "choices": 0
+  },
+  {
+    "case": "desktop-selection",
+    "columns": "519.828px 490.414px",
+    "scrollWidth": 1366,
+    "selected": "Server-driven checkout\nThe Meridian checkout screen renders widgets described by the server.",
+    "viewport": [
+      1366,
+      768
+    ]
+  },
+  {
+    "case": "mic cancellation resets readiness",
+    "startDisabled": true,
+    "microphoneStatus": "Permission not checked"
+  },
+  {
+    "case": "connected-A",
+    "question": "An older app receives a required widget it cannot display. What should happen to checkout?",
+    "scrollWidth": 1366,
+    "viewport": [
+      1366,
+      768
+    ]
+  },
+  {
+    "aiConsent": false,
+    "case": "draft survives reload/restart",
+    "level": "Senior \u00b7 6+ years",
+    "notes": "The Meridian checkout screen renders widgets described by the server.\nThe Quasar search box fetches suggestions as the customer types.",
+    "role": "frontend-engineer",
+    "saveProgress": false
+  },
+  {
+    "case": "connected testing-only ownership",
+    "delivered": "How would you test that an older app cannot bypass a required step?"
+  },
+  {
+    "case": "final report uses testing-only excerpt",
+    "expectedExcerpt": "My team built it. I only wrote tests.",
+    "evidence": "desktop-feedback.jpg and mobile-feedback.jpg; synthetic report provider"
+  },
+  {
+    "case": "sign-out clears project view and AI consent",
+    "projectViewVisible": false,
+    "sharingChecked": false
+  },
+  {
+    "case": "different synthetic account after sign-out/reload",
+    "account": "Signed in as other-synthetic@example.test",
+    "aiConsent": false,
+    "startEnabled": true
+  },
+  {
+    "case": "late planner after manual edit",
+    "result": {
+      "saveProgress": true,
+      "scrollWidth": 390,
+      "selected": "Your project\nI implemented a laboratory scheduling project and tested conflicting reservations.",
+      "width": 390
+    }
+  },
+  {
+    "case": "mobile final preview",
+    "result": {
+      "scrollWidth": 390,
+      "selected": "Search suggestions\nThe Quasar search box fetches suggestions as the customer types.",
+      "width": 390
+    }
+  }
+]

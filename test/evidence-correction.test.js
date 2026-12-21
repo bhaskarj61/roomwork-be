@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {LocalReadinessRepository} from '../src/infrastructure/local-readiness-repository.js';
+const report=()=>({sessionSummary:'Original',evidenceLevel:'useful',skillAssessment:Object.fromEntries(['technical','reasoning','communication'].map(k=>[k,{rating:4,evidenceTurnIds:['turn-2'],evidence:'Original',nextStep:'Retry'}])),answerFeedback:[{turnId:'turn-2',excerpt:'Captured incorrectly'}],strengths:[],focusAreas:[],topicCoverage:[{topicId:'project',assessed:true,evidenceTurnIds:['turn-2']}],nextPractice:'Retry'});
+test('correction preserves provenance, removes score, survives reload and is idempotent',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'rw-evidence-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const file=join(dir,'data.json'),r=new LocalReadinessRepository(file);
+ await r.save('user',{id:'session',role:'frontend-engineer',level:'mid'},report(),'mock');
+ const input={turnId:'turn-2',eventId:'correction-1',correctedText:'I built a reusable design system.'};
+ await assert.rejects(r.flagReportEvidence('other','session',input),{statusCode:404});
+ const result=await r.flagReportEvidence('user','session',input);
+ assert.equal(result.originalReport.skillAssessment.technical.rating,4);
+ assert.equal(result.report.skillAssessment.technical.rating,null);
+ assert.equal(result.evidenceCorrections[0].originalText,'Captured incorrectly');
+ assert.equal((await r.flagReportEvidence('user','session',input)).evidenceCorrections.length,1);
+ await assert.rejects(r.flagReportEvidence('user','session',{...input,correctedText:'Changed'}),{statusCode:409});
+ const dashboard=await new LocalReadinessRepository(file).dashboard('user');
+ assert.equal(dashboard.profile.skills[0].score,null);
+ assert.equal(dashboard.reports[0].evidenceCorrections[0].correctedText,input.correctedText);
+});
