@@ -22,8 +22,10 @@ import {PostgresPaymentRepository} from './payments/repository.js';
 import {RazorpayTestProvider} from './payments/provider.js';
 import {TestPaymentService} from './payments/service.js';
 import {testPaymentRoutes} from './payments/routes.js';
+import {readStagingRuntime,verifyStagingRuntime,restrictStagingGoogleVerifier,installPrivateStaging} from './staging/runtime.js';
 
 if (config.isProduction) throw new Error('Production startup is disabled until plans, readiness and interview storage are migrated and verified.');
+const staging=readStagingRuntime();
 
 const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? 'info', redact: ['req.headers.authorization', 'req.headers.cookie'] }, bodyLimit: 64 * 1024 });
 const repository = new MemorySessionRepository();
@@ -40,7 +42,7 @@ if (config.readinessStorage === 'postgres' && !authPool) throw new Error('Postgr
 if (config.readinessStorage === 'postgres') await authPool.query('SELECT user_id FROM preparation_accounts LIMIT 0');
 const readinessRepository = config.readinessStorage === 'postgres' ? new PostgresReadinessRepository(authPool) : new LocalReadinessRepository(process.env.READINESS_STORE_PATH ?? './data/readiness-store.json');
 const authRepository = authPool ? new PostgresAuthRepository(authPool) : new LocalAuthRepository(config.authStorePath);
-const googleVerifier = config.googleClientId ? new GoogleIdTokenVerifier(config.googleClientId) : null;
+const googleVerifier = config.googleClientId ? restrictStagingGoogleVerifier(new GoogleIdTokenVerifier(config.googleClientId),staging) : null;
 const authService = new AuthService(authRepository, googleVerifier);
 const interviewService = new InterviewService(repository);
 if (!['json', 'postgres'].includes(config.planStorage)) throw new Error('PLAN_STORAGE must be json or postgres.');
@@ -72,6 +74,9 @@ app.addHook('onRequest', async (request, reply) => {
   request.user = await authService.authenticate(cookie?.slice('roomwork_session='.length) ?? '');
 });
 
+await verifyStagingRuntime(authPool,staging);
+await installPrivateStaging(app,staging);
+
 app.setErrorHandler((error, request, reply) => {
   request.log.warn({ route: request.routeOptions?.url, statusCode: error.statusCode ?? 500 }, 'request failed');
   reply.code(error.statusCode ?? 500).send({ error: error.statusCode && error.statusCode < 500 ? error.message : 'The interview service could not complete that request.' });
@@ -79,7 +84,7 @@ app.setErrorHandler((error, request, reply) => {
 
 await app.register(healthRoutes, { prefix: '/v1' });
 await app.register(testPaymentRoutes,{prefix:'/v1',service:paymentService,webOrigin:config.webOrigin});
-await app.register(authRoutes, { prefix: '/v1', service: authService, secureCookies: config.isProduction, googleClientId: config.googleClientId });
+await app.register(authRoutes, { prefix: '/v1', service: authService, secureCookies: config.isProduction||staging.enabled, googleClientId: config.googleClientId });
 await app.register(planRoutes, { prefix: '/v1', service: planService, requireAuth: async (request, reply) => {
   if (!request.user) return reply.code(401).send({ error: 'Sign in to view your interview allowance.' });
 } });

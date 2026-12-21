@@ -1,0 +1,14 @@
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
+<symbol id="brand" viewBox="0 0 48 45">
+<path fill="currentColor" stroke="none" d="M2.6 18C4.7 4.6 18.8.7 30.8 3.9c10 2.8 15.2 11.8 12.3 21.1C40 35.8 25.5 40.7 14.7 36.4l-9.6 5.5 1.7-10.7C3 27.7 1.6 23.7 2.6 18Z"/>
+<path d="M10 21c4-.1 5 0 6-4 1.9-8.8 3.2 14.1 6.1 11.9C24.3 27.2 24 12 26.6 12c2.3-.1 2.2 12 4.4 11.6 1.7-.3.9-3.3 5.5-3.1" fill="none" stroke="var(--paper)" stroke-linecap="round" stroke-width="2.6"/>
+</symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-3 0h6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 4q6-2 10 1 4-3 10-1v15q-6-2-10 1-4-3-10-1zM12 5v15"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 3l18 18M9 6h5q2 0 2 2v3l5-3v8m-5 0q0 2-2 2H5q-2 0-2-2V8q0-2 2-2"/></symbol>
+<symbol id="hamb" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4M4 16l4 4"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m3 13 6 6L21 5"/></symbol>
+<symbol id="sun" viewBox="0 0 33 28"><path d="M2 17q9 0 18 5L1 21zM11 3q9 9 13 15L8 7zM26 1h5l-1 14z" stroke="none" fill="currentColor"/></symbol>
+</svg>
