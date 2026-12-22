@@ -1,0 +1,35 @@
+// Actual database adapter and settlement; provider is a double, never Razorpay.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createDatabasePool} from '../src/infrastructure/database/pool.js';
+import {migrateDatabase} from '../src/infrastructure/database/migrate.js';
+import {PostgresLivePaymentRepository} from '../src/payments/live-repository.js';
+import {LivePaymentService} from '../src/payments/live-service.js';
+import {PostgresPlanRepository} from '../src/infrastructure/postgres-plan-repository.js';
+import {fixtureConfig,userA,userB,ProviderDouble,callback} from './payment-fixtures.js';
+const disposable=process.env.ROOMWORK_DISPOSABLE_DB;
+test('isolated Live tables preserve legacy packs, deduplicate and reverse only attributable unused credit',{skip:!disposable},async t=>{
+ assert.match(disposable,/^roomwork_production_[a-f0-9]{32}$/);
+ const pool=createDatabasePool();t.after(()=>pool.end());
+ assert.equal((await pool.query('SELECT current_database() AS name')).rows[0].name,disposable);
+ await migrateDatabase(pool);await migrateDatabase(pool,new URL('../production-migrations/',import.meta.url));
+ const cfg={...fixtureConfig(),mode:'live',keyId:'rzp_live_SYNTHETIC',merchantId:'acc_Synthetic',publicAccess:false};
+ for(const a of[userA,userB])await pool.query('INSERT INTO users(id,email,google_sub) VALUES($1,$2,$3)',[a.id,a.email,'google-'+a.id]);
+ const repo=new PostgresLivePaymentRepository(pool,cfg.stagingId),provider=new ProviderDouble(),service=new LivePaymentService(cfg,repo,provider),plans=new PostgresPlanRepository(pool);
+ await plans.grantLocalPack(userA.id,'historical-pack');
+ const before=await plans.getState(userA.id);assert.equal(before.availableInterviews,5);
+ const p=await service.create(userA,{saveProgress:true,planId:'starter',idempotencyKey:'live_isolated_token_0001'}),pay=provider.capture(p);
+ await Promise.all(Array.from({length:4},()=>service.verify(userA,p.id,callback(p,pay,cfg))));
+ assert.equal((await plans.getState(userA.id)).availableInterviews,6);
+ assert.equal((await pool.query("SELECT id FROM credit_ledger WHERE user_id=$1 AND data->>'event'='live_payment_granted'",[userA.id])).rowCount,1);
+ assert.equal((await pool.query('SELECT id FROM test_payment_purchases')).rowCount,0);
+ assert.equal((await pool.query('SELECT event_id FROM test_payment_events')).rowCount,0);
+ await assert.rejects(service.status(userB,p.id),{statusCode:404});
+ const restarted=new LivePaymentService(cfg,new PostgresLivePaymentRepository(pool,cfg.stagingId),provider);
+ assert.equal((await restarted.status(userA,p.id)).granted,true);
+ await repo.pauseOrders(true);await assert.rejects(restarted.create(userA,{saveProgress:true,planId:'starter',idempotencyKey:'live_paused_token_0001'}),{statusCode:503});
+ provider.refund(p,pay);assert.equal((await restarted.status(userA,p.id)).status,'refunded');
+ assert.equal((await plans.getState(userA.id)).availableInterviews,5);
+ await restarted.status(userA,p.id);
+ assert.equal((await pool.query("SELECT id FROM credit_ledger WHERE user_id=$1 AND data->>'event'='live_payment_refunded'",[userA.id])).rowCount,1);
+});

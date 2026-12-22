@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { paymentError } from './config.js';
 import { newIntent, validateProviderOrder, validateProviderPayment } from './state.js';
-import { validSignature } from './provider.js';
+import { validSignature,validCheckoutSignature } from './provider.js';
 
 const supportedEvents=new Set(['payment.captured','payment.failed','refund.created','refund.processed','refund.failed']);
 export class TestPaymentService {
@@ -20,8 +20,9 @@ export class TestPaymentService {
     if(found.length!==1) return p;
     validateProviderOrder(found[0],p);return this.repository.bindOrder(p.id,found[0].id);
   }
-  async create(user,{planId,idempotencyKey}={}) {
+  async create(user,{planId,idempotencyKey,saveProgress}={}) {
     await this.requireTester(user);
+    if(saveProgress!==true)throw paymentError('Select saving your feedback and up to two selected answer excerpts before purchasing. No order was created.',409);
     if(await this.ordersPaused()) throw paymentError('New Test purchases are paused. Existing purchases can still be checked.',503);
     const offer=this.config.offers.find(p=>p.id===planId);
     if(!offer) throw paymentError('This Test offer is unavailable.');
@@ -38,7 +39,7 @@ export class TestPaymentService {
   }
   async verify(user,id,body={}) {
     const p=await this.owner(user,id);
-    if(!p.orderId || body.razorpay_order_id!==p.orderId || !/^pay_[A-Za-z0-9]{1,100}$/.test(body.razorpay_payment_id||'') || !validSignature(p.orderId+'|'+body.razorpay_payment_id,body.razorpay_signature,this.config.keySecret)) throw paymentError('Test payment signature or order did not match.',400);
+    if(!p.orderId || body.razorpay_order_id!==p.orderId || !/^pay_[A-Za-z0-9]{1,100}$/.test(body.razorpay_payment_id||'') || !validCheckoutSignature(p.orderId,body.razorpay_payment_id,body.razorpay_signature,this.config.keySecret)) throw paymentError('Test payment signature or order did not match.',400);
     const payment=await this.provider.payment(body.razorpay_payment_id);
     return this.public(await this.confirm(p,payment));
   }

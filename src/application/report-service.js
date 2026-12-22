@@ -188,8 +188,8 @@ function needsTranscriptionConfirmation(text = '') {
     && nonLatin.length >= 2 && nonLatin.length > letters.length / 2;
 }
 
-export async function generatePracticeReport({ apiKey, model, level, role = 'backend-engineer', transcript, jobDescription = '', assessmentContext = null, projectScreen = false, interviewContext = { label: 'General technical interview', prompt: '' }, fetchImpl = fetch, ordinary = false }) {
-  if(ordinary&&!projectScreen&&!assessmentContext)return generateOrdinaryReport({apiKey,model,level,role,transcript,jobDescription,fetchImpl});
+export async function generatePracticeReport({ apiKey, model, level, role = 'backend-engineer', transcript, jobDescription = '', assessmentContext = null, projectScreen = false, interviewContext = { label: 'General technical interview', prompt: '' }, fetchImpl = fetch, ordinary = false, onDiagnostic }) {
+  if(ordinary&&!projectScreen&&!assessmentContext)return generateOrdinaryReport({apiKey,model,level,role,transcript,jobDescription,fetchImpl,onDiagnostic});
   if(!projectScreen){const mistaken=new Set();transcript.forEach((t,i)=>{if(t.speaker==='You'&&isIdentityCorrection(t.text)&&transcript[i-1]?.speaker==='Alex')mistaken.add(transcript[i-1]);});transcript=transcript.filter(t=>!mistaken.has(t));}
   const deliveredQuestions=questionAssociations(transcript);
   // Non-Latin recognition is not evidence of the candidate's spoken language.

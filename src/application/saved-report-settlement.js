@@ -47,7 +47,7 @@ export class SavedReportSettlement {
   // reservation expires; never buy a second generation on a recovery request.
   throw failure('Your interview feedback is still being processed.',503);
  }
- async commit(user,session,report,model,token){
+ async commit(user,session,report,model,token,completionToken){
   if(Boolean(this.plans.pool)!==Boolean(this.readiness.pool)){
    await this.plans.abandonSavedReport(user,session.id,token);
    throw failure('Saved report stores must share a database transaction.',503);
@@ -56,6 +56,7 @@ export class SavedReportSettlement {
    try{
     await this.plans.atomicSavedReport(this.readiness,user,async(plans,ready)=>{
      const current=(await plans.savedReservations(user,session.id))[0];
+     token??=current?.reportRecovery?.token;
      if(current?.status==='consumed'){
       if(!await ready.savedReport(user,session.id))throw failure('Interview report is no longer available.',410);
       return;
@@ -63,6 +64,7 @@ export class SavedReportSettlement {
      await plans.commitSavedReport(user,session.id,token);
      await ready.save(user,session,currentEvidence(report,current),model);
      await plans.publishSavedReport(user,session.id,token);
+     if(completionToken)await plans.finishReportAttempt(user,session.id,completionToken,{state:'completed',saved:true});
     });
    }catch(error){
     // COMMIT may have succeeded even when the transport reports an error.
@@ -74,7 +76,7 @@ export class SavedReportSettlement {
    }
    return this.result(user,session.id);
   }
-  const current=await this.reservation(user,session.id);
+  const current=await this.reservation(user,session.id);token??=current?.reportRecovery?.token;
   if(current?.reportRecovery?.token!==token||current.status==='released')throw failure('This interview no longer has an active allowance.',409);
   if(current?.reportRecovery?.state==='published')return this.result(user,session.id);
   try{await this.readiness.stageSavedReport(user,session,report,model,token);}
@@ -83,7 +85,7 @@ export class SavedReportSettlement {
    const pending=await this.readiness.pendingSavedReport(user,session.id);
    if(pending?.token!==token){await this.plans.abandonSavedReport(user,session.id,token);throw error;}
   }
-  return this.recover(user,session.id);
+  const result=await this.recover(user,session.id);if(completionToken)await this.plans.finishReportAttempt(user,session.id,completionToken,{state:'completed',saved:true});return result;
  }
  async account(user){
   for(const r of await this.plans.savedReservations(user)){

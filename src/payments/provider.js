@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import {validateWebhookSignature,validatePaymentVerification} from 'razorpay/dist/utils/razorpay-utils.js';
 import { paymentError } from './config.js';
 
 const providerId = (id, prefix) => {
@@ -6,9 +6,12 @@ const providerId = (id, prefix) => {
   return id;
 };
 export function validSignature(message, signature, secret) {
-  if (typeof signature !== 'string' || !/^[a-f0-9]{64}$/i.test(signature) || !secret) return false;
-  const expected = createHmac('sha256', secret).update(message).digest();
-  return timingSafeEqual(expected, Buffer.from(signature,'hex'));
+ if(typeof signature!=='string'||!/^[a-f0-9]{64}$/i.test(signature)||!secret)return false;
+ try{return validateWebhookSignature(message,signature,secret);}catch{return false;}
+}
+export function validCheckoutSignature(orderId,paymentId,signature,secret){
+ if(typeof signature!=='string'||!/^[a-f0-9]{64}$/i.test(signature)||!secret)return false;
+ try{return validatePaymentVerification({order_id:orderId,payment_id:paymentId},signature,secret);}catch{return false;}
 }
 
 /** Fixed Razorpay HTTPS origin; no caller-controlled URL, credentials or payload logging. */

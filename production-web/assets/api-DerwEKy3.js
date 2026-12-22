@@ -1,0 +1,1 @@
+async function e(e,t,n,r={}){let i=await fetch(`/v1`+e,{method:n??(t?`POST`:`GET`),credentials:`include`,headers:t?{"Content-Type":`application/json`}:{},body:t?JSON.stringify(t):void 0,...r.signal?{signal:r.signal}:{}}),a=await i.json();if(!i.ok)throw Object.assign(Error(a.error||`Something went wrong. Please try again.`),{status:i.status});return a}export{e as t};

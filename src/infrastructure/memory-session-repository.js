@@ -11,6 +11,17 @@ export class MemorySessionRepository {
 
   get(id, userId) { const session = this.#sessions.get(id); return session?.userId === userId ? session : undefined; }
 
+  // Production restart recovery is terminal-only. No media, prompts, resume,
+  // transcript or director state is restored; this cannot issue a voice token.
+  restoreTerminalMetadata({id,owner,role,level,createdAt}) {
+    if(this.#sessions.has(id))return this.get(id,owner);
+    const session={id,userId:owner,role,level,createdAt,status:'active',saveProgress:true,
+      maxDurationSeconds:240,generalQuestionVariety:true,phase1A:false,phase1C:false,
+      questions:[],answers:[],projectContext:'',jobDescription:'',interviewContext:'general',
+      reportMetadata:{role,level,interviewDate:createdAt,elapsedSeconds:null,durationSource:null,freeScreen:true}};
+    this.#sessions.set(id,session);return session;
+  }
+
   addAnswer(id, userId, entry) {
     const session = this.get(id, userId);
     if (!session || session.status !== 'active') return null;

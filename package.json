@@ -18,7 +18,9 @@
   },
   "dependencies": {
     "fastify": "^5.0.0",
-    "pg": "^8.23.1"
+    "google-auth-library": "^11.4.1",
+    "pg": "^8.23.1",
+    "razorpay": "^2.9.9"
   },
   "devDependencies": {
     "embedded-postgres": "17.12.0-beta.19"

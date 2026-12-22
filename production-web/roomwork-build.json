@@ -1,0 +1,9 @@
+{
+  "environment": "production",
+  "buildId": "interviewkite-20261223-81ec798191f1",
+  "apiBase": "/v1",
+  "betaSaveRequired": true,
+  "webRevision": "81ec798191f14abeb833ad8a8f82fa65ef78e6c8",
+  "apiParent": "dad9cd4c3f0b2c8b0d9be8ae7f92f8ddd3ef332b",
+  "experimentsEnabled": false
+}

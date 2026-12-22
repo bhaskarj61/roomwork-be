@@ -1,3 +1,4 @@
+import {ReportCompletion} from '../application/report-completion.js';
 import {projectReportForDisplay} from '../domain/report-display-policy.js';
 import {randomUUID as reviewUUID} from 'node:crypto';
 import {canonicalTranscript,reviewableTurns,applyReview} from '../domain/report-sources.js';
@@ -28,6 +29,8 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
   const reports = new ReportCoordinator();
   const director = new InterviewDirector();
   const savedReports = new SavedReportSettlement(planService.repository,readinessRepository);
+  const completion = new ReportCompletion(planService.repository,readinessRepository,savedReports);
+  app.get('/reports/:id/status',{preHandler:requireAuth},async request=>completion.status(request.user.id,request.params.id));
   planService.reconcileSavedReports = user => savedReports.account(user);
   readinessRepository.reconcileSavedReports = user => savedReports.account(user);
   app.get('/reports/:id',{preHandler:requireAuth},async(request,reply)=>{
@@ -194,10 +197,23 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
     const sessionId = request.body?.sessionId ?? request.params?.id;
     if (typeof sessionId !== 'string' || !sessionId) return reply.code(400).send({ error: 'The interview session is missing. Start a new interview and try again.' });
     const recovery = await savedReports.reservation(request.user.id,sessionId);
+    if(recovery?.reportCompletion&&recovery.reportCompletion.state!=='pending'){
+      const status=await completion.status(request.user.id,sessionId);
+      if(status.savedReportId)return {...projectReportForDisplay(await savedReports.result(request.user.id,sessionId)),completion:status};
+      // A duplicate temporary success can use only the original in-process result.
+      // Never regenerate after failure, expiry, restart or lost delivery.
+      if(status.state!=='completed')return reply.code(409).send({code:'REPORT_INVALID_SCHEMA',error:'Your interview ended, but we couldn’t create your feedback.',completion:status,supportReference:status.supportReference});
+      try{return await reports.run(request.user.id,sessionId,{authorize:async()=>{throw Object.assign(new Error('Temporary feedback is no longer available.'),{statusCode:410});}});}catch{return reply.code(410).send({error:'Temporary feedback is no longer available.',completion:{...status,state:'unavailable'},supportReference:status.supportReference});}
+    }
     if(recovery?.reportRecovery && ['committed','published'].includes(recovery.reportRecovery.state))return projectReportForDisplay(await savedReports.recover(request.user.id,sessionId));
     let session;
     try { session = service.getActiveSession(sessionId, request.user.id); }
-    catch (error) { if(recovery?.reportRecovery)return projectReportForDisplay(await savedReports.recover(request.user.id,sessionId));return reply.code(error.statusCode ?? 404).send({ error: error.message }); }
+    catch (error) {
+      // Another process can own evaluation after this process restarts. Durable
+      // attempt metadata is authoritative; never regenerate or treat it as 404.
+      if(recovery?.reportCompletion){const status=await completion.status(request.user.id,sessionId);return reply.code(status.state==='pending'?503:410).send({code:'REPORT_PENDING',error:'Your interview feedback is still being checked.',completion:status,supportReference:status.supportReference});}
+      if(recovery?.reportRecovery)return projectReportForDisplay(await savedReports.recover(request.user.id,sessionId));return reply.code(error.statusCode ?? 404).send({ error: error.message });
+    }
     if(session.phase1A){
       const screen=screenFor(sessionId,request.user.id);screen.end(request.user.id);
       const evidence=session.phase1C?screen.reportEvidence(request.user.id):screen.evidence(request.user.id);
@@ -253,36 +269,50 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
       const reviewed=applyReview(stored.transcript,review.decisions);transcript.splice(0,transcript.length,...reviewed);
     }
     if (!transcript.some((entry) => entry.speaker === 'You')) return reply.code(400).send({ error: 'Say at least part of an answer before requesting feedback.' });
-    if (!config.openAiApiKey) return reply.code(503).send({ error: 'AI feedback is unavailable because the API key is not configured.' });
     // Capture existing server timing once at the report boundary, before provider latency.
     if(!session.reportMetadata){const timing=director.state(sessionId,request.user.id);const elapsed=Math.max(0,(session.maxDurationSeconds??240)-timing.remainingSeconds);session.reportMetadata={role,level,interviewDate:session.createdAt,elapsedSeconds:elapsed>0?elapsed:null,durationSource:elapsed>0?'server-clock-at-completion-request':null,freeScreen:session.maxDurationSeconds===240};}
+    let attempt,stage='authorization';const reportStarted=Date.now();
+    const diagnostics=new Set(['UPSTREAM_HTTP','UPSTREAM_TRANSPORT','PROVIDER_JSON','INCOMPLETE','REFUSAL','JSON_DECODE','STRUCTURE','ANSWER_REFERENCE','ANSWER_COVERAGE','SECONDARY_REFERENCE','SECONDARY_DISPLAY_OMITTED','FEEDBACK_EMPTY','VALID']);
+    const logDiagnostic=d=>request.log.info({stage:['evaluation','validation'].includes(d.stage)?d.stage:'evaluation',requestId:request.id,durationMs:Date.now()-reportStarted,reason:diagnostics.has(d.reason)?d.reason:'STRUCTURE',...(Number.isInteger(d.responseStatus)?{responseStatus:d.responseStatus}:{}),...(['max_output_tokens','content_filter','other'].includes(d.incompleteReason)?{incompleteReason:d.incompleteReason}:{}),...(Number.isInteger(d.sourceCount)?{sourceCount:d.sourceCount,assessedCount:d.assessedCount,omittedCount:d.omittedCount}:{})},'Interview report diagnostic');
     try {
       const result = await reports.run(request.user.id, sessionId, {
         authorize: async () => {
           if (!await planService.hasActiveTrialReservation(request.user.id, sessionId)) {
             throw Object.assign(new Error('This interview no longer has an active allowance.'), { statusCode: 403 });
           }
+          attempt=await completion.begin(request.user.id,session);
+          if(!attempt.claimed)throw Object.assign(new Error('Your interview feedback is still being processed.'),{statusCode:503});
         },
         generate: async () => {
           const claim=session.saveProgress?await savedReports.begin(request.user.id,sessionId):null;
           if (session.saveProgress) await readinessRepository.recordInterview(request.user.id, session, 'processing');
-          try { const report=await generatePracticeReport({ apiKey: config.openAiApiKey, model: config.reportModel, level, role, transcript, jobDescription, interviewContext, ordinary:session.generalQuestionVariety===true });report.interviewMetadata=session.reportMetadata;if(session.generalQuestionVariety){report.generalInterview=true;const bank=Object.values(QUESTION_BANK[role]).flat();report.generalQuestionKeys=[...new Set(report.answerFeedback.map(f=>bank.find(q=>q.prompt===f.question)?.questionKey).filter(Boolean))];}return claim?{savedReport:report,settlementToken:claim.reportRecovery.token}:report; }
+          stage='evaluation';
+          if(!config.openAiApiKey)throw Object.assign(new Error('AI feedback is unavailable.'),{statusCode:503,reportDiagnostic:{stage:'evaluation',reason:'UPSTREAM_TRANSPORT'}});
+          try { const report=await generatePracticeReport({ apiKey: config.openAiApiKey, model: config.reportModel, level, role, transcript, jobDescription, interviewContext, ordinary:session.generalQuestionVariety===true,onDiagnostic:logDiagnostic });report.interviewMetadata=session.reportMetadata;if(session.generalQuestionVariety){report.generalInterview=true;const bank=Object.values(QUESTION_BANK[role]).flat();report.generalQuestionKeys=[...new Set(report.answerFeedback.map(f=>bank.find(q=>q.prompt===f.question)?.questionKey).filter(Boolean))];}return claim?{savedReport:report,settlementToken:claim.reportRecovery.token}:report; }
           catch (error) {
-            if (session.saveProgress) {await planService.repository.retrySavedReport(request.user.id,sessionId,claim.reportRecovery.token);await readinessRepository.recordInterview(request.user.id, session, 'feedback_failed');}
+            if (session.saveProgress) await readinessRepository.recordInterview(request.user.id, session, 'feedback_failed');
             throw error;
           }
         },
         commit: async (report) => {
-          if(session.saveProgress){const saved=await savedReports.commit(request.user.id,session,report.savedReport,config.reportModel,report.settlementToken);return report.savedReport.qualityReportVersion===1?{...saved,answerFeedback:report.savedReport.answerFeedback,retainedAnswerIds:saved.answerFeedback.map(f=>f.turnId)}:saved;}
-          if (!await planService.consumeTrial(request.user.id, sessionId)) throw Object.assign(new Error('Your interview allowance could not be confirmed. Please retry.'), { statusCode: 409 });
-          return { ...report, savedReportId: null, planState: await planService.state(request.user.id) };
+          stage='settlement';const raw=report.savedReport??report;
+          if(session.saveProgress&&!(raw.qualityReportVersion===1&&raw.coverage?.assessed===0)){
+            const saved=await savedReports.commit(request.user.id,session,raw,config.reportModel,report.settlementToken,attempt.token);
+            const status=await completion.status(request.user.id,sessionId);
+            return raw.qualityReportVersion===1?{...saved,completion:status,answerFeedback:raw.answerFeedback,retainedAnswerIds:saved.answerFeedback.map(f=>f.turnId)}:{...saved,completion:status};
+          }
+          return completion.settle(request.user.id,session,raw,attempt.token);
         },
       });
       reply.header('Cache-Control', 'no-store');
       return result;
     } catch (error) {
-      request.log.warn({ statusCode: error.statusCode ?? 502, code: error.code ?? 'REPORT_FAILED' }, 'AI interview debrief failed');
-      return reply.code(error.statusCode ?? 502).send({ error: error.message || 'AI feedback could not be generated. Please try again.' });
+      const reason=diagnostics.has(error.reportDiagnostic?.reason)?error.reportDiagnostic.reason:stage==='settlement'?'SETTLEMENT':'REPORT_FAILED';
+      if(error.reportDiagnostic)logDiagnostic(error.reportDiagnostic);
+      let status;try{status=attempt?.claimed?await completion.fail(request.user.id,sessionId,attempt.token,reason):await completion.status(request.user.id,sessionId);}catch{status={state:'pending',creditState:'pending',saveProgress:session.saveProgress,supportReference:attempt?.supportReference??null};}
+      if(session.saveProgress&&status.state==='failed'){try{await readinessRepository.recordInterview(request.user.id,session,'feedback_failed');}catch{/* Status remains authoritative if history storage is unavailable. */}}
+      request.log.warn({stage,requestId:request.id,durationMs:Date.now()-reportStarted,statusCode:error.statusCode??502,code:reason,supportReference:status.supportReference},'AI interview debrief failed');
+      return reply.code(error.statusCode??502).send({code:error.code??'REPORT_FAILED',error:'Your interview ended, but we couldn’t create your feedback.',supportReference:status.supportReference,completion:status});
     }
   };
   app.post('/reports', { preHandler: requireAuth }, reportHandler);

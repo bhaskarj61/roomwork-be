@@ -11,7 +11,8 @@ export function readPaymentConfig(env = process.env) {
   const testers = (env.ROOMWORK_STAGING_TESTER_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
   const stagingId = env.ROOMWORK_STAGING_PROJECT_ID || '';
   const databaseName = env.ROOMWORK_PAYMENT_DATABASE_NAME || '';
-  if (env.NODE_ENV === 'production' || env.ROOMWORK_ENVIRONMENT !== 'staging' || !/^[a-zA-Z0-9_-]{3,100}$/.test(stagingId)) fail('Test purchases require an explicit private staging project.');
+  if (env.NODE_ENV === 'production' || !['staging','payment-test'].includes(env.ROOMWORK_ENVIRONMENT) || !/^[a-zA-Z0-9_-]{3,100}$/.test(stagingId)) fail('Test purchases require an explicit private staging project.');
+  if(env.ROOMWORK_ENVIRONMENT==='payment-test'&&!/^roomwork_test_[a-z0-9_]+$/.test(databaseName))fail('Local Test checkout requires a disposable Test database.');
   if (env.ROOMWORK_PAYMENT_DATABASE_ISOLATED !== 'true' || !/^[a-zA-Z0-9_-]{3,63}$/.test(databaseName) || ['postgres','template0','template1'].includes(databaseName)) fail('Test purchases require a named isolated staging database.');
   if (!['AUTH_STORAGE','PLAN_STORAGE','READINESS_STORAGE'].every(k => env[k] === 'postgres')) fail('Test purchases require PostgreSQL for all account stores.');
   if (!testers.length || testers.some(s => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s))) fail('Staging tester allowlist is missing or invalid.');
@@ -23,7 +24,7 @@ export function readPaymentConfig(env = process.env) {
   const keySecret = env.RAZORPAY_TEST_KEY_SECRET || '';
   const webhookSecret = env.RAZORPAY_TEST_WEBHOOK_SECRET || '';
   if (!/^rzp_test_[A-Za-z0-9]{6,80}$/.test(keyId) || !keySecret || !webhookSecret || keySecret === webhookSecret || /rzp_live_/i.test(keySecret + webhookSecret)) fail('Separate Razorpay Test API and webhook credentials are required.');
-  const expected = { starter: [9900,1], prep_pack: [39900,5] };
+  const expected = { starter: [9900,1] };
   const offers = PLAN_CATALOG.filter(p => expected[p.id] && p.pricePaise === expected[p.id][0] && p.interviewCredits === expected[p.id][1] && p.maxDurationSeconds === 900 && p.billingPeriod === 'one-time').map(p => ({ id:p.id,name:p.name,pricePaise:p.pricePaise,interviewCredits:p.interviewCredits,maxDurationSeconds:p.maxDurationSeconds }));
   return Object.freeze({ mode, enabled:true, paused:env.ROOMWORK_TEST_ORDERS_PAUSED === 'true', stagingId, databaseName, testers, keyId, keySecret, webhookSecret, offers });
 }

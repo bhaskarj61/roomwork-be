@@ -1,3 +1,4 @@
+import {beginReportAttempt,finishReportAttempt} from '../application/report-completion.js';
 import {PostgresReadinessRepository} from './postgres-readiness-repository.js';
 import {beginSavedReport,commitSavedReport,publishSavedReport,abandonSavedReport,retrySavedReport,disputeSavedReport} from '../application/saved-report-transitions.js';
 import { randomUUID } from 'node:crypto';
@@ -145,5 +146,8 @@ export class PostgresPlanRepository {
   retrySavedReport(user,id,token){return this.#update(user,d=>retrySavedReport(d,user,id,token));}
 
   disputeSavedReport(user,id,inputId,eligible){return this.#update(user,d=>disputeSavedReport(d,user,id,inputId,eligible));}
+
+  beginReportAttempt(user,id,save){return this.#update(user,d=>beginReportAttempt(d,user,id,save));}
+  finishReportAttempt(user,id,token,outcome){return this.#update(user,d=>finishReportAttempt(d,user,id,token,outcome));}
 
 }

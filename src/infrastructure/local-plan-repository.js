@@ -1,3 +1,4 @@
+import {beginReportAttempt,finishReportAttempt} from '../application/report-completion.js';
 import {beginSavedReport,commitSavedReport,publishSavedReport,abandonSavedReport,retrySavedReport,disputeSavedReport} from '../application/saved-report-transitions.js';
 import { mkdir, readFile, rename, chmod, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -133,5 +134,8 @@ export class LocalPlanRepository {
   retrySavedReport(user,id,token){return this.#update(d=>retrySavedReport(d,user,id,token));}
 
   disputeSavedReport(user,id,inputId,eligible){return this.#update(d=>disputeSavedReport(d,user,id,inputId,eligible));}
+
+  beginReportAttempt(user,id,save){return this.#update(d=>beginReportAttempt(d,user,id,save));}
+  finishReportAttempt(user,id,token,outcome){return this.#update(d=>finishReportAttempt(d,user,id,token,outcome));}
 
 }

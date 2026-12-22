@@ -1,7 +1,7 @@
 import { paymentError } from './config.js';
 
 /** Register under /v1. No hooks are added to interview or report routes. */
-export async function testPaymentRoutes(app,{service,webOrigin}) {
+export async function testPaymentRoutes(app,{service,webOrigin,mode='test'}) {
   const windows=new Map();
   const limit=(request,kind,max)=>{
     const key=kind+':'+(request.user?.id||request.ip),now=Date.now();
@@ -19,6 +19,6 @@ export async function testPaymentRoutes(app,{service,webOrigin}) {
   await app.register(async webhook=>{
     webhook.removeAllContentTypeParsers();
     webhook.addContentTypeParser('application/json',{parseAs:'buffer',bodyLimit:64*1024},(_req,body,done)=>done(null,body));
-    webhook.post('/payments/webhook/test',async request=>service.webhook(request.body,request.headers['x-razorpay-signature'],request.headers['x-razorpay-event-id']));
+    webhook.post('/payments/webhook/'+mode,async request=>service.webhook(request.body,request.headers['x-razorpay-signature'],request.headers['x-razorpay-event-id']));
   });
 }

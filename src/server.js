@@ -1,3 +1,8 @@
+import {readLivePaymentConfig,verifyLivePaymentDatabase} from './payments/live-config.js';
+import {LivePaymentService} from './payments/live-service.js';
+import {RazorpayLiveProvider} from './payments/live-provider.js';
+import {PostgresLivePaymentRepository} from './payments/live-repository.js';
+import {installPaidSavingGuard} from './payments/paid-access.js';
 import { PostgresReadinessRepository } from './infrastructure/postgres-readiness-repository.js';
 import { LocalReadinessRepository } from './infrastructure/local-readiness-repository.js';
 import { readinessRoutes } from './routes/readiness.js';
@@ -22,8 +27,14 @@ import {PostgresPaymentRepository} from './payments/repository.js';
 import {RazorpayTestProvider} from './payments/provider.js';
 import {TestPaymentService} from './payments/service.js';
 import {testPaymentRoutes} from './payments/routes.js';
+import {readStagingRuntime,verifyStagingRuntime,restrictStagingGoogleVerifier,installPrivateStaging} from './staging/runtime.js';
+import {readProductionRuntime,verifyProductionRuntime,restrictProductionGoogleVerifier,installPrivateProduction} from './production/runtime.js';
+import {installProductionLifecycle} from './production/lifecycle.js';
 
-if (config.isProduction) throw new Error('Production startup is disabled until plans, readiness and interview storage are migrated and verified.');
+// An ordinary NODE_ENV=production still fails closed. The separate beta path
+// proves identity, migrations, private access and durable lifecycle first.
+const production=readProductionRuntime();
+const staging=readStagingRuntime();
 
 const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? 'info', redact: ['req.headers.authorization', 'req.headers.cookie'] }, bodyLimit: 64 * 1024 });
 const repository = new MemorySessionRepository();
@@ -40,7 +51,7 @@ if (config.readinessStorage === 'postgres' && !authPool) throw new Error('Postgr
 if (config.readinessStorage === 'postgres') await authPool.query('SELECT user_id FROM preparation_accounts LIMIT 0');
 const readinessRepository = config.readinessStorage === 'postgres' ? new PostgresReadinessRepository(authPool) : new LocalReadinessRepository(process.env.READINESS_STORE_PATH ?? './data/readiness-store.json');
 const authRepository = authPool ? new PostgresAuthRepository(authPool) : new LocalAuthRepository(config.authStorePath);
-const googleVerifier = config.googleClientId ? new GoogleIdTokenVerifier(config.googleClientId) : null;
+const googleVerifier = config.googleClientId ? restrictProductionGoogleVerifier(restrictStagingGoogleVerifier(new GoogleIdTokenVerifier(config.googleClientId),staging),production) : null;
 const authService = new AuthService(authRepository, googleVerifier);
 const interviewService = new InterviewService(repository);
 if (!['json', 'postgres'].includes(config.planStorage)) throw new Error('PLAN_STORAGE must be json or postgres.');
@@ -48,9 +59,11 @@ if (config.planStorage === 'postgres' && !authPool) throw new Error('PostgreSQL 
 if (config.planStorage === 'postgres') await authPool.query('SELECT user_id FROM credit_accounts LIMIT 0');
 const planService = new PlanService(config.planStorage === 'postgres' ? new PostgresPlanRepository(authPool) : new LocalPlanRepository(config.planStorePath));
 // Default off. No provider, database or payment logic on interview routes.
-const paymentConfig=readPaymentConfig();
+const liveConfig=readLivePaymentConfig();
+const paymentConfig=readPaymentConfig(liveConfig.enabled?{...process.env,ROOMWORK_PAYMENTS_MODE:'off'}:process.env);
 await verifyPaymentDatabase(authPool,paymentConfig);
-const paymentService=new TestPaymentService(paymentConfig,
+await verifyLivePaymentDatabase(authPool,liveConfig);
+const paymentService=liveConfig.enabled?new LivePaymentService(liveConfig,new PostgresLivePaymentRepository(authPool,liveConfig.stagingId),new RazorpayLiveProvider(liveConfig)):new TestPaymentService(paymentConfig,
   paymentConfig.enabled?new PostgresPaymentRepository(authPool,paymentConfig.stagingId):null,
   paymentConfig.enabled?new RazorpayTestProvider(paymentConfig):null);
 app.decorateRequest('user', null);
@@ -72,14 +85,22 @@ app.addHook('onRequest', async (request, reply) => {
   request.user = await authService.authenticate(cookie?.slice('roomwork_session='.length) ?? '');
 });
 
+await verifyStagingRuntime(authPool,staging);
+await installPrivateStaging(app,staging);
+await verifyProductionRuntime(authPool,production);
+await installPrivateProduction(app,production);
+await installProductionLifecycle(app,{pool:authPool,plans:planService.repository,ready:readinessRepository,sessions:repository,planService,beta:production});
+
+await installPaidSavingGuard(app,{plans:planService,sessions:repository});
+
 app.setErrorHandler((error, request, reply) => {
   request.log.warn({ route: request.routeOptions?.url, statusCode: error.statusCode ?? 500 }, 'request failed');
   reply.code(error.statusCode ?? 500).send({ error: error.statusCode && error.statusCode < 500 ? error.message : 'The interview service could not complete that request.' });
 });
 
 await app.register(healthRoutes, { prefix: '/v1' });
-await app.register(testPaymentRoutes,{prefix:'/v1',service:paymentService,webOrigin:config.webOrigin});
-await app.register(authRoutes, { prefix: '/v1', service: authService, secureCookies: config.isProduction, googleClientId: config.googleClientId });
+await app.register(testPaymentRoutes,{prefix:'/v1',service:paymentService,webOrigin:config.webOrigin,mode:liveConfig.enabled?'live':'test'});
+await app.register(authRoutes, { prefix: '/v1', service: authService, secureCookies: config.isProduction||staging.enabled, googleClientId: config.googleClientId });
 await app.register(planRoutes, { prefix: '/v1', service: planService, requireAuth: async (request, reply) => {
   if (!request.user) return reply.code(401).send({ error: 'Sign in to view your interview allowance.' });
 } });
