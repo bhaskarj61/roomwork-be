@@ -89,7 +89,7 @@ await verifyStagingRuntime(authPool,staging);
 await installPrivateStaging(app,staging);
 await verifyProductionRuntime(authPool,production);
 await installPrivateProduction(app,production);
-await installProductionLifecycle(app,{pool:authPool,plans:planService.repository,ready:readinessRepository,sessions:repository,planService,beta:production});
+const productionLifecycle=await installProductionLifecycle(app,{pool:authPool,plans:planService.repository,ready:readinessRepository,sessions:repository,planService,beta:production});
 
 await installPaidSavingGuard(app,{plans:planService,sessions:repository});
 
@@ -107,7 +107,7 @@ await app.register(planRoutes, { prefix: '/v1', service: planService, requireAut
 await app.register(readinessRoutes, { prefix: '/v1', repository: readinessRepository, requireAuth: async (request, reply) => { if (!request.user) return reply.code(401).send({ error: 'Sign in to view your progress.' }); }, adminEmails: (process.env.ADMIN_EMAILS ?? '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean) });
 await app.register(interviewRoutes, { prefix: '/v1', service: interviewService, requireAuth: async (request, reply) => {
   if (!request.user) return reply.code(401).send({ error: 'Sign in to start your interview.' });
-}, planService, readinessRepository });
+}, planService, readinessRepository, interviewAvailability: productionLifecycle ? async()=>({startsPaused:!await productionLifecycle.startsOpen()}) : undefined });
 
 try {
   await app.listen({ host: config.host, port: config.port });

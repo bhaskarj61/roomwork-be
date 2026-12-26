@@ -1,9 +1,9 @@
 {
   "environment": "production",
-  "buildId": "interviewkite-20261223-81ec798191f1",
+  "buildId": "interviewkite-20261226-5e7bbdd1f7a4",
   "apiBase": "/v1",
   "betaSaveRequired": true,
-  "webRevision": "81ec798191f14abeb833ad8a8f82fa65ef78e6c8",
-  "apiParent": "dad9cd4c3f0b2c8b0d9be8ae7f92f8ddd3ef332b",
+  "webRevision": "5e7bbdd1f7a4b7483a084167070b237775af83b6",
+  "apiParent": "1fb0758c8990497647f944712456f67e9abe89fa",
   "experimentsEnabled": false
 }

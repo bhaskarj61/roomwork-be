@@ -19,7 +19,7 @@ import { generatePracticeReport } from '../application/report-service.js';
 import { getInterviewContext, isInterviewContext } from '../domain/interview-contexts.js';
 import { getEngineeringRole, isEngineeringRole } from '../domain/engineering-roles.js';
 
-export async function interviewRoutes(app, { service, requireAuth, planService, readinessRepository, phase1A = config.phase1A, phase1B = config.phase1B, preparationProvider, phase1C = config.phase1C, adaptiveProvider, adaptiveTimeoutMs }) {
+export async function interviewRoutes(app, { service, requireAuth, planService, readinessRepository, phase1A = config.phase1A, phase1B = config.phase1B, preparationProvider, phase1C = config.phase1C, adaptiveProvider, adaptiveTimeoutMs, interviewAvailability }) {
   phase1A = Boolean(phase1A) && process.env.NODE_ENV !== 'production';
   phase1B = Boolean(phase1B) && phase1A;
   phase1C = Boolean(phase1C) && phase1B;
@@ -49,7 +49,7 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
     const token=reviewUUID();session.reportTranscriptReview={token,transcript};
     return {token,items:reviewableTurns(transcript)};
   });
-  app.get('/realtime/status', async () => ({ configured: Boolean(process.env.OPENAI_API_KEY), phase1A, phase1B, phase1C }));
+  app.get('/realtime/status', async () => ({ configured: Boolean(process.env.OPENAI_API_KEY), phase1A, phase1B, phase1C, ...(interviewAvailability ? await interviewAvailability() : {}) }));
 
   app.post('/preparations', {preHandler:requireAuth}, async(request,reply)=>{
     if(!phase1B)return reply.code(404).send({error:'Project preparation is unavailable.'});

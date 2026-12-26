@@ -10,7 +10,7 @@ export class TestPaymentService {
   async requireTester(user) { if (!user?.id) throw paymentError('Sign in to view Test purchases.',401);if (!await this.allowed(user)) throw paymentError('Test purchases are not available for this account.',403); }
   async ordersPaused() { return this.config.paused || Boolean(await this.repository?.ordersPaused?.()); }
   async capabilities(user) { const enabled=await this.allowed(user);return { enabled,paused:enabled ? await this.ordersPaused() : true,mode:enabled?'test':'off',offers:enabled?this.config.offers:[] }; }
-  public(p) { return { id:p.id,orderId:p.orderId,keyId:p.orderId?this.config.keyId:null,amount:p.amount,currency:p.currency,planId:p.planId,status:p.status,granted:p.status==='granted' && p.grantApplied===true, ...(p.status==='manual_review'?{message:p.reviewReason}:{}), test:true }; }
+  public(p) { return { id:p.id,orderId:p.orderId,keyId:p.orderId?this.config.keyId:null,amount:p.amount,currency:p.currency,planId:p.planId,status:p.status,final:['granted','refunded'].includes(p.status),granted:p.status==='granted' && p.grantApplied===true, ...(p.status==='manual_review'?{message:p.reviewReason}:{}), test:true }; }
   async owner(user,id) { await this.requireTester(user);if(typeof id!=='string'||id.length>100) throw paymentError('Test purchase not found.',404);const p=await this.repository.get(id,user.id);if(!p) throw paymentError('Test purchase not found.',404);return p; }
   async recoverCreation(p) {
     if (p.orderId) return p;
