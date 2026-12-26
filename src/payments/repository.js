@@ -1,3 +1,4 @@
+import { guardNewGrant } from './webhook-inbox.js';
 import { applyPayment } from './state.js';
 import { paymentError } from './config.js';
 
@@ -41,6 +42,7 @@ export class PostgresPaymentRepository {
       const row=await client.query('SELECT data FROM test_payment_purchases WHERE id=$1 AND staging_id=$2 FOR UPDATE',[id,this.stagingId]);
       const rs=await client.query('SELECT data FROM credit_reservations WHERE user_id=$1',[userId]);
       const result=applyPayment(row.rows[0].data,a.rows[0].account,rs.rows.map(r=>r.data),payment,refunds);
+      if(result.ledger.some(e=>e.credits>0)) await guardNewGrant(client,'test',row.rows[0].data,payment.id,refunds);
       await client.query('UPDATE credit_accounts SET account=$2 WHERE user_id=$1',[userId,JSON.stringify(result.account)]);
       await client.query('UPDATE test_payment_purchases SET provider_payment_id=$2,data=$3 WHERE id=$1',[id,result.purchase.paymentId,JSON.stringify(result.purchase)]);
       for (const e of result.ledger) await client.query('INSERT INTO credit_ledger(id,user_id,data) VALUES($1,$2,$3)',[e.id,userId,JSON.stringify(e)]);

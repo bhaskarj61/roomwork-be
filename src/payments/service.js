@@ -32,9 +32,23 @@ export class TestPaymentService {
     try { const order=await this.provider.createOrder(purchase);validateProviderOrder(order,purchase);return this.public(await this.repository.bindOrder(purchase.id,order.id)); }
     catch { await this.repository.uncertain(purchase.id);return this.public(await this.repository.get(purchase.id,user.id)); }
   }
-  async confirm(p,payment) {
+  async confirm(p,payment,event) {
     validateProviderPayment(payment,p);
     const refunds=await this.provider.refunds(payment.id);
+    // The event can arrive before the payment or the specific refund is readable.
+    // A stale fetch must not grant, reverse or permanently complete that event.
+    if(event?.kind.startsWith('refund.')) {
+      const refund=event.refund_id ? refunds.find(r=>r.id===event.refund_id) : refunds.length===1?refunds[0]:null;
+      if(!refund || refund.payment_id!==payment.id ||
+        (event.kind==='refund.processed' && refund.status!=='processed') ||
+        (event.kind==='refund.failed' && refund.status!=='failed')) {
+        throw paymentError('Waiting for the matching refund.',503);
+      }
+    }
+    if(event && (payment.status==='refunded'||payment.amount_refunded>0) &&
+       !refunds.some(r=>r.payment_id===payment.id && r.status==='processed')) {
+      throw paymentError('Waiting for the refund details.',503);
+    }
     return this.repository.settle(p.id,payment,refunds);
   }
   async verify(user,id,body={}) {
@@ -53,24 +67,46 @@ export class TestPaymentService {
     if(relevant) p=await this.confirm(p,relevant);
     return this.public(p);
   }
-  async webhook(rawBody,signature,eventId) {
+  async webhook(rawBody,signature,eventId,inbox) {
     if(!this.config.enabled) throw paymentError('Test webhooks are disabled.',503);
     if(!Buffer.isBuffer(rawBody) || !validSignature(rawBody,signature,this.config.webhookSecret)) throw paymentError('Invalid Test webhook signature.',400);
     if(typeof eventId!=='string' || !/^[A-Za-z0-9_-]{1,150}$/.test(eventId)) throw paymentError('Webhook event identifier is missing.',400);
     let event;try { event=JSON.parse(rawBody.toString('utf8')); } catch { throw paymentError('Unreadable webhook.',400); }
+    if(!event || typeof event.event!=='string') throw paymentError('Unreadable webhook.',400);
     if(!supportedEvents.has(event.event)) return { received:true,ignored:true };
     const paymentId=event.payload?.payment?.entity?.id ?? event.payload?.refund?.entity?.payment_id;
     if(typeof paymentId!=='string'||!/^pay_[A-Za-z0-9]{1,100}$/.test(paymentId)) throw paymentError('Webhook payment identifier is missing.',400);
-    const remembered=await this.repository.event(eventId,event.event,paymentId,createHash('sha256').update(rawBody).digest('hex'));
-    if(remembered.processed) return {received:true,duplicate:true};
-    // Do not use provider notes, amount, account or user fields as authority.
-    const payment=await this.provider.payment(paymentId);
-    let p=await this.repository.byOrder(payment.order_id);
-    if(p) {
-      // Failed attempts after a different captured attempt are terminal no-ops.
-      if(!(p.grantApplied && p.paymentId!==payment.id && payment.status==='failed')) p=await this.confirm(p,payment);
+    const refund=event.payload?.refund?.entity;
+    if (event.event.startsWith('refund.') && (inbox || refund)) {
+      if(typeof refund?.id!=='string'||!/^rfnd_[A-Za-z0-9]{1,100}$/.test(refund.id) || refund?.payment_id!==paymentId) {
+        throw paymentError('Webhook refund identity mismatch.',400);
+      }
     }
+    const item={event_id:eventId,kind:event.event,payment_id:paymentId,
+      refund_id:event.event.startsWith('refund.')?refund?.id??null:null,body_digest:createHash('sha256').update(rawBody).digest('hex')};
+    if(inbox) {
+      const row=await inbox.accept(item);
+      if(row.processed) return {received:true,duplicate:true};
+      if(!row.next_attempt_at) throw paymentError('Webhook requires manual review.',503);
+      return {received:true,queued:true};
+    }
+    // Also support direct, synchronous callers and the in-memory test double.
+    const remembered=await this.repository.event(eventId,item.kind,paymentId,item.body_digest);
+    if(remembered.processed) return {received:true,duplicate:true};
+    await this.reconcileEvent(item);
     await this.repository.finishEvent(eventId);
-    return { received:true };
+    return {received:true};
+  }
+  async reconcileEvent(item) {
+    const payment=await this.provider.payment(item.payment_id);
+    if(!payment || payment.id!==item.payment_id) throw paymentError('Payment identity mismatch.',409);
+    const p=await this.repository.byOrder(payment.order_id);
+    if(!p) throw paymentError('Waiting for order binding.',503);
+    if(p.paymentId && p.paymentId!==payment.id && payment.status==='failed' && item.kind==='payment.failed') return;
+    if(item.kind==='payment.captured' && !(payment.status==='captured' && payment.captured===true)
+        && payment.status!=='refunded') throw paymentError('Waiting for capture.',503);
+    if(item.kind==='payment.failed' && !['failed','captured','refunded'].includes(payment.status))
+      throw paymentError('Waiting for a final attempt status.',503);
+    await this.confirm(p,payment,item);
   }
 }

@@ -14,14 +14,14 @@ export class LivePaymentService extends TestPaymentService {
   const {created,purchase}=await this.repository.ensureIntent(intent);if(!created)return this.public(await this.recoverCreation(purchase));
   try{const order=await this.provider.createOrder(purchase);validateProviderOrder(order,purchase);return this.public(await this.repository.bindOrder(purchase.id,order.id));}catch{await this.repository.uncertain(purchase.id);return this.public(await this.repository.get(purchase.id,user.id));}
  }
- async confirm(p,payment){if(p.mode!=='live'||p.merchantId!==this.config.merchantId||p.saveProgress!==true||p.planId!=='starter'||p.amount!==9900||p.credits!==1||p.durationSeconds!==900)throw paymentError('Purchase identity mismatch.',409);return super.confirm(p,payment);}
- async webhook(raw,signature,eventId){
+ async confirm(p,payment,event){if(p.mode!=='live'||p.merchantId!==this.config.merchantId||p.saveProgress!==true||p.planId!=='starter'||p.amount!==9900||p.credits!==1||p.durationSeconds!==900)throw paymentError('Purchase identity mismatch.',409);return super.confirm(p,payment,event);}
+ async webhook(raw,signature,eventId,inbox){
   // The inherited path verifies the raw signature before parsing. Reject a
   // different merchant before a durable event can be acknowledged.
   const {validSignature}=await import('./provider.js');
   if(!Buffer.isBuffer(raw)||!validSignature(raw,signature,this.config.webhookSecret))throw paymentError('Invalid webhook signature.');
   let event;try{event=JSON.parse(raw.toString('utf8'));}catch{throw paymentError('Unreadable webhook.');}
-  if(event.account_id!==this.config.merchantId)throw paymentError('Webhook merchant mismatch.',409);
-  return super.webhook(raw,signature,eventId);
+  if(event?.account_id!==this.config.merchantId)throw paymentError('Webhook merchant mismatch.',409);
+  return super.webhook(raw,signature,eventId,inbox);
  }
 }

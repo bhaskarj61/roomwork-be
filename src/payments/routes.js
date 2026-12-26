@@ -1,3 +1,4 @@
+import { WebhookInbox,attachInbox } from './webhook-inbox.js';
 import { paymentError } from './config.js';
 
 /** Register under /v1. No hooks are added to interview or report routes. */
@@ -19,6 +20,17 @@ export async function testPaymentRoutes(app,{service,webOrigin,mode='test'}) {
   await app.register(async webhook=>{
     webhook.removeAllContentTypeParsers();
     webhook.addContentTypeParser('application/json',{parseAs:'buffer',bodyLimit:64*1024},(_req,body,done)=>done(null,body));
-    webhook.post('/payments/webhook/'+mode,async request=>service.webhook(request.body,request.headers['x-razorpay-signature'],request.headers['x-razorpay-event-id']));
+    const cfg=service.config;
+    let inbox,wake;
+    if(cfg?.enabled && service.repository?.pool) {
+      if(mode!==cfg.mode || !cfg.stagingId || (mode==='live' && !cfg.merchantId)) throw Error('Webhook scope mismatch.');
+      inbox=new WebhookInbox(service.repository.pool,mode,JSON.stringify([cfg.stagingId,cfg.merchantId??null]));
+      wake=attachInbox(webhook,service,inbox);
+    }
+    webhook.post('/payments/webhook/'+mode,async request=>{
+      const result=await service.webhook(request.body,request.headers['x-razorpay-signature'],request.headers['x-razorpay-event-id'],inbox);
+      if(result.queued) wake();
+      return result;
+    });
   });
 }
