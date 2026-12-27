@@ -1,7 +1,8 @@
 import {ordinaryQuestionGuidance} from '../domain/question-copy-v2.js';
 import {classifyConversationIntent} from '../domain/conversation-intent.js';
 import { QUESTION_BANK, selectUnplannedRoleQuestion } from '../domain/question-bank.js';
-import { projectFollowUp, isIdentityCorrection } from '../domain/general-question-variety.js';
+import { projectFollowUp, isIdentityCorrection, responsiveProbe } from '../domain/general-question-variety.js';
+import { confirmsQuestionDelivery } from '../domain/question-delivery.js';
 import { getPlan } from '../domain/plans.js';
 const TRIAL_SECONDS = getPlan('free_trial').maxDurationSeconds;
 import { randomUUID } from 'node:crypto';
@@ -20,7 +21,9 @@ export class InterviewDirector {
     this.#rounds.set(session.id, round);
     round.questionCopyV2=session.alexQuestionCopyV2===true&&!session.focusArea;
     round.variety = session.generalQuestionVariety === true && !session.focusArea;
-    round.selectionContext = `${session.projectContext ?? ''} ${session.jobDescription ?? ''}`;
+    round.recentQuestionIds=session.recentQuestionIds??[];
+    round.issued=new Map();round.delivered=new Set();round.responses=new Set();
+    round.selectionContext = `${session.projectContext ?? ''} ${session.jobDescription ?? ''} ${session.retrySkill??''}`;
   }
   #get(id, owner) {
     const round = this.#rounds.get(id);
@@ -31,20 +34,43 @@ export class InterviewDirector {
   state(id, owner) {
     const r = this.#get(id, owner);
     const remainingSeconds = r.deadline ? Math.max(0, Math.ceil((r.deadline - this.now()) / 1000)) : r.durationSeconds;
-    return { stage: r.stage, revision: r.revision, remainingSeconds, complete: r.closed || remainingSeconds === 0, questionId: r.questions[r.stage]?.questionKey ?? r.questions[r.stage]?.id ?? null };
+    const question=r.questions[r.stage];
+    if(!r.selection||r.selection.question!==question){r.selection={id:randomUUID(),question};r.issued.set(r.selection.id,{question,revision:r.revision});}
+    return { selectionId:r.selection.id, stage: r.stage, revision: r.revision, remainingSeconds, complete: r.closed || remainingSeconds === 0, questionId: r.questions[r.stage]?.questionKey ?? r.questions[r.stage]?.id ?? null };
   }
   activate(id, owner) {
     const r = this.#get(id, owner);
     r.deadline ??= this.now() + r.durationSeconds * 1000;
     return this.state(id, owner);
   }
-  turn(id, owner, { eventId, text, final=true }) {
+  confirmDeliveries(id,owner,deliveries=[]){
+    const r=this.#get(id,owner);
+    if(!Array.isArray(deliveries)||deliveries.length>100)throw fail('Invalid delivery evidence.',400);
+    for(const d of deliveries){
+      if(!d||typeof d.responseId!=='string'||d.responseId.length>160||!d.responseId||typeof d.selectionId!=='string')continue;
+      const issued=r.issued.get(d.selectionId);
+      // Only the current issued selection can be acknowledged, before advancing.
+      // All client events remain untrusted; metadata alone is never evidence.
+      if(!issued||d.selectionId!==r.selection?.id||r.responses.has(d.responseId)||d.status!=='completed'||d.playbackComplete!==true||d.interrupted===true||!confirmsQuestionDelivery(issued.question,d.text))continue;
+      r.responses.add(d.responseId);if(issued.question.questionKey)r.delivered.add(issued.question.questionKey);
+    }
+    return [...r.delivered];
+  }
+  reportDeliveryKeys(id,owner,deliveries=[]){
+    // Recovery can reconstruct terminal session metadata without a live director.
+    // Never block feedback or infer delivered questions from a lost in-memory plan.
+    if(!this.#rounds.has(id))return [];
+    return this.confirmDeliveries(id,owner,deliveries);
+  }
+  deliveredKeys(id,owner){return [...this.#get(id,owner).delivered];}
+  turn(id, owner, { eventId, text, final=true, deliveries=[] }) {
     const r = this.#get(id, owner);
     if (typeof eventId !== 'string' || !eventId || eventId.length > 160 || typeof text !== 'string' || !text.trim() || text.length > 12000) throw fail('Invalid interview turn.', 400);
     if(!final)return {...this.state(id,owner),eventId,wait:true,pending:true};
     if (r.events.has(eventId)) return r.events.get(eventId);
     if (r.events.size >= 100) throw fail('Interview turn limit reached. End the interview to review it.', 429);
     if (!r.deadline) throw fail('Connect to the interview first.');
+    this.confirmDeliveries(id,owner,deliveries);
     const state = this.state(id, owner);
     let instruction;
     const intent=classifyConversationIntent(text);
@@ -74,7 +100,7 @@ export class InterviewDirector {
           const bank = QUESTION_BANK[r.role] ?? QUESTION_BANK['frontend-engineer'];
           const pool = r.stage === 1 ? bank.fundamentals : bank.scenarios;
           const next = r.variety
-            ? selectUnplannedRoleQuestion(r.role, r.stage, r.asked, r.selectionContext)
+            ? selectUnplannedRoleQuestion(r.role, r.stage, r.asked, r.selectionContext, Math.random, r.recentQuestionIds)
             : pool.find(q => !r.asked.has(q.questionKey));
           if (next) {
             r.questions[r.stage] = { ...r.questions[r.stage], ...next };
@@ -88,6 +114,7 @@ export class InterviewDirector {
       if (freshQuestion) instruction = `Move to ${r.questions[r.stage].section} now. Ask only this question, in a natural short form: ${r.questions[r.stage].prompt}`;
       else if (instruction) { /* A new topic or final reflection was selected above. */ }
       else instruction = `Stay on ${r.questions[r.stage].section}, specifically the current question: ${r.questions[r.stage].prompt}. Ask one short follow-up about one concrete detail the candidate just stated, relevant to their selected experience (${r.level}). Probe only one missing reason, implementation detail or validation. This section has ${maxProbes - r.probes} follow-ups remaining after this one. Do not repeat a question or explain an answer.`;
+      if(r.variety&&!freshQuestion&&!unknown)instruction+=` ${responsiveProbe({answer:text,level:r.level,question:r.questions[r.stage]})}`;
       if (r.questionCopyV2) instruction=ordinaryQuestionGuidance({text,level:r.level,role:r.role,section:r.questions[r.stage].section,plannedQuestion:r.questions[r.stage].prompt,newTopic:freshQuestion||unknown});
       else if (r.variety && !freshQuestion && !unknown && r.stage === 0) {
         instruction += ` ${projectFollowUp(r.questions[0].openingFocus, text)}`;

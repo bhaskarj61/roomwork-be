@@ -8,7 +8,7 @@ export class InterviewService {
   #recentQuestions = new Map();
   constructor(repository) { this.repository = repository; }
 
-  start({ userId, role, level, projectContext, jobDescription = '', focusArea = null, interviewContext = 'general', ordinary = false, deliveredQuestionIds = [] }) {
+  start({ userId, role, level, projectContext, jobDescription = '', focusArea = null, interviewContext = 'general', ordinary = false, deliveredQuestionIds = [], retrySkill = null }) {
     if (!isEngineeringRole(role)) throw Object.assign(new Error('Choose Frontend Engineer, Backend Engineer, or Full-stack Engineer.'), { statusCode: 400 });
     if (typeof level !== 'string' || !level.trim() || level.length > 60) throw Object.assign(new Error('Choose a valid experience level.'), { statusCode: 400 });
     projectContext=redactContacts(projectContext).text;jobDescription=redactContacts(jobDescription).text;
@@ -17,8 +17,8 @@ export class InterviewService {
     // General Realtime speech is freely phrased: a plan is not delivery evidence.
     // Use only proven keys recovered from consented saved reports; never invent delivery.
     const variety = ordinary && !focusArea;
-    const recentQuestionIds = variety ? deliveredQuestionIds : this.#recentQuestions.get(rotationKey) ?? [];
-    const questions = createRound(role, projectContext, { recentQuestionIds, jobDescription, variety, questionCopyV2 });
+    const recentQuestionIds = variety ? [...deliveredQuestionIds,...(retrySkill?.excludedKeys??[])] : this.#recentQuestions.get(rotationKey) ?? [];
+    const questions = createRound(role, projectContext, { recentQuestionIds, jobDescription, variety, questionCopyV2, retrySkill });
     const selectedIds = questions.map(q=>q.questionKey).filter(Boolean);
     if (!variety) {
       this.#recentQuestions.delete(rotationKey);
@@ -28,6 +28,8 @@ export class InterviewService {
     const context = getInterviewContext(interviewContext);
     const session = this.repository.create({ userId, role, level: String(level).slice(0, 60), projectContext: String(projectContext ?? '').slice(0, 10000), jobDescription: String(jobDescription ?? '').slice(0, 8000), focusArea, interviewContext: context.id, questions });
     session.generalQuestionVariety = variety;
+    session.recentQuestionIds = variety ? [...recentQuestionIds] : [];
+    session.retrySkill = retrySkill?.title??null;
     session.alexQuestionCopyV2 = questionCopyV2;
     return { id: session.id, mode: 'realtime', role: getEngineeringRole(role), interviewContext: context, questions: session.questions };
   }

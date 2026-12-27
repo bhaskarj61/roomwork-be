@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import {QuestionDeliveries} from '../../interview-coach-web/src/interview/question-deliveries.js';
 import { readFileSync } from 'node:fs';
 const source = readFileSync(new URL('../../interview-coach-web/src/interview/controller.js', import.meta.url), 'utf8');
 function setup() {
   const sent = []; const track = { enabled: true }; const elements = {};
   let finished = 0;
-  const c = vm.createContext({ closingInterview:false, endingPractice:false, closingResponseId:null, clock:null, candidateTurnTimer:null, queuedCandidateTurn:{text:'answer'}, microphoneStream:{getAudioTracks:()=>[track]}, interviewerResponseActive:false, interviewerResponsePending:false, nextInterviewerTurnCountsAsQuestion:true, interviewerVoiceStyle:'Natural', closingFallbackTimer:null, realtimeChannel:{readyState:'open',send:s=>sent.push(JSON.parse(s))}, clearInterval(){}, clearTimeout(){}, setTimeout(){return 1;}, $:id=>elements[id]??={}, setConnectionState(){}, finishPractice(){finished++;c.endingPractice=true;}, candidateSpeaking:false });
+  const c = vm.createContext({ questionDeliveries:new QuestionDeliveries(), closingInterview:false, endingPractice:false, closingResponseId:null, clock:null, candidateTurnTimer:null, queuedCandidateTurn:{text:'answer'}, microphoneStream:{getAudioTracks:()=>[track]}, interviewerResponseActive:false, interviewerResponsePending:false, nextInterviewerTurnCountsAsQuestion:true, interviewerVoiceStyle:'Natural', closingFallbackTimer:null, realtimeChannel:{readyState:'open',send:s=>sent.push(JSON.parse(s))}, clearInterval(){}, clearTimeout(){}, setTimeout(){return 1;}, $:id=>elements[id]??={}, setConnectionState(){}, finishPractice(){finished++;c.endingPractice=true;}, candidateSpeaking:false });
   vm.runInContext(source.slice(source.indexOf('function beginGracefulClose('),source.indexOf('function completeCandidateTurnAfterPause(')),c);
   vm.runInContext(source.slice(source.indexOf('function handleRealtimeEvent('),source.indexOf('function showReconnect(')),c);
   return {c,sent,track,finished:()=>finished};

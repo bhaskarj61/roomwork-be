@@ -3,6 +3,7 @@ import {projectReportForDisplay} from '../domain/report-display-policy.js';
 import {randomUUID as reviewUUID} from 'node:crypto';
 import {canonicalTranscript,reviewableTurns,applyReview} from '../domain/report-sources.js';
 import {QUESTION_BANK} from '../domain/question-bank.js';
+import {confirmsQuestionDelivery} from '../domain/question-delivery.js';
 import {AdaptiveScreen} from '../application/adaptive-screen.js';
 import {OpenProjectPreparation} from '../application/open-project-preparation.js';
 import { ProjectPreparation } from '../application/project-preparation.js';
@@ -291,7 +292,7 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
           if (session.saveProgress) await readinessRepository.recordInterview(request.user.id, session, 'processing');
           stage='evaluation';
           if(!config.openAiApiKey)throw Object.assign(new Error('AI feedback is unavailable.'),{statusCode:503,reportDiagnostic:{stage:'evaluation',reason:'UPSTREAM_TRANSPORT'}});
-          try { const report=await generatePracticeReport({ apiKey: config.openAiApiKey, model: config.reportModel, level, role, transcript, jobDescription, interviewContext, ordinary:session.generalQuestionVariety===true,onDiagnostic:logDiagnostic,...(aiProtection?{fetchImpl:async(...args)=>{const id=await aiProtection.operation(request.user.id,sessionId,'report',{continuation:true,max:aiProtection.limits.reports});try{const response=await fetch(...args);let usage=null;try{usage=(await response.clone().json()).usage??null;}catch{}await aiProtection.finishOperation(id,response.ok?'completed':'failed',usage);return response;}catch(e){await aiProtection.finishOperation(id,'uncertain').catch(()=>{});throw e;}}}:{}) });report.interviewMetadata=session.reportMetadata;if(session.generalQuestionVariety){report.generalInterview=true;const bank=Object.values(QUESTION_BANK[role]).flat();report.generalQuestionKeys=[...new Set(report.answerFeedback.map(f=>bank.find(q=>q.prompt===f.question)?.questionKey).filter(Boolean))];}return claim?{savedReport:report,settlementToken:claim.reportRecovery.token}:report; }
+          try { const report=await generatePracticeReport({ apiKey: config.openAiApiKey, model: config.reportModel, level, role, transcript, jobDescription, interviewContext, ordinary:session.generalQuestionVariety===true,onDiagnostic:logDiagnostic,...(aiProtection?{fetchImpl:async(...args)=>{const id=await aiProtection.operation(request.user.id,sessionId,'report',{continuation:true,max:aiProtection.limits.reports});try{const response=await fetch(...args);let usage=null;try{usage=(await response.clone().json()).usage??null;}catch{}await aiProtection.finishOperation(id,response.ok?'completed':'failed',usage);return response;}catch(e){await aiProtection.finishOperation(id,'uncertain').catch(()=>{});throw e;}}}:{}) });report.interviewMetadata=session.reportMetadata;if(session.generalQuestionVariety){report.generalInterview=true;report.generalQuestionKeys=director.reportDeliveryKeys(sessionId,request.user.id,request.body?.deliveries??[]);report.questionDeliveryVersion=1;}return claim?{savedReport:report,settlementToken:claim.reportRecovery.token}:report; }
           catch (error) {
             if (session.saveProgress) await readinessRepository.recordInterview(request.user.id, session, 'feedback_failed');
             throw error;
@@ -334,8 +335,18 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
     if(phase1A && !mapScreenLevel(level)) return reply.code(400).send({error:'Choose your role and experience.'});
     if(phase1C && request.body?.interviewConsent!==true)return reply.code(400).send({error:'Confirm interview processing before starting.'});
     const preparedProject = phase1B ? preparation.snapshot(request.user.id,{...request.body,consent:request.body.preparationConsent,mode:request.body.preparationMode,manualNote:request.body.manualNote},request.body.preparation) : null;
-    const deliveredQuestionIds=!phase1A&&readinessRepository.recentGeneralQuestionIds?await readinessRepository.recentGeneralQuestionIds(request.user.id,role):[];
-    const started = service.start({ userId: request.user.id, role, level, projectContext, jobDescription, focusArea, interviewContext, ordinary: !phase1A, deliveredQuestionIds });
+    const deliveredQuestionIds=!phase1A&&request.body.saveProgress===true&&readinessRepository.recentGeneralQuestionIds?await readinessRepository.recentGeneralQuestionIds(request.user.id,role):[];
+    let retrySkill=null;
+    const retry=request.body?.retryFrom;
+    if(retry){
+      if(typeof retry.reportId!=='string'||typeof retry.turnId!=='string'||retry.reportId.length>160||retry.turnId.length>160)throw Object.assign(new Error('Invalid saved skill suggestion.'),{statusCode:400});
+      const saved=await readinessRepository.savedReport(request.user.id,retry.reportId);
+      const source=saved&&projectReportForDisplay(saved.report).answerFeedback?.find(f=>f.turnId===retry.turnId&&f.status!=='Supported'&&f.status!=='Not enough evidence'&&f.correction?.trim());
+      if(!source||saved.role!==role)throw Object.assign(new Error('This saved skill suggestion is no longer available. Remove it to continue.'),{statusCode:409});
+      const bank=QUESTION_BANK[role],matching=[...bank.fundamentals,...bank.scenarios].filter(q=>confirmsQuestionDelivery(q,source.question));
+      retrySkill={title:source.heading,topics:[...new Set(matching.map(q=>q.topic))],excludedKeys:matching.map(q=>q.questionKey)};
+    }
+    const started = service.start({ userId: request.user.id, role, level, projectContext, jobDescription, focusArea, interviewContext, ordinary: !phase1A, deliveredQuestionIds, retrySkill });
     const creatingSession=service.getActiveSession(started.id,request.user.id);creatingSession.startKey=request.body.startKey;creatingSession.startResponse=started;
     let reservation;try{reservation=await planService.reserveTrial(request.user.id,started.id);}catch(error){service.discard(started.id,request.user.id);throw error;}
     if(reservation?.reusedResponse){service.discard(started.id,request.user.id);return reservation.reusedResponse;}

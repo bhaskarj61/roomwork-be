@@ -85,14 +85,11 @@ function matchesTerm(text, term) {
   const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, 'i').test(text);
 }
-function choose(pool, { recentQuestionIds, context, random, avoidTopic, variety }) {
-  if (variety) {
-    // Relevance wins over novelty. Never trade a project-matched family for an
-    // unrelated one merely because it has not appeared in a plan before.
-    const relevance = q => q.terms.filter(term => matchesTerm(context, term)).length;
-    const highest = Math.max(...pool.map(relevance));
-    pool = pool.filter(q => relevance(q) === highest);
-  }
+function choose(pool, { recentQuestionIds, context, random, avoidTopic, avoidTopics = [], recentTopics = [], preferredTopics = [], variety }) {
+  const newFamily=pool.filter(q=>!avoidTopics.includes(q.topic));
+  if(newFamily.length)pool=newFamily;
+  const intentional=pool.filter(q=>preferredTopics.includes(q.topic));
+  if(intentional.length)pool=intentional;
   let eligible = pool.filter(q => !recentQuestionIds.includes(q.questionKey));
   if (!eligible.length) {
     eligible = pool; // Exhaustion permits reuse, never an empty interview.
@@ -101,6 +98,17 @@ function choose(pool, { recentQuestionIds, context, random, avoidTopic, variety 
       eligible = pool.filter(q => recentQuestionIds.lastIndexOf(q.questionKey) === oldest);
     }
   }
+  if(variety){
+    const coveredFamilies=new Set(recentTopics);
+    const freshFamily=eligible.filter(q=>!coveredFamilies.has(q.topic)&&q.topic!==avoidTopic);
+    if(freshFamily.length)eligible=freshFamily;
+  }
+  if (variety) {
+    // Novelty first within the selected role; relevance ranks the unused choices.
+    const relevance=q=>q.terms.filter(term=>matchesTerm(context,term)).length;
+    const highest=Math.max(...eligible.map(relevance));
+    eligible=eligible.filter(q=>relevance(q)===highest);
+  }
   const differentTopic = eligible.filter(q => q.topic !== avoidTopic);
   if (differentTopic.length) eligible = differentTopic;
   const weighted = eligible.map(q => ({ q, weight:1 + Math.min(2,q.terms.filter(term => matchesTerm(context,term)).length) }));
@@ -108,18 +116,23 @@ function choose(pool, { recentQuestionIds, context, random, avoidTopic, variety 
   for (const item of weighted) { draw -= item.weight; if (draw < 0) return item.q; }
   return weighted.at(-1).q;
 }
-export function selectRoleQuestions(roleId, { recentQuestionIds = [], context = '', random = Math.random, variety = false } = {}) {
+export function selectRoleQuestions(roleId, { recentQuestionIds = [], context = '', random = Math.random, variety = false, retrySkill = null } = {}) {
   const bank = QUESTION_BANK[roleId];
-  const fundamental = choose(bank.fundamentals, {recentQuestionIds,context,random,variety});
-  const scenario = choose(bank.scenarios, {recentQuestionIds,context,random,avoidTopic:fundamental.topic,variety});
+  const recentTopics=[...bank.fundamentals,...bank.scenarios].filter(q=>recentQuestionIds.includes(q.questionKey)).map(q=>q.topic);
+  const preferredTopics=retrySkill?.topics??[];
+  const fundamental = choose(bank.fundamentals, {recentQuestionIds,recentTopics,preferredTopics,context,random,variety});
+  const scenario = choose(bank.scenarios, {recentQuestionIds,recentTopics,preferredTopics,context,random,avoidTopic:fundamental.topic,avoidTopics:preferredTopics.length?[]:[fundamental.topic],variety});
   // Never send matching metadata or evaluation guidance as candidate content.
   const publicQuestion = ({questionKey,topic,prompt})=>({questionKey,topic,prompt});
   return { fundamental:publicQuestion(fundamental), scenario:publicQuestion(scenario) };
 }
 
-export function selectUnplannedRoleQuestion(roleId, stage, plannedIds, context, random = Math.random) {
+export function selectUnplannedRoleQuestion(roleId, stage, plannedIds, context, random = Math.random, recentQuestionIds = []) {
   const bank = QUESTION_BANK[roleId];
   const pool = (stage === 1 ? bank.fundamentals : bank.scenarios)
     .filter(q => !plannedIds.has(q.questionKey));
-  return pool.length ? choose(pool, { recentQuestionIds: [], context, random, variety: true }) : null;
+  const all=[...bank.fundamentals,...bank.scenarios];
+  const avoidTopics=all.filter(q=>plannedIds.has(q.questionKey)).map(q=>q.topic);
+  const recentTopics=all.filter(q=>recentQuestionIds.includes(q.questionKey)).map(q=>q.topic);
+  return pool.length ? choose(pool, { recentQuestionIds, recentTopics, avoidTopics, context, random, variety: true }) : null;
 }

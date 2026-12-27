@@ -24,9 +24,9 @@ function setup(role = 'frontend-engineer', extra = {}) {
   return { start, director, advance: ms => now += ms };
 }
 
-test('three substantive project angles without changing the neutral opener', () => {
-  assert.deepEqual([0, .4, .8].map(n => chooseProjectFocus(() => n)), ['contribution', 'design', 'verification']);
-  for (const focus of ['contribution', 'design', 'verification']) {
+test('four substantive project opening angles', () => {
+  assert.deepEqual([0, .3, .6, .9].map(n => chooseProjectFocus(() => n)), ['contribution', 'design', 'bug', 'verification']);
+  for (const focus of ['contribution', 'design', 'bug', 'verification']) {
     const { start } = setup(); const { session, turn } = start();
     // Controlled selection input, not a fixed candidate sentence lookup.
     session.questions[0].openingFocus = focus;
@@ -51,15 +51,15 @@ test('identical question, different answers produce answer-grounded instructions
   }
 });
 
-test('project relevance outranks avoidance of a recently planned identifier', () => {
-  for (const role of Object.keys(QUESTION_BANK)) {
-    const pool = QUESTION_BANK[role].fundamentals;
-    const context = pool.at(-1).terms.join(' ');
-    const selected = selectRoleQuestions(role, { context, variety: true, random: () => 0,
-      recentQuestionIds: pool.map(q => q.questionKey) }).fundamental;
-    const score = q => q.terms.filter(t => context.includes(t)).length;
-    assert.equal(score(pool.find(q => q.questionKey === selected.questionKey)), Math.max(...pool.map(score)));
-  }
+test('recent delivered keys are avoided before relevance; exhausted choices reuse least recent', () => {
+ for(const role of Object.keys(QUESTION_BANK)){
+  const pool=QUESTION_BANK[role].fundamentals,context=pool.at(-1).terms.join(' ');
+  const first=selectRoleQuestions(role,{context,variety:true,random:()=>0});
+  const next=selectRoleQuestions(role,{context,variety:true,random:()=>0,recentQuestionIds:[first.fundamental.questionKey]});
+  assert.notEqual(next.fundamental.questionKey,first.fundamental.questionKey);
+  const all=pool.map(q=>q.questionKey);
+  assert.equal(selectRoleQuestions(role,{context,variety:true,random:()=>0,recentQuestionIds:all}).fundamental.questionKey,all[0]);
+ }
 });
 
 test('scarce choices and exhaustion remain bounded; no empty question or out-of-role fallback', () => {
