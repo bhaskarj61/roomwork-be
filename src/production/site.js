@@ -10,6 +10,9 @@ export async function installProductionSite(app,site){
   reply.header('X-Roomwork-Build',site.buildId).header('Cache-Control','private, no-store').header('X-Content-Type-Options','nosniff').header('Referrer-Policy','same-origin');
   if(host!==new URL(site.origin).host){
    if(host===site.renderHost&&path==='/v1/health'&&['GET','HEAD'].includes(req.method))return;
+   // Render may probe an existing custom domain. Permit only the exact, public
+   // health URL; alias API traffic and query-bearing requests stay rejected.
+   if(aliases.has(host)&&u.pathname==='/v1/health'&&!u.search&&['GET','HEAD'].includes(req.method))return;
    if(!aliases.has(host))return reply.code(421).send({error:'Unrecognized host.'});
    if(!['GET','HEAD'].includes(req.method)||path.startsWith('/v1/')||path==='/checkout.html'||[...u.searchParams.keys()].some(k=>/code|token|secret|signature|payment|order|state/i.test(k)))return reply.code(400).send({error:'Use the canonical site directly.'});
    return reply.code(308).header('Location',site.origin+u.pathname+u.search).send();
