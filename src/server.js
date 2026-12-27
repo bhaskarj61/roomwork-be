@@ -1,3 +1,4 @@
+import {productFeedbackContext} from './application/product-feedback-context.js';
 import {readLivePaymentConfig,verifyLivePaymentDatabase} from './payments/live-config.js';
 import {LivePaymentService} from './payments/live-service.js';
 import {RazorpayLiveProvider} from './payments/live-provider.js';
@@ -104,7 +105,7 @@ await app.register(authRoutes, { prefix: '/v1', service: authService, secureCook
 await app.register(planRoutes, { prefix: '/v1', service: planService, requireAuth: async (request, reply) => {
   if (!request.user) return reply.code(401).send({ error: 'Sign in to view your interview allowance.' });
 } });
-await app.register(readinessRoutes, { prefix: '/v1', repository: readinessRepository, requireAuth: async (request, reply) => { if (!request.user) return reply.code(401).send({ error: 'Sign in to view your progress.' }); }, adminEmails: (process.env.ADMIN_EMAILS ?? '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean) });
+await app.register(readinessRoutes, { prefix: '/v1', repository: readinessRepository, feedbackContext:productFeedbackContext({sessions:repository,ready:readinessRepository,plans:planService,payments:paymentService,pool:authPool}), release:production.enabled?production.buildId:'local', requireAuth: async (request, reply) => { if (!request.user) return reply.code(401).send({ error: 'Sign in to view your progress.' }); }, adminEmails: (process.env.ADMIN_EMAILS ?? '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean) });
 await app.register(interviewRoutes, { prefix: '/v1', service: interviewService, requireAuth: async (request, reply) => {
   if (!request.user) return reply.code(401).send({ error: 'Sign in to start your interview.' });
 }, planService, readinessRepository, interviewAvailability: productionLifecycle ? async()=>({startsPaused:!await productionLifecycle.startsOpen()}) : undefined });

@@ -1,3 +1,4 @@
+import {validateFeedbackPatch,feedbackFilters} from '../domain/product-feedback.js';
 import {projectReportForDisplay} from '../domain/report-display-policy.js';
 import { generatePracticeReport } from '../application/report-service.js';
 import { ReportCoordinator } from '../application/report-coordinator.js';
@@ -6,7 +7,7 @@ import { isEngineeringRole } from '../domain/engineering-roles.js';
 import { LESSONS, DRILLS } from '../domain/learning-catalog.js';
 const bad=message=>Object.assign(new Error(message),{statusCode:400});
 const date=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
-export async function readinessRoutes(app,{repository,requireAuth,adminEmails=[]}){
+export async function readinessRoutes(app,{repository,requireAuth,adminEmails=[],feedbackContext=null,release='local'}){
   const practices = new ReportCoordinator();
   app.addHook('preHandler',requireAuth);
   app.addHook('onSend',async(_req,reply,payload)=>{reply.header('Cache-Control','private, no-store');return payload;});
@@ -75,7 +76,21 @@ export async function readinessRoutes(app,{repository,requireAuth,adminEmails=[]
   });
   app.post('/readiness/tasks/:id',req=>{const b=req.body??{};if((b.skipped!==undefined&&typeof b.skipped!=='boolean')||(b.completed!==undefined&&typeof b.completed!=='boolean')||(b.date!==undefined&&!date(b.date)))throw bad('Invalid task update.');return repository.task(req.user.id,req.params.id,b);});
   app.delete('/readiness',req=>repository.delete(req.user.id));
-  app.post('/feedback',req=>{const b=req.body??{};if(!['helpful','mixed','poor'].includes(b.rating)||!['general','audio','questions','pacing','report','bug'].includes(b.category)||typeof b.message!=='string'||b.message.length>2000||typeof b.eventId!=='string'||b.eventId.length>100||!b.eventId|| (b.reportId!==undefined&&b.reportId!==null&&typeof b.reportId!=='string'))throw bad('Choose a rating and issue category; feedback must be at most 2,000 characters.');return repository.feedback(req.user.id,{rating:b.rating,category:b.category,message:b.message,eventId:b.eventId,reportId:b.reportId||null});});
-  app.get('/admin/feedback',{preHandler:admin},()=>repository.admin());
+  app.get('/feedback/context',async req=>feedbackContext?feedbackContext.purchase(req.user):{pendingPayment:null,canBuy:false,canGiveReason:false});
+  app.get('/feedback/response',async req=>{const key=req.query?.eventId;if(typeof key!=='string'||!key||key.length>100)throw bad('Choose a feedback response.');return {response:await repository.feedbackResponse(req.user.id,key)};});
+  app.post('/feedback',async req=>{
+    const b=req.body??{};
+    if(b.kind){
+      validateFeedbackPatch(b);
+      const old=await repository.feedbackResponse(req.user.id,b.eventId);
+      let context={internal:adminEmails.includes(req.user.email?.toLowerCase()),release};
+      if(b.kind==='experience'&&!old){const interview=await feedbackContext?.interview(req.user.id,b.sessionId);if(!interview)throw Object.assign(new Error('Interview not found.'),{statusCode:404});context={...context,...interview};}
+      if(b.kind==='purchase'&&!(await feedbackContext?.purchase(req.user))?.canGiveReason)throw Object.assign(new Error('Purchase feedback is not available for this account state.'),{statusCode:409});
+      return repository.productFeedback(req.user.id,b,context);
+    }
+    if(!['helpful','mixed','poor'].includes(b.rating)||!['general','audio','questions','pacing','report','bug'].includes(b.category)||typeof b.message!=='string'||b.message.length>2000||typeof b.eventId!=='string'||b.eventId.length>100||!b.eventId||(b.reportId!==undefined&&b.reportId!==null&&typeof b.reportId!=='string'))throw bad('Choose a rating and issue category; feedback must be at most 2,000 characters.');
+    return repository.feedback(req.user.id,{rating:b.rating,category:b.category,message:b.message,eventId:b.eventId,reportId:b.reportId||null});
+  });
+  app.get('/admin/feedback',{preHandler:admin},req=>req.query?.version==='2'?repository.feedbackInbox(req.query):repository.admin());
   app.post('/admin/feedback/:id',{preHandler:admin},req=>{if(!['new','reviewing','resolved'].includes(req.body?.status))throw bad('Invalid issue status.');return repository.status(req.params.id,req.body.status);});
 }

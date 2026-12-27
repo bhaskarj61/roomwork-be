@@ -1,3 +1,4 @@
+import {applyFeedback,feedbackPublic,feedbackFilters,matchesFeedback,feedbackSummary,unavailableBusinessMetrics} from '../domain/product-feedback.js';
 import {bookmarkSource,validBookmarks} from '../domain/bookmark-reference.js';
 import {savedReportProjection} from './ordinary-report-service.js';
 import {withdrawAnswerEvidence} from '../domain/report-evidence.js';
@@ -57,10 +58,13 @@ export class ReadinessRepository extends LearningRepository {
   correctProjectScreen(user,id,report){return this.update(data=>{const record=this.account(data,user).reports.find(r=>r.id===id);if(!record)throw error('Report not found.',404);record.report.projectScreen=structuredClone(report);return record;},user);}
   target(user,target){return this.update(data=>{const a=this.account(data,user);a.target=target;a.tasks=makePrepTasks(a.reports,target,a.tasks,this.today(target));return a.target;},user);}
   task(user,id,changes){return this.update(data=>{const a=this.account(data,user);const task=a.tasks.find(t=>t.id===id);if(!task)throw error('Task not found.',404);if(typeof changes.completed==='boolean')task.completed=changes.completed;if(typeof changes.skipped==='boolean')task.skipped=changes.skipped;if(changes.date){task.date=changes.date;task.rescheduled=true;}return task;},user);}
-  feedback(user,input){return this.update(data=>{const recent=data.feedback.filter(f=>f.userId===user && Date.parse(f.createdAt)>Date.now()-3600000);if(recent.length>=10)throw error('Please wait before sending more feedback.',429);
+  feedback(user,input){return this.update(data=>{const prior=data.feedback.find(f=>f.userId===user&&f.eventId===input.eventId);if(prior)return {id:prior.id};const recent=data.feedback.filter(f=>f.userId===user && Date.parse(f.createdAt)>Date.now()-3600000);if(recent.length>=10)throw error('Please wait before sending more feedback.',429);
     if(input.reportId && !this.account(data,user).reports.some(r=>r.id===input.reportId))throw error('Report not found.',404);
     const existing=data.feedback.find(f=>f.userId===user&&f.eventId===input.eventId);if(existing)return {id:existing.id};
     const f={...input,id:randomUUID(),userId:user,status:'new',createdAt:new Date().toISOString()};data.feedback.push(f);return {id:f.id};},user);}
+  productFeedback(user,input,context){return this.update(data=>applyFeedback(data,user,input,context),user);}
+  feedbackResponse(user,eventId){return this.update(data=>{const row=data.feedback.find(f=>f.userId===user&&f.eventId===eventId);return row?feedbackPublic(row):null;},user);}
+  feedbackInbox(query){const filters=feedbackFilters(query);return this.update(data=>{const rows=data.feedback.filter(r=>matchesFeedback(r,filters)).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)||b.id.localeCompare(a.id));return {filters,summary:feedbackSummary(rows),rows:rows.slice((filters.page-1)*filters.limit,filters.page*filters.limit).map(feedbackPublic),business:unavailableBusinessMetrics()};});}
   practice(user,id){return this.update(data=>{
     const a=this.account(data,user); const existing=a.reports.find(r=>r.id===`drill:${id}`);if(existing)return {existing};
     const task=a.tasks.find(t=>t.id===id);if(!task)throw error('Task not found.',404);
