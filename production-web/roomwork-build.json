@@ -1,9 +1,9 @@
 {
   "environment": "production",
-  "buildId": "interviewkite-20261226-payments-e8928ce26daf",
+  "buildId": "interviewkite-20261227-ux-94d12640c443",
   "apiBase": "/v1",
   "betaSaveRequired": true,
-  "webRevision": "e8928ce26daf17c0fda30520900306f0e6ffde6d",
-  "apiParent": "7e3bb2f19412dea58ccc410414eeaa627f5fe354",
+  "webRevision": "94d12640c44328352e440b4d7bbe5006ba8c28bc",
+  "apiParent": "0fd26247ac072314edac9c2d0403e0f0da1f5838",
   "experimentsEnabled": false
 }
