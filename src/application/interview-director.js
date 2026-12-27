@@ -59,7 +59,10 @@ export class InterviewDirector {
   reportDeliveryKeys(id,owner,deliveries=[]){
     // Recovery can reconstruct terminal session metadata without a live director.
     // Never block feedback or infer delivered questions from a lost in-memory plan.
-    if(!this.#rounds.has(id))return [];
+    const round=this.#rounds.get(id);
+    if(!round)return [];
+    if(round.owner!==owner)throw fail('Interview not found.',404);
+    if(this.now()-round.createdAt>30*60*1000)return [];
     return this.confirmDeliveries(id,owner,deliveries);
   }
   deliveredKeys(id,owner){return [...this.#get(id,owner).delivered];}
