@@ -91,6 +91,7 @@ export async function readinessRoutes(app,{repository,requireAuth,adminEmails=[]
     if(!['helpful','mixed','poor'].includes(b.rating)||!['general','audio','questions','pacing','report','bug'].includes(b.category)||typeof b.message!=='string'||b.message.length>2000||typeof b.eventId!=='string'||b.eventId.length>100||!b.eventId||(b.reportId!==undefined&&b.reportId!==null&&typeof b.reportId!=='string'))throw bad('Choose a rating and issue category; feedback must be at most 2,000 characters.');
     return repository.feedback(req.user.id,{rating:b.rating,category:b.category,message:b.message,eventId:b.eventId,reportId:b.reportId||null});
   });
+  app.get('/admin/accounts',{preHandler:admin},async()=>{if(!repository.accountCounts)throw Object.assign(new Error('Account totals are unavailable.'),{statusCode:503});return repository.accountCounts();});
   app.get('/admin/feedback',{preHandler:admin},req=>req.query?.version==='2'?repository.feedbackInbox(req.query):repository.admin());
   app.post('/admin/feedback/:id',{preHandler:admin},req=>{if(!['new','reviewing','resolved'].includes(req.body?.status))throw bad('Invalid issue status.');return repository.status(req.params.id,req.body.status);});
 }

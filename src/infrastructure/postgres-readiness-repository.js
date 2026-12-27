@@ -27,6 +27,17 @@ export class PostgresReadinessRepository extends ReadinessRepository {
   } catch(error) { if(!this.client)await client.query('ROLLBACK'); throw error; }
   finally { if(!this.client)client.release(); }
  }
+ async accountCounts() {
+  const {rows}=await this.pool.query(`SELECT
+   COUNT(DISTINCT u.google_sub)::int AS "googleAccounts",
+   COUNT(DISTINCT u.google_sub) FILTER (WHERE u.created_at >=
+    (date_trunc('day', now() AT TIME ZONE 'Asia/Kolkata') AT TIME ZONE 'Asia/Kolkata'))::int AS "newAccountsToday",
+   COUNT(DISTINCT u.google_sub) FILTER (WHERE EXISTS
+    (SELECT 1 FROM auth_sessions s WHERE s.user_id=u.id AND s.expires_at>now()))::int AS "accountsWithValidSessions",
+   now() AS "updatedAt"
+   FROM users u WHERE u.google_sub IS NOT NULL`);
+  return rows[0];
+ }
  async admin() {
   const result=await this.pool.query('SELECT data FROM user_feedback ORDER BY created_at DESC,id DESC');
   return result.rows.map(({data:{userId,eventId,...feedback}})=>feedback);
