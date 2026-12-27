@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';import {resolve,extname,sep} from 'node:path';
 const pages=new Set(['/','/index.html','/prepare','/interview','/report','/progress','/history','/feedback','/settings','/admin','/checkout.html','/privacy','/terms','/refunds','/delivery','/contact']);
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.otf':'font/otf','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.jpg':'image/jpeg','.ico':'image/x-icon'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.otf':'font/otf','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.jpg':'image/jpeg','.ico':'image/x-icon'};
 const auth=new Set(['GET /v1/auth/google/config','POST /v1/auth/google/nonce','POST /v1/auth/google','GET /v1/auth/me','POST /v1/auth/logout']);
 const publicAPI=new Set(['GET /v1/health','HEAD /v1/health','GET /v1/plans','GET /v1/payments/config']);
 const aliases=new Set(['www.interviewkite.com','interviewkite.in','www.interviewkite.in']);

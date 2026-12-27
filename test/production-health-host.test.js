@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import Fastify from 'fastify';
+import {mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {installProductionSite} from '../src/production/site.js';
 
 const aliases=['www.interviewkite.com','interviewkite.in','www.interviewkite.in'];
@@ -35,4 +38,11 @@ test('canonical private API remains signed-in founder only and cross-origin muta
  assert.equal((await app.inject({url:'/v1/private-probe',headers:{host:'interviewkite.com','x-fixture-user':'outsider@example.test'}})).statusCode,403);
  assert.equal((await app.inject({url:'/v1/private-probe',headers:{host:'interviewkite.com','x-fixture-user':'founder@example.test'}})).statusCode,200);
  assert.equal((await app.inject({method:'POST',url:'/v1/private-probe',headers:{host:'interviewkite.com',origin:'https://evil.example','x-fixture-user':'founder@example.test'}})).statusCode,403);
+});
+
+test('production serves compiled PDF module worker as JavaScript, without exposing other files',async t=>{
+ const root=await mkdtemp(join(tmpdir(),'interviewkite-worker-'));t.after(()=>rm(root,{recursive:true,force:true}));await mkdir(join(root,'assets'));await writeFile(join(root,'assets','pdf.worker.mjs'),'export const worker = true;');await writeFile(join(root,'secret.mjs'),'private');
+ const app=Fastify();t.after(()=>app.close());await installProductionSite(app,{origin:'https://interviewkite.com',webRoot:root,publicAccess:false,testers:[],buildId:'worker-fixture',renderHost:'ik.onrender.com'});
+ const good=await app.inject({url:'/assets/pdf.worker.mjs',headers:{host:'interviewkite.com'}});assert.equal(good.statusCode,200);assert.match(good.headers['content-type'],/^text\/javascript/);assert.equal(good.body,'export const worker = true;');
+ assert.equal((await app.inject({url:'/secret.mjs',headers:{host:'interviewkite.com'}})).statusCode,404);assert.equal((await app.inject({url:'/assets/pdf.worker.mjs',headers:{host:'evil.example'}})).statusCode,421);assert.equal((await app.inject({url:'/v1/private',headers:{host:'interviewkite.com'}})).statusCode,401);
 });
