@@ -19,7 +19,7 @@ import { generatePracticeReport } from '../application/report-service.js';
 import { getInterviewContext, isInterviewContext } from '../domain/interview-contexts.js';
 import { getEngineeringRole, isEngineeringRole } from '../domain/engineering-roles.js';
 
-export async function interviewRoutes(app, { service, requireAuth, planService, readinessRepository, phase1A = config.phase1A, phase1B = config.phase1B, preparationProvider, phase1C = config.phase1C, adaptiveProvider, adaptiveTimeoutMs, interviewAvailability }) {
+export async function interviewRoutes(app, { service, requireAuth, planService, readinessRepository, phase1A = config.phase1A, phase1B = config.phase1B, preparationProvider, phase1C = config.phase1C, adaptiveProvider, adaptiveTimeoutMs, interviewAvailability, aiProtection }) {
   phase1A = Boolean(phase1A) && process.env.NODE_ENV !== 'production';
   phase1B = Boolean(phase1B) && phase1A;
   phase1C = Boolean(phase1C) && phase1B;
@@ -96,30 +96,26 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
     if(phase1A)return reply.code(409).send({error:'Use the local development voice check.'});
     if (!config.openAiApiKey) return reply.code(503).send({ error: 'The interviewer voice sample is unavailable because the API key is not configured.' });
     try {
-      const response = await fetch('https://api.openai.com/v1/audio/speech', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${config.openAiApiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'gpt-4o-mini-tts',
-          voice: config.realtimeVoice,
-          response_format: 'mp3',
-          input: 'Hi, I’m Alex. I’ll listen to your answers and ask follow-up questions. This is a quick speaker check before we begin.',
-          instructions: INTERVIEWER_VOICE_STYLE,
-        }),
-      });
-      if (!response.ok) {
-        request.log.warn({ statusCode: response.status }, 'Interviewer voice sample request failed');
-        return reply.code(502).send({ error: 'Could not generate the interviewer voice sample. Check API access and try again.' });
-      }
-      reply.header('Content-Type', 'audio/mpeg').header('Cache-Control', 'private, no-store');
-      return reply.send(Buffer.from(await response.arrayBuffer()));
+      const sampleBody = {
+        model:'gpt-4o-mini-tts',voice:config.realtimeVoice,response_format:'mp3',
+        input:'Hi, I’m Alex. I’ll listen to your answers and ask follow-up questions. This is a quick speaker check before we begin.',
+        instructions:INTERVIEWER_VOICE_STYLE,
+      };
+      const generate=async()=>{
+        const response=await fetch('https://api.openai.com/v1/audio/speech',{method:'POST',headers:{Authorization:`Bearer ${config.openAiApiKey}`,'Content-Type':'application/json'},body:JSON.stringify(sampleBody),signal:AbortSignal.timeout(20000)});
+        if(!response.ok)throw Error('Voice sample unavailable');
+        return Buffer.from(await response.arrayBuffer());
+      };
+      const audio=aiProtection?await aiProtection.sample(request.user.id,JSON.stringify(sampleBody),generate):await generate();
+      reply.header('Content-Type','audio/mpeg').header('Cache-Control','private, no-store');
+      return reply.send(audio);
     } catch {
       request.log.warn('Interviewer voice sample request failed');
       return reply.code(502).send({ error: 'Could not reach the voice service. Check your internet connection and try again.' });
     }
   });
 
-  app.post('/sessions/:id/realtime-token', async (request, reply) => {
+  const realtimeHandler = async (request, reply) => {
     if (!request.user) return reply.code(401).send({ error: 'Sign in to start your interview.' });
     const session = service.getActiveSession(request.params.id, request.user.id);
     if (!await planService.hasActiveTrialReservation(request.user.id, session.id)) {
@@ -157,10 +153,7 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
     ].join('\n\n');
 
     try {
-      const response = await fetch('https://api.openai.com/v1/realtime/client_secrets', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${config.openAiApiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ session: {
+      const settings = {
           type: 'realtime', model: config.realtimeModel, instructions: controlled ? PROJECT_SCREEN_INSTRUCTIONS : instructions,
           ...(controlled ? {output_modalities:['text']} : {}),
           audio: {
@@ -178,7 +171,15 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
             },
             output: { voice: config.realtimeVoice, speed: 1.0 },
           },
-        } }),
+      };
+      if(aiProtection){
+        reply.header('Cache-Control','no-store');
+        if(!request.body?.sdp)return {managedCall:true,voiceStyle:INTERVIEWER_VOICE_STYLE,pacing,phase1A:false,phase1C:false};
+        const call=await aiProtection.createCall(request.user.id,session.id,request.body.sdp,settings,{reconnect:request.body.reconnect===true});
+        return {sdp:call.sdp,deadline:call.deadline};
+      }
+      const response = await fetch('https://api.openai.com/v1/realtime/client_secrets', {
+        method:'POST',headers:{Authorization:`Bearer ${config.openAiApiKey}`,'Content-Type':'application/json'},body:JSON.stringify({session:settings})
       });
       const payload = await response.json();
       if (!response.ok) {
@@ -187,11 +188,13 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
       }
       reply.header('Cache-Control', 'no-store');
       return { value: payload.value, expires_at: payload.expires_at, voiceStyle: INTERVIEWER_VOICE_STYLE, pacing, phase1A: Boolean(controlled), phase1C:session.phase1C===true };
-    } catch {
+    } catch (error) {
+      if(aiProtection)return reply.code(error.statusCode??503).send({error:'The voice connection is temporarily unavailable. Your conversation and allowance are safe.'});
       request.log.warn('Realtime credential request failed');
       return reply.code(502).send({ error: 'Could not reach the live interviewer service. Check your internet connection and try again.' });
     }
-  });
+  };
+  app.post('/sessions/:id/realtime-token',realtimeHandler);
 
   const reportHandler = async (request, reply) => {
     const sessionId = request.body?.sessionId ?? request.params?.id;
@@ -288,7 +291,7 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
           if (session.saveProgress) await readinessRepository.recordInterview(request.user.id, session, 'processing');
           stage='evaluation';
           if(!config.openAiApiKey)throw Object.assign(new Error('AI feedback is unavailable.'),{statusCode:503,reportDiagnostic:{stage:'evaluation',reason:'UPSTREAM_TRANSPORT'}});
-          try { const report=await generatePracticeReport({ apiKey: config.openAiApiKey, model: config.reportModel, level, role, transcript, jobDescription, interviewContext, ordinary:session.generalQuestionVariety===true,onDiagnostic:logDiagnostic });report.interviewMetadata=session.reportMetadata;if(session.generalQuestionVariety){report.generalInterview=true;const bank=Object.values(QUESTION_BANK[role]).flat();report.generalQuestionKeys=[...new Set(report.answerFeedback.map(f=>bank.find(q=>q.prompt===f.question)?.questionKey).filter(Boolean))];}return claim?{savedReport:report,settlementToken:claim.reportRecovery.token}:report; }
+          try { const report=await generatePracticeReport({ apiKey: config.openAiApiKey, model: config.reportModel, level, role, transcript, jobDescription, interviewContext, ordinary:session.generalQuestionVariety===true,onDiagnostic:logDiagnostic,...(aiProtection?{fetchImpl:async(...args)=>{const id=await aiProtection.operation(request.user.id,sessionId,'report',{continuation:true,max:aiProtection.limits.reports});try{const response=await fetch(...args);let usage=null;try{usage=(await response.clone().json()).usage??null;}catch{}await aiProtection.finishOperation(id,response.ok?'completed':'failed',usage);return response;}catch(e){await aiProtection.finishOperation(id,'uncertain').catch(()=>{});throw e;}}}:{}) });report.interviewMetadata=session.reportMetadata;if(session.generalQuestionVariety){report.generalInterview=true;const bank=Object.values(QUESTION_BANK[role]).flat();report.generalQuestionKeys=[...new Set(report.answerFeedback.map(f=>bank.find(q=>q.prompt===f.question)?.questionKey).filter(Boolean))];}return claim?{savedReport:report,settlementToken:claim.reportRecovery.token}:report; }
           catch (error) {
             if (session.saveProgress) await readinessRepository.recordInterview(request.user.id, session, 'feedback_failed');
             throw error;
@@ -333,7 +336,9 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
     const preparedProject = phase1B ? preparation.snapshot(request.user.id,{...request.body,consent:request.body.preparationConsent,mode:request.body.preparationMode,manualNote:request.body.manualNote},request.body.preparation) : null;
     const deliveredQuestionIds=!phase1A&&readinessRepository.recentGeneralQuestionIds?await readinessRepository.recentGeneralQuestionIds(request.user.id,role):[];
     const started = service.start({ userId: request.user.id, role, level, projectContext, jobDescription, focusArea, interviewContext, ordinary: !phase1A, deliveredQuestionIds });
-    const reservation = await planService.reserveTrial(request.user.id, started.id);
+    const creatingSession=service.getActiveSession(started.id,request.user.id);creatingSession.startKey=request.body.startKey;creatingSession.startResponse=started;
+    let reservation;try{reservation=await planService.reserveTrial(request.user.id,started.id);}catch(error){service.discard(started.id,request.user.id);throw error;}
+    if(reservation?.reusedResponse){service.discard(started.id,request.user.id);return reservation.reusedResponse;}
     if (!reservation) {
       service.discard(started.id, request.user.id);
       return reply.code(403).send({ code: 'NO_INTERVIEWS_REMAINING', error: 'Your free interview has been used. More plans will be available when checkout launches.' });

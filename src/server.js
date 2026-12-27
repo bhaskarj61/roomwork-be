@@ -1,3 +1,4 @@
+import {installAiProtection} from './ai-protection/plugin.js';
 import {productFeedbackContext} from './application/product-feedback-context.js';
 import {readLivePaymentConfig,verifyLivePaymentDatabase} from './payments/live-config.js';
 import {LivePaymentService} from './payments/live-service.js';
@@ -37,7 +38,7 @@ import {installProductionLifecycle} from './production/lifecycle.js';
 const production=readProductionRuntime();
 const staging=readStagingRuntime();
 
-const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? 'info', redact: ['req.headers.authorization', 'req.headers.cookie'] }, bodyLimit: 64 * 1024 });
+const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? 'info', redact: ['req.headers.authorization', 'req.headers.cookie'] }, trustProxy: (process.env.ROOMWORK_TRUSTED_PROXY_CIDRS||'').split(',').map(s=>s.trim()).filter(Boolean), bodyLimit: 64 * 1024 });
 const repository = new MemorySessionRepository();
 
 if (!['json','postgres'].includes(config.authStorage)) throw new Error('AUTH_STORAGE must be json or postgres.');
@@ -90,13 +91,14 @@ await verifyStagingRuntime(authPool,staging);
 await installPrivateStaging(app,staging);
 await verifyProductionRuntime(authPool,production);
 await installPrivateProduction(app,production);
-const productionLifecycle=await installProductionLifecycle(app,{pool:authPool,plans:planService.repository,ready:readinessRepository,sessions:repository,planService,beta:production});
+const aiProtection=await installAiProtection(app,{pool:authPool,beta:production,planService,paymentService,sessions:repository});
+const productionLifecycle=await installProductionLifecycle(app,{pool:authPool,plans:planService.repository,ready:readinessRepository,sessions:repository,planService,beta:production,aiProtection});
 
 await installPaidSavingGuard(app,{plans:planService,sessions:repository});
 
 app.setErrorHandler((error, request, reply) => {
   request.log.warn({ route: request.routeOptions?.url, statusCode: error.statusCode ?? 500 }, 'request failed');
-  reply.code(error.statusCode ?? 500).send({ error: error.statusCode && error.statusCode < 500 ? error.message : 'The interview service could not complete that request.' });
+  reply.code(error.statusCode ?? 500).send({ ...(error.code?.startsWith('AI_')?{code:error.code}:{}), error: error.statusCode && error.statusCode < 500 ? error.message : 'The interview service could not complete that request.' });
 });
 
 await app.register(healthRoutes, { prefix: '/v1' });
@@ -108,7 +110,7 @@ await app.register(planRoutes, { prefix: '/v1', service: planService, requireAut
 await app.register(readinessRoutes, { prefix: '/v1', repository: readinessRepository, feedbackContext:productFeedbackContext({sessions:repository,ready:readinessRepository,plans:planService,payments:paymentService,pool:authPool}), release:production.enabled?production.buildId:'local', requireAuth: async (request, reply) => { if (!request.user) return reply.code(401).send({ error: 'Sign in to view your progress.' }); }, adminEmails: (process.env.ADMIN_EMAILS ?? '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean) });
 await app.register(interviewRoutes, { prefix: '/v1', service: interviewService, requireAuth: async (request, reply) => {
   if (!request.user) return reply.code(401).send({ error: 'Sign in to start your interview.' });
-}, planService, readinessRepository, interviewAvailability: productionLifecycle ? async()=>({startsPaused:!await productionLifecycle.startsOpen()}) : undefined });
+}, planService, readinessRepository, aiProtection, interviewAvailability: productionLifecycle ? async()=>({startsPaused:!await productionLifecycle.startsOpen()}) : undefined });
 
 try {
   await app.listen({ host: config.host, port: config.port });

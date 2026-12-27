@@ -4,7 +4,7 @@ import {ReportCompletion} from '../application/report-completion.js';
 const fail=(message,statusCode=403)=>Object.assign(new Error(message),{statusCode});
 /** Production-only work at start/token and terminal boundaries. No speech/turn hooks. */
 export class ProductionLifecycle {
- constructor({pool,plans,ready,sessions,beta}){Object.assign(this,{pool,plans,ready,sessions,beta});this.worker=randomUUID();}
+ constructor({pool,plans,ready,sessions,beta,aiProtection}){Object.assign(this,{pool,plans,ready,sessions,beta,aiProtection});this.aiProtection=aiProtection;this.worker=randomUUID();}
  async startsOpen(){return this.beta.startsApproved&&(await this.pool.query('SELECT new_starts FROM production_beta_control WHERE singleton=true')).rows[0]?.new_starts===true;}
  async reserve(owner,id){
   const session=this.sessions.get(id,owner);
@@ -13,9 +13,11 @@ export class ProductionLifecycle {
    // Share-lock the stop switch until reservation + lifecycle metadata commit together.
    const control=await plans.client.query('SELECT new_starts FROM production_beta_control WHERE singleton=true FOR SHARE');
    if(!this.beta.startsApproved||control.rows[0]?.new_starts!==true)throw fail('New interviews are paused. Your saved reports remain available.',503);
+   if(this.aiProtection){const prior=(await plans.client.query('SELECT response FROM ai_start_requests WHERE owner_id=$1 AND request_key=$2',[owner,session.startKey])).rows[0];if(prior){const existing=this.sessions.get(prior.response.id,owner);if(!existing)throw fail('This setup has expired. Please start a new interview.',410);return {reusedResponse:{...prior.response,questions:existing.startResponse?.questions??prior.response.questions}};}}
    const state=await plans.getState(owner);if(!['free_trial','prep_pack'].includes(state.planId)||state.availableInterviews<1)return null;
    const r=await plans.reserveTrial(owner,id);if(!r)return null;
    await plans.client.query(`INSERT INTO production_interview_lifecycle(session_id,owner_id,role,level,save_progress,max_duration_seconds,created_at,expires_at,worker_id) VALUES ($1,$2,$3,$4,true,$8,$5,$6,$7)`,[id,owner,session.role,session.level,session.createdAt,r.expiresAt,this.worker,state.maxDurationSeconds]);
+   if(this.aiProtection){await this.aiProtection.admit(plans.client,owner,id,state.planId==='free_trial'?'free':'paid');await plans.client.query('INSERT INTO ai_start_requests(owner_id,request_key,session_id,response) VALUES($1,$2,$3,$4)',[owner,session.startKey,id,JSON.stringify({...session.startResponse,questions:[],phase1A:false,phase1C:false,planId:r.planId,maxDurationSeconds:state.maxDurationSeconds})]);}
    return r;
   });
  }
@@ -51,9 +53,9 @@ export class ProductionLifecycle {
   return {...r.rows[0],newStarts:await this.startsOpen()};
  }
 }
-export async function installProductionLifecycle(app,{pool,plans,ready,sessions,planService,beta}){
+export async function installProductionLifecycle(app,{pool,plans,ready,sessions,planService,beta,aiProtection}){
  if(!beta.enabled)return null;
- const lifecycle=new ProductionLifecycle({pool,plans,ready,sessions,beta});
+ const lifecycle=new ProductionLifecycle({pool,plans,ready,sessions,beta,aiProtection});
  await lifecycle.recover();planService.reserveTrial=(owner,id)=>lifecycle.reserve(owner,id);
  app.addHook('preHandler',async(req,reply)=>{
   const path=req.url.split('?')[0];
@@ -69,7 +71,7 @@ export async function installProductionLifecycle(app,{pool,plans,ready,sessions,
   }
   if(req.method==='POST'&&/^\/v1\/sessions\/[^/]+\/realtime-token$/.test(path)){
    const id=decodeURIComponent(path.split('/')[3]);const s=sessions.get(id,req.user?.id);
-   if(!s||s.betaSaveConsent!==true||s.saveProgress!==true||!await lifecycle.startsOpen())return reply.code(403).send({error:'A new consented interview is required. Saved reports remain available.'});
+   if(!s||s.betaSaveConsent!==true||s.saveProgress!==true)return reply.code(403).send({error:'A new consented interview is required. Saved reports remain available.'});
    const row=(await pool.query('SELECT session_id FROM production_interview_lifecycle WHERE owner_id=$1 AND session_id=$2 AND save_progress=true AND state=\'active\'',[req.user.id,id])).rows[0];
    if(!row)return reply.code(403).send({error:'This interview could not be confirmed.'});
   }
