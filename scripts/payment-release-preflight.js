@@ -1,5 +1,10 @@
 // Read-only operator evidence. Never prints credentials, account IDs or row data.
 import assert from 'node:assert/strict';
+import Razorpay from 'razorpay';
+import {readLivePaymentConfig} from '../src/payments/live-config.js';
+import {readPaymentDrain,assertAnalyticsMigrationScope} from './lib/payment-deployment.js';
+const analytics=process.argv.includes('--additive-analytics');
+assert.ok(process.argv.slice(2).every(a=>a==='--additive-analytics'),'Unknown release option');
 import {readdir,readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {createDatabasePool} from '../src/infrastructure/database/pool.js';
@@ -23,13 +28,18 @@ try {
  const control=(await pool.query('SELECT new_starts FROM production_beta_control WHERE singleton=true')).rows[0];
  const reservations=(await pool.query("SELECT count(*) FILTER (WHERE data->>'status'='reserved')::int AS reserved,count(*) FILTER (WHERE data->'reportCompletion'->>'state'='pending')::int AS pending FROM credit_reservations")).rows[0];
  const active=(await pool.query("SELECT count(*)::int AS active FROM production_interview_lifecycle l JOIN credit_reservations r ON r.session_id=l.session_id WHERE l.state='active' AND r.data->>'status'='reserved' AND (r.data->>'expiresAt')::timestamptz>now()")).rows[0].active;
- const payments={};
- for(const mode of ['test','live']) {
-  payments[mode]=(await pool.query(`SELECT count(*) FILTER (WHERE data->>'status' IN ('creating','creation_uncertain','created','pending','refund_pending'))::int AS outstanding FROM ${mode}_payment_purchases`)).rows[0];
-  payments[mode].pendingEvents=(await pool.query(`SELECT count(*)::int AS pending FROM ${mode}_payment_events WHERE NOT processed`)).rows[0].pending;
- }
+ if(analytics)assertAnalyticsMigrationScope(files);
+ const config=readLivePaymentConfig();
+ const provider=analytics&&config.enabled?new Razorpay({key_id:config.keyId,key_secret:config.keySecret}):null;
+ if(provider?.api?.rq){provider.api.rq.defaults.timeout=10000;provider.api.rq.defaults.maxRedirects=0;}
+ const payments=await readPaymentDrain(pool,{allowUnattemptedCreated:analytics,liveConfig:config,
+  fetchOrder:id=>provider.orders.fetch(id),fetchAttempts:id=>provider.orders.fetchPayments(id)});
  const runtime=(await pool.query('SELECT new_orders_paused FROM live_payment_runtime WHERE staging_id=$1',[process.env.ROOMWORK_PRODUCTION_SERVICE_ID])).rows[0];
- const safe=control?.new_starts===false&&active===0&&reservations.reserved===0&&reservations.pending===0&&Object.values(payments).every(p=>p.outstanding===0&&p.pendingEvents===0);
- console.log(JSON.stringify({database:identity.database,host:dsn.hostname,port:identity.port,migrations:files,newStarts:control?.new_starts,ordersPaused:runtime?.new_orders_paused??'no-row; disabled by configuration',active,...reservations,payments,safe},null,2));
+ const current=await readPaymentDrain(pool);
+ for(const mode of ['test','live'])assert.deepEqual(
+  {fingerprint:current[mode].fingerprint,outstanding:current[mode].outstanding,pendingEvents:current[mode].pendingEvents},
+  {fingerprint:payments[mode].fingerprint,outstanding:payments[mode].outstanding,pendingEvents:payments[mode].pendingEvents},'Payment state changed during verification; inspect again');
+ const safe=runtime?.new_orders_paused===true&&control?.new_starts===false&&active===0&&reservations.reserved===0&&reservations.pending===0&&Object.values(payments).every(p=>p.blocking===0&&p.pendingEvents===0);
+ console.log(JSON.stringify({profile:analytics?'additive-analytics-012':'strict',database:identity.database,host:dsn.hostname,port:identity.port,migrations:files,newStarts:control?.new_starts,ordersPaused:runtime?.new_orders_paused??'no-row; disabled by configuration',active,...reservations,payments,safe},null,2));
  assert.equal(safe,true,'Production is not drained; do not migrate or deploy');
 } finally {await pool.end();}
