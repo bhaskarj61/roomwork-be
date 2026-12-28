@@ -1,3 +1,5 @@
+import {GrowthStore} from './growth/store.js';
+import {growthRoutes} from './growth/routes.js';
 import {installAiProtection} from './ai-protection/plugin.js';
 import {productFeedbackContext} from './application/product-feedback-context.js';
 import {readLivePaymentConfig,verifyLivePaymentDatabase} from './payments/live-config.js';
@@ -100,6 +102,10 @@ app.setErrorHandler((error, request, reply) => {
   request.log.warn({ route: request.routeOptions?.url, statusCode: error.statusCode ?? 500 }, 'request failed');
   reply.code(error.statusCode ?? 500).send({ ...(error.code?.startsWith('AI_')?{code:error.code}:{}), error: error.statusCode && error.statusCode < 500 ? error.message : 'The interview service could not complete that request.' });
 });
+
+const growthStore=new GrowthStore(authPool);
+app.addHook('onResponse',(req,reply,done)=>{if(req.method==='DELETE'&&req.url==='/v1/readiness'&&reply.statusCode<300&&req.user)growthStore.unlink(req.user.id).catch(()=>{});done();});
+await app.register(growthRoutes,{prefix:'/v1',store:growthStore,pool:authPool,origin:config.webOrigin,adminEmails:(process.env.ADMIN_EMAILS??'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean),service:production.enabled?process.env.ROOMWORK_PRODUCTION_SERVICE_ID:liveConfig.stagingId});
 
 await app.register(healthRoutes, { prefix: '/v1' });
 await app.register(testPaymentRoutes,{prefix:'/v1',service:paymentService,webOrigin:config.webOrigin,mode:liveConfig.enabled?'live':'test'});

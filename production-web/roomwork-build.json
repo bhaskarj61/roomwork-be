@@ -1,9 +1,9 @@
 {
   "environment": "production",
-  "buildId": "interviewkite-20261227-combined-1d8c3c6a96b9",
+  "buildId": "interviewkite-20261228-growth-3c2f3f97ed44",
   "apiBase": "/v1",
   "betaSaveRequired": true,
-  "webRevision": "1d8c3c6a96b9f1c5da31332aa7888ef2b04ab62a",
-  "apiParent": "62f3429c5217c41dcfab9956f1b73087ff2a3266",
+  "webRevision": "3c2f3f97ed4474b5c403243819b220c4ecc9dc3a",
+  "apiParent": "f4460800e8f1f44b6675fca31ae49a16a7828e53",
   "experimentsEnabled": false
 }

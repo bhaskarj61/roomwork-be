@@ -1,0 +1,13 @@
+{
+  "/": "index.html",
+  "/frontend-mock-interview": "public-pages/frontend-mock-interview.html",
+  "/react-interview-practice": "public-pages/react-interview-practice.html",
+  "/backend-mock-interview": "public-pages/backend-mock-interview.html",
+  "/full-stack-mock-interview": "public-pages/full-stack-mock-interview.html",
+  "/javascript-interview-questions": "public-pages/javascript-interview-questions.html",
+  "/privacy": "public-pages/privacy.html",
+  "/terms": "public-pages/terms.html",
+  "/refunds": "public-pages/refunds.html",
+  "/delivery": "public-pages/delivery.html",
+  "/contact": "public-pages/contact.html"
+}
