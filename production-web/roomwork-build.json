@@ -1,9 +1,9 @@
 {
   "environment": "production",
-  "buildId": "interviewkite-20261228-growth-3c2f3f97ed44",
+  "buildId": "interviewkite-20261228-google-ads-425727eb3ffc",
   "apiBase": "/v1",
   "betaSaveRequired": true,
-  "webRevision": "3c2f3f97ed4474b5c403243819b220c4ecc9dc3a",
-  "apiParent": "f4460800e8f1f44b6675fca31ae49a16a7828e53",
+  "webRevision": "425727eb3ffcb4d75e8daf9b3e0458f6fe8860df",
+  "apiParent": "5281a3bbfe32337f5941ee4a9341fe6788569ea7",
   "experimentsEnabled": false
 }

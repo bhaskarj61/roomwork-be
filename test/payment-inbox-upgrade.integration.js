@@ -18,7 +18,7 @@ test('upgrade preserves prior migration checksums and legacy receipts; both inbo
  for(const folder of ['migrations','production-migrations']){
   const dest=join(temp,folder);await mkdir(dest);
   for(const file of await readdir(new URL('../'+folder+'/',import.meta.url))){
-   if(!file.endsWith('.sql')||file.includes('webhook_inbox')||file==='010_ai_protection.sql'||file==='011_growth.sql')continue;
+   if(!file.endsWith('.sql')||file.includes('webhook_inbox')||file==='010_ai_protection.sql'||file==='011_growth.sql'||file==='012_google_ads.sql')continue;
    await writeFile(join(dest,file),await readFile(new URL('../'+folder+'/'+file,import.meta.url)));
   }
   await migrateDatabase(pool,pathToFileURL(dest+'/'));
@@ -29,9 +29,9 @@ test('upgrade preserves prior migration checksums and legacy receipts; both inbo
  await pool.query("INSERT INTO credit_reservations(session_id,user_id,data) VALUES('legacy-session','legacy-owner',$1)",[JSON.stringify({status:'reserved',planId:'free_trial',expiresAt:new Date(Date.now()+600000).toISOString()})]);
  await pool.query("INSERT INTO production_interview_lifecycle(session_id,owner_id,role,level,save_progress,max_duration_seconds,expires_at,worker_id) VALUES('legacy-session','legacy-owner','frontend-engineer','Senior',true,240,now()+interval '10 minutes','previous-worker')");
  for(const mode of ['test','live'])await pool.query(`INSERT INTO ${mode}_payment_events(event_id,kind,payment_id,body_digest) VALUES('legacy','payment.captured','pay_legacy',$1)`,['a'.repeat(64)]);
- assert.deepEqual(await migrateDatabase(pool),['008_test_webhook_inbox.sql','011_growth.sql']);
+ assert.deepEqual(await migrateDatabase(pool),['008_test_webhook_inbox.sql','011_growth.sql','012_google_ads.sql']);
  assert.deepEqual(await migrateDatabase(pool,new URL('../production-migrations/',import.meta.url)),['009_live_webhook_inbox.sql','010_ai_protection.sql']);
- assert.deepEqual((await pool.query("SELECT name,checksum FROM schema_migrations WHERE name NOT LIKE $1 AND name<>'010_ai_protection.sql' AND name<>'011_growth.sql' ORDER BY name",['%webhook_inbox%'])).rows,before);
+ assert.deepEqual((await pool.query("SELECT name,checksum FROM schema_migrations WHERE name NOT LIKE $1 AND name<>'010_ai_protection.sql' AND name<>'011_growth.sql' AND name<>'012_google_ads.sql' ORDER BY name",['%webhook_inbox%'])).rows,before);
  const migrated=(await pool.query("SELECT legacy_admission,connection_attempts FROM ai_admissions WHERE session_id='legacy-session'")).rows[0];
  assert.deepEqual(migrated,{legacy_admission:true,connection_attempts:0},'historical ownership retained without invented provider attempts');
  assert.deepEqual((await pool.query("SELECT account FROM credit_accounts WHERE user_id='legacy-owner'")).rows[0].account,{trialGranted:1,trialConsumed:0},'migration never changes customer balance');
