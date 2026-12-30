@@ -1,9 +1,9 @@
 {
   "environment": "production",
-  "buildId": "interviewkite-20261230-stabilization-final-e32617aaec37",
+  "buildId": "interviewkite-20261230-abandoned-checkout-68c0649",
   "apiBase": "/v1",
   "betaSaveRequired": true,
-  "webRevision": "e32617aaec370f4fd2493e34d741b5bddf403e10",
-  "apiParent": "c7388a2f15ee2951deb2be83469bc50818c2903f",
+  "webRevision": "68c064979cdf84e8d4aa233e9be1b17278e8e8d8",
+  "apiParent": "39179114f90025bd833495fd410f7ee00150a773",
   "experimentsEnabled": false
 }

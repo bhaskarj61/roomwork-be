@@ -42,6 +42,11 @@ export class PostgresLivePaymentRepository {
       const row=await client.query('SELECT data FROM live_payment_purchases WHERE id=$1 AND staging_id=$2 FOR UPDATE',[id,this.stagingId]);
       const rs=await client.query('SELECT data FROM credit_reservations WHERE user_id=$1',[userId]);
       const result=applyPayment(row.rows[0].data,a.rows[0].account,rs.rows.map(r=>r.data),payment,refunds);
+      if(row.rows[0].data.status==='abandoned'&&result.purchase.status!=='abandoned'){
+        // Preserve the original observation when a late payment resumes settlement.
+        const audit=result.purchase.checkoutReconciliation;
+        if(audit?.events) audit.events=[...audit.events,{kind:'payment_observed_after_abandonment',recordedAt:new Date().toISOString(),paymentId:payment.id,status:result.purchase.status}];
+      }
       for(const e of result.ledger)e.event=e.event.replace('test_payment_','live_payment_');
       if(result.ledger.some(e=>e.credits>0)) await guardNewGrant(client,'live',row.rows[0].data,payment.id,refunds);
       await client.query('UPDATE credit_accounts SET account=$2 WHERE user_id=$1',[userId,JSON.stringify(result.account)]);

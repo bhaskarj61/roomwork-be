@@ -2,15 +2,24 @@
 // is only for the reviewed additive 012 analytics migration, never payment changes.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {verifyUnpaidCheckout,assertNoFinancialActivity} from '../../src/payments/abandoned-checkout.js';
 export function assertAnalyticsMigrationScope(files) {
  assert.ok(files.filter(f=>!f.applied).every(f=>f.name==='012_google_ads.sql'), 'Analytics release cannot apply other migrations');
 }
 export async function readPaymentDrain(pool,{allowUnattemptedCreated=false,liveConfig,fetchOrder,fetchAttempts,now=Date.now}={}) {
  const result={};
  for(const mode of ['test','live']) {
-  const rows=(await pool.query(`SELECT id,provider_order_id,provider_payment_id,staging_id,created_at,data FROM ${mode}_payment_purchases WHERE data->>'status' IN ('creating','creation_uncertain','created','pending','refund_pending','manual_review') ORDER BY id`)).rows;
+  const rows=(await pool.query(`SELECT id,user_id,provider_order_id,provider_payment_id,staging_id,created_at,data FROM ${mode}_payment_purchases WHERE data->>'status' IN ('creating','creation_uncertain','created','pending','refund_pending','manual_review','abandoned') ORDER BY id`)).rows;
   const pendingEvents=(await pool.query(`SELECT count(*)::int AS pending FROM ${mode}_payment_events WHERE NOT processed`)).rows[0].pending;
-  let verifiedUnattempted=0;
+  let verifiedUnattempted=0,verifiedAbandoned=0;
+  // Reverify durable abandonment on EVERY strict check; never trust age or a marker alone.
+  for(const row of rows.filter(r=>r.data.status==='abandoned')){
+   assert.equal(mode,'live','Test abandoned states require manual review');
+   assert.equal(pendingEvents,0,'Pending webhook events require ordinary reconciliation');
+   await assertNoFinancialActivity(pool,row);
+   await verifyUnpaidCheckout(row,liveConfig,{fetchOrder,fetchAttempts,now});
+   verifiedAbandoned++;
+  }
   if(allowUnattemptedCreated && mode==='live' && rows.length && !pendingEvents) {
    assert.ok(rows.length<=100,'Too many purchases for bounded release inspection');
    for(const row of rows) {
@@ -36,7 +45,7 @@ export async function readPaymentDrain(pool,{allowUnattemptedCreated=false,liveC
     verifiedUnattempted++;
    }
   }
-  result[mode]={fingerprint:createHash('sha256').update(JSON.stringify(rows)).digest('hex'),outstanding:rows.length,verifiedUnattempted,blocking:rows.length-verifiedUnattempted,pendingEvents};
+  result[mode]={fingerprint:createHash('sha256').update(JSON.stringify(rows)).digest('hex'),outstanding:rows.length,verifiedUnattempted,verifiedAbandoned,blocking:rows.length-verifiedUnattempted-verifiedAbandoned,pendingEvents};
  }
  return result;
 }

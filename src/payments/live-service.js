@@ -1,10 +1,24 @@
 import {randomUUID} from 'node:crypto';import {TestPaymentService} from './service.js';import {paymentError} from './config.js';import {newIntent,validateProviderOrder} from './state.js';
+import {AbandonedCheckoutReconciler} from './abandoned-checkout.js';
 // Reuses only idempotent settlement/reconciliation, not the Test provider or tables.
 export class LivePaymentService extends TestPaymentService {
  async allowed(user){return Boolean(this.config.enabled&&user?.id&&(this.config.publicAccess||this.config.testers.includes(user.email?.toLowerCase()))&&await this.repository.isGoogleUser(user.id));}
  async requireTester(user){if(!user?.id)throw paymentError('Sign in to view purchases.',401);if(!await this.allowed(user))throw paymentError('Checkout is not available for this account.',403);}
  async capabilities(user){const c=await super.capabilities(user);return {...c,mode:c.enabled?'live':'off'};}
- public(p){return {...super.public(p),test:false,mode:'live'};}
+ public(p){return {...super.public(p),test:false,mode:'live',...(p.status==='abandoned'?{final:true,abandoned:true,keyId:null,message:'This unpaid checkout has expired. Check its status before starting a new checkout.'}:{})};}
+ async status(user,id){
+  const result=await super.status(user,id);
+  // A saved expiry marker never authorizes a replacement checkout by itself.
+  if(result.status==='abandoned'){
+   try{await new AbandonedCheckoutReconciler(this.repository.pool,this.config,this.provider).inspect(id);}
+   catch(error){
+    const latest=await this.repository.get(id,user.id);
+    if(latest&&latest.status!=='abandoned')return this.public(latest);
+    throw error;
+   }
+  }
+  return result;
+ }
  async create(user,{planId,idempotencyKey,saveProgress}={}){
   await this.requireTester(user);if(saveProgress!==true)throw paymentError('Select saving your feedback and up to two selected answer excerpts before purchasing. No order was created.',409);
   if(await this.ordersPaused())throw paymentError('New purchases are paused. Existing purchases can still be checked.',503);

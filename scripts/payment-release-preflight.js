@@ -30,12 +30,12 @@ try {
  const active=(await pool.query("SELECT count(*)::int AS active FROM production_interview_lifecycle l JOIN credit_reservations r ON r.session_id=l.session_id WHERE l.state='active' AND r.data->>'status'='reserved' AND (r.data->>'expiresAt')::timestamptz>now()")).rows[0].active;
  if(analytics)assertAnalyticsMigrationScope(files);
  const config=readLivePaymentConfig();
- const provider=analytics&&config.enabled?new Razorpay({key_id:config.keyId,key_secret:config.keySecret}):null;
+ const provider=config.enabled?new Razorpay({key_id:config.keyId,key_secret:config.keySecret}):null;
  if(provider?.api?.rq){provider.api.rq.defaults.timeout=10000;provider.api.rq.defaults.maxRedirects=0;}
  const payments=await readPaymentDrain(pool,{allowUnattemptedCreated:analytics,liveConfig:config,
   fetchOrder:id=>provider.orders.fetch(id),fetchAttempts:id=>provider.orders.fetchPayments(id)});
  const runtime=(await pool.query('SELECT new_orders_paused FROM live_payment_runtime WHERE staging_id=$1',[process.env.ROOMWORK_PRODUCTION_SERVICE_ID])).rows[0];
- const current=await readPaymentDrain(pool);
+ const current=await readPaymentDrain(pool,{liveConfig:config,fetchOrder:id=>provider.orders.fetch(id),fetchAttempts:id=>provider.orders.fetchPayments(id)});
  for(const mode of ['test','live'])assert.deepEqual(
   {fingerprint:current[mode].fingerprint,outstanding:current[mode].outstanding,pendingEvents:current[mode].pendingEvents},
   {fingerprint:payments[mode].fingerprint,outstanding:payments[mode].outstanding,pendingEvents:payments[mode].pendingEvents},'Payment state changed during verification; inspect again');
