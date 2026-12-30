@@ -7,7 +7,7 @@ export function validateReliability(b,now=Date.now()){
 export class ReliabilityStore {
  constructor(pool){this.pool=pool;this.queue=[];this.busy=false;this.cleanup=0;}
  enqueue(owner,event){if(!this.pool||!owner||this.queue.length>=64)return;this.queue.push({owner,...event});if(!this.busy){this.busy=true;setImmediate(()=>this.drain());}}
- async drain(){let c;try{c=await this.pool.connect();await c.query('BEGIN');await c.query("SET LOCAL statement_timeout='350ms'");await c.query("SET LOCAL lock_timeout='50ms'");const batch=this.queue.splice(0,16);for(const e of batch){
+ async drain(){const batch=this.queue.splice(0,16);let c;try{c=await this.pool.connect();await c.query('BEGIN');await c.query("SET LOCAL statement_timeout='350ms'");await c.query("SET LOCAL lock_timeout='50ms'");for(const e of batch){
   // Browser session IDs are accepted only for this authenticated reservation owner.
   if(e.session&&!(await c.query('SELECT 1 FROM credit_reservations WHERE session_id=$1 AND user_id=$2',[e.session,e.owner])).rowCount)continue;
   const scope=e.session?'session:'+e.session:'setup:'+e.setup;
