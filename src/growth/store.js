@@ -59,7 +59,7 @@ export class GrowthStore {
   const registrationLinks=await query('SELECT owner_id FROM growth_acquisitions WHERE registered_at>=$1 AND registered_at<$2 AND expires_at>now()',[r.from,r.to]);
   const adStats=await query('SELECT campaign,reporting_date::text AS date,spend_paise,impressions,clicks FROM growth_ad_daily WHERE reporting_date>=$1 AND reporting_date<=$2',[r.start,r.end]);
   const costs=await query('SELECT start_date::text,end_date::text,ai_paise,fees_paise,ai_usd_cents,inr_per_usd FROM growth_cost_periods WHERE start_date>=$1 AND end_date<=$2',[r.start,r.end]);
-  const reliability=await query('SELECT owner_id,scope,session_id,kind,occurred_at,source FROM interview_reliability WHERE (occurred_at>=$1 AND occurred_at<$2) OR session_id IN (SELECT session_id FROM ai_admissions WHERE created_at>=$1 AND created_at<$2)',[r.from,r.to]);
+  const reliability=await query("SELECT owner_id,scope,session_id,kind,occurred_at,source FROM interview_reliability WHERE received_at>=now()-interval '30 days' AND ((occurred_at>=$1 AND occurred_at<$2) OR session_id IN (SELECT session_id FROM ai_admissions WHERE created_at>=$1 AND created_at<$2))",[r.from,r.to]);
   const reliabilityStartedAt=(await c.query("SELECT value FROM growth_metadata WHERE key='reliability_started_at'")).rows[0]?.value;
   const started=(await c.query("SELECT value FROM growth_metadata WHERE key='tracking_started_at'")).rows[0]?.value;
   return {internal:internal.map(x=>x.id),users,reservations,admissions,operations,calls,purchases,ledger,refunds,browsers,visits,events,links,costs,acquisitions,acquisitionCalls,acquisitionEvents,adStats,registrationLinks,reliability,reliabilityStartedAt,trackingStartedAt:started};

@@ -13,6 +13,8 @@ test('metadata deduplication, ownership, account deletion and immutable original
  await growth.link({browser,visit:direct},req);await growth.link({browser,visit:direct},req);assert.equal((await pool.query("SELECT visit_id FROM growth_acquisitions WHERE owner_id='new'")).rows[0].visit_id,paid);
  const later=randomUUID();await growth.ingest(batch(later,'direct_unknown','none'));await growth.link({browser,visit:later},req);assert.equal((await pool.query("SELECT count(*)::int AS n FROM growth_acquisitions WHERE owner_id='new'")).rows[0].n,1);assert.equal((await pool.query('SELECT visit_id FROM growth_acquisitions')).rows[0].visit_id,paid);
  const d=await growth.read(range({days:'1',internal:'true'}),[],'offline');assert.equal(d.registrationLinks.length,1);assert.equal(d.reliability.length,1);
+ await pool.query("UPDATE interview_reliability SET received_at=now()-interval '31 days'");
+ assert.equal((await growth.read(range({days:'1',internal:'true'}),[],'offline')).reliability.length,0,'expired necessary metadata must not be used while physical cleanup is pending');
  await growth.withdraw(browser);assert.equal((await pool.query('SELECT count(*)::int AS n FROM growth_acquisitions')).rows[0].n,0);assert.equal((await pool.query('SELECT count(*)::int AS n FROM interview_reliability')).rows[0].n,1,'optional withdrawal leaves separate necessary metadata intact');
  await pool.query("DELETE FROM users WHERE id='a'");assert.equal((await pool.query('SELECT count(*)::int AS n FROM interview_reliability')).rows[0].n,0);assert.deepEqual(await migrateDatabase(pool),[]);
 });
