@@ -18,7 +18,7 @@ test('PostgreSQL authentication integration (isolated temporary schema)',async t
  const pool=new pg.Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema}`,max:5});
  t.after(async()=>{await pool.end();await admin.query(`DROP SCHEMA ${schema} CASCADE`);await admin.end();});
  const repo=new PostgresAuthRepository(pool);
- await t.test('migration is repeatable and creates the relational schema',async()=>{assert.deepEqual(await migrateDatabase(pool),['001_auth.sql', '002_credits.sql', '003_readiness.sql', '004_test_payments.sql', '008_test_webhook_inbox.sql', '011_growth.sql', '012_google_ads.sql']);assert.deepEqual(await migrateDatabase(pool),[]);});
+ await t.test('migration is repeatable and creates the relational schema',async()=>{assert.deepEqual(await migrateDatabase(pool),['001_auth.sql', '002_credits.sql', '003_readiness.sql', '004_test_payments.sql', '008_test_webhook_inbox.sql', '011_growth.sql', '012_google_ads.sql', '013_reliability.sql']);assert.deepEqual(await migrateDatabase(pool),[]);});
  await t.test('Google identities are unique and cannot link to another user',async()=>{
    const a=await repo.createGoogleUser({email:'a@example.test',googleSub:'sub-a'});
    assert.ok(a.id);assert.equal((await repo.findUserById(a.id)).email,a.email);

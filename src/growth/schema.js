@@ -10,7 +10,7 @@ export function validateBatch(b,now=Date.now()){
 }
 export function range(q={},now=new Date()){
  const day=new Date(now.getTime()+19800000).toISOString().slice(0,10),n=['1','7','30'].includes(q.days)?Number(q.days):7;
- const end=q.to||day,start=q.from||new Date(Date.parse(day+'T00:00:00Z')-(n-1)*86400000).toISOString().slice(0,10);
+ const end=q.to||(q.days==='yesterday'?new Date(Date.parse(day+'T00:00:00Z')-86400000).toISOString().slice(0,10):day),start=q.from||(q.days==='yesterday'?end:null)||new Date(Date.parse(day+'T00:00:00Z')-(n-1)*86400000).toISOString().slice(0,10);
  const valid=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
  if(!valid(start)||!valid(end)||end<start||Date.parse(end)-Date.parse(start)>89*86400000||end>day)throw invalid();
  return {start,end,from:start+'T00:00:00+05:30',to:new Date(Date.parse(end+'T00:00:00+05:30')+86400000).toISOString(),internal:q.internal==='true'};
