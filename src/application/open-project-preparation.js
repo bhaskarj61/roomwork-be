@@ -24,7 +24,7 @@ export function describesProject(value){
  if(/^(?:experience|employment|education|skills|summary|projects?|coursework)\s*:?$/i.test(text))return false;
  if(/^(?:a|an)\s+.{3,}\s+\S+\s+\S+/i.test(text)&&! /\b(?:engineer|developer|consultant|manager|employer|industries|corporation)\s*$/i.test(text))return true;
  if(/^.{2,80}\s[—–]\s+\S+(?:\s+\S+){3,}/.test(text))return true;
- return /\b(?:for|with|between|through|using|without)\b\s+\S+(?:\s+\S+)+/i.test(text)||/\b(?:built|wrote|chose|moved|made|ran|is|are|was|were|has|have|can|will|does|do|[a-z]{3,}(?:ed|ing|es|s))\s+\S+(?:\s+\S+|[.!?]?$)/i.test(text);
+ return /\b(?:for|with|between|through|using|without)\b\s+\S+(?:\s+\S+)+/i.test(text)||/\b(?:built|wrote|chose|moved|made|ran|is|are|was|were|has|have|can|will|does|do|[a-z]{2,}(?:ed|ing|es|s))\s+\S+(?:\s+\S+|[.!?]?$)/i.test(text);
 }
 export function detectSections(text,{manual=false,revision=null}={}){
  const original=String(text);const lines=[...original.matchAll(/[^\n]+/g)].map(m=>({text:m[0],start:m.index,end:m.index+m[0].length}));

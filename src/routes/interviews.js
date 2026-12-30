@@ -246,7 +246,8 @@ export async function interviewRoutes(app, { service, requireAuth, planService, 
           return {...report,savedReportId:screen.savedReportId,planState:await planService.state(request.user.id)};
         }
       });
-      return {...result,projectScreen:screen.feedback(request.user.id)};
+      // Match the display projection used by durable recovery on the first delivery too.
+      return projectReportForDisplay({...result,projectScreen:screen.feedback(request.user.id)});
     }
     const entries = request.body?.transcript;
     const level = session.level;
